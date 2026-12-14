@@ -5,6 +5,8 @@ extends Control
 ## 分镜：盖住普通 UI，原场景虚化 + 主题色渐变 → 头部特写 → 闪白 → 上半身特写 → 闪白
 ##       → 下半身特写 → 斜切转场 → 完整立绘（轮廓光）→ 背景大字 / 装饰线 / 姓名 / 英文名 / 身份
 ##       依次出现（AnimationPlayer）→ 停在海报画面等玩家点击 → 淡出。
+## 角色有成品海报图（assets/intro_cards/<id>.png，或角色数据 intro_card 指定路径）时，最后一幕直接全屏显示该海报；
+## 没有时用下面的程序化海报。
 ## 每个角色只换数据：立绘、intro_theme（主题色）、name / name_en / age / job、intro_quote（代表台词）、
 ## intro_shots（分镜裁切，可选：[[中心x, 中心y, 裁切宽度], ×3]，立绘原图像素）。
 ## 操作：分镜中点击 / 空格 / 回车 → 直接跳到海报；海报出现中再点 → 立即完成；海报画面点击 → 继续；
@@ -59,6 +61,8 @@ var _flash: ColorRect
 var _hint: Label
 var _ap: AnimationPlayer
 var _named := {}            ## 海报元素：名字 → 节点（AnimationPlayer 轨道用）
+var _card_tex: Texture2D    ## 成品海报图（有则最后一幕直接显示它）
+var _card: TextureRect
 
 var _tw: Tween
 var _shot_tw: Tween
@@ -86,6 +90,7 @@ func play(id: String, expr: String = "normal", outfit: String = "", fast := fals
 	_reduce_flash = Settings.reduce_flash
 	_theme = _load_theme()
 	_shots = _shot_rects()
+	_card_tex = _load_card()
 	_build()
 	_build_reveal()
 	_run()
@@ -127,6 +132,22 @@ func _shot_rects() -> Array:
 			w = float(custom[i][2])
 		out.append([c, w])
 	return out
+
+
+## 成品海报图：先找玩家自定义素材，再找游戏内置素材
+func _load_card() -> Texture2D:
+	var rel := str(Characters.data(_id).get("intro_card", "intro_cards/" + _id))
+	for ext in ["png", "jpg", "jpeg", "webp"]:
+		var up := "%s/%s.%s" % [Assets.CUSTOM_ROOT, rel, ext]
+		if FileAccess.file_exists(up):
+			var img := Image.load_from_file(ProjectSettings.globalize_path(up))
+			if img != null and not img.is_empty():
+				return ImageTexture.create_from_image(img)
+	for ext in ["png", "jpg", "jpeg", "webp"]:
+		var rp := "%s/%s.%s" % [Assets.RES_ROOT, rel, ext]
+		if ResourceLoader.exists(rp):
+			return load(rp) as Texture2D
+	return null
 
 
 # ---------------------------------------------------------------- 构建
@@ -180,6 +201,19 @@ func _build() -> void:
 
 	# 4. 海报前层：姓名区（不使用矩形卡片）、四角取景框
 	_build_poster_front()
+
+	# 4'. 成品海报图：铺满画面，盖住程序化海报
+	if _card_tex != null:
+		_card = TextureRect.new()
+		_card.name = "Card"
+		_card.texture = _card_tex
+		_card.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		_card.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_card.size = _vs
+		_card.pivot_offset = _vs / 2.0
+		_card.visible = false
+		_root.add_child(_card)
 
 	# 5. 特写画幅：上下黑边 + 中间特写
 	_build_band()
@@ -591,6 +625,13 @@ func _show_full() -> void:
 	_band.visible = false
 	for b in _bars:
 		b.visible = false
+	if _card != null:
+		# 成品海报：轻微推近落定
+		_full.visible = false
+		_card.visible = true
+		_card.scale = Vector2.ONE * 1.05
+		create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property(_card, "scale", Vector2.ONE, 0.7)
+		return
 	_full.visible = true
 	_full.scale = Vector2.ONE * 1.06
 	_full.modulate.a = 1.0
@@ -618,6 +659,9 @@ func _enter_final() -> void:
 	_final = true
 	_ready_at = Time.get_ticks_msec() + int(CLICK_GUARD * 1000)
 	_hint.modulate.a = 0.0
+	if _card != null:
+		_sfx("intro_card")   # 成品海报自带「CLICK TO CONTINUE」，不再叠加提示
+		return
 	_ap.play(REVEAL)
 
 
@@ -645,12 +689,17 @@ func _jump_to_final() -> void:
 	_flash.color.a = 0.0
 	_show_full()
 	_full.scale = Vector2.ONE
+	if _card != null:
+		_card.scale = Vector2.ONE
 	_enter_final()
 	_complete_reveal()
 
 
 ## 出场动画直接跳到结尾
 func _complete_reveal() -> void:
+	if _card != null:
+		_ready_at = Time.get_ticks_msec() + int(CLICK_GUARD * 1000)
+		return
 	if _ap.assigned_animation == REVEAL:
 		_ap.seek(_ap.current_animation_length, true)
 		_ap.stop(true)
