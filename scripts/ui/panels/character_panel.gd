@@ -12,14 +12,17 @@ var _current := ""
 func _init() -> void:
 	super._init()
 	panel_title = "人物"
-	panel_size = Vector2(1640, 940)
+	panel_en = "CHARACTERS"
+	title_icon = "dock_chars"
+	styled = true
+	panel_size = DOCK_SIZE
 
 
 func build() -> void:
 	var h := UIKit.hbox(22)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(h)
-	var lp := UIKit.panel(UITheme.CARD, 18, 14)
+	var lp := card_panel(8)
 	lp.custom_minimum_size = Vector2(300, 0)
 	h.add_child(lp)
 	list_box = UIKit.vbox(10)
@@ -56,12 +59,7 @@ func _show_player() -> void:
 		var h := UIKit.hbox(24)
 		h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		detail.add_child(h)
-		var pv := PortraitView.new()
-		pv.custom_minimum_size = Vector2(450, 600)   # 半身 3:4
-		pv.framing = "half"
-		pv.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		pv.setup("player")
-		h.add_child(pv)
+		h.add_child(_big_portrait("player", "normal"))
 		host = UIKit.vbox(12)
 		host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(host)
@@ -86,8 +84,9 @@ func _player_stats(box: VBoxContainer) -> void:
 		l.custom_minimum_size = Vector2(100, 0)
 		row.add_child(l)
 		if float(r[2]) >= 0:
-			var b := UIKit.bar(float(r[2]) * 100.0, 100, r[3], 520, 16)
+			var b := UIKit.bar(float(r[2]) * 100.0, 100, r[3], 260, 16)
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(b)
 		row.add_child(UIKit.label(r[1], 28, r[3]))
 		box.add_child(row)
@@ -104,11 +103,7 @@ func _show_char(id: String) -> void:
 	var h := UIKit.hbox(24)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.add_child(h)
-	var pv := PortraitView.new()
-	pv.custom_minimum_size = Vector2(380, 680)
-	pv.framing = "full"   # 人物档案显示全身
-	pv.setup(id, "smile")
-	h.add_child(pv)
+	h.add_child(_big_portrait(id, "smile"))
 	var info := UIKit.vbox(10)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := UIKit.scroll(info)
@@ -128,8 +123,9 @@ func _show_char(id: String) -> void:
 			var row := UIKit.hbox(12)
 			row.add_child(UIKit.label(Fx.REL_NAMES[key], 24, UITheme.TEXT_DIM))
 			var col: Color = {"affection": UITheme.ACCENT, "trust": UITheme.ACCENT_2, "intimacy": UITheme.GOLD}[key]
-			var b := UIKit.bar(int(st[key]), 100, col, 420, 14)
+			var b := UIKit.bar(int(st[key]), 100, col, 220, 14)
 			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(b)
 			row.add_child(UIKit.label("%d（上限 %d）" % [int(st[key]), Characters.cap(id, key)], 22, UITheme.TEXT))
 			info.add_child(row)
@@ -149,6 +145,18 @@ func _show_char(id: String) -> void:
 		if kt.size() > 0:
 			var names: Array = kt.map(func(t): return DataDB.topic_name(t))
 			_section(info, "她喜欢的话题", "、".join(PackedStringArray(names)))
+
+
+## 左侧大立绘：半身裁切，高度撑满信息区（上边到底边），宽度按立绘比例自适应，底部渐隐
+func _big_portrait(id: String, e: String) -> PortraitView:
+	var pv := PortraitView.new()
+	pv.fill_height = true
+	pv.fade_bottom = 0.14
+	pv.framing = "half"
+	pv.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pv.custom_minimum_size = Vector2(560, 0)   # 首帧布局前的预估宽度，之后按实际高度自动修正
+	pv.setup(id, e)
+	return pv
 
 
 func _loc_text(loc: String) -> String:

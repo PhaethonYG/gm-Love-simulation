@@ -1,7 +1,7 @@
 class_name SavePanel
 extends BasePanel
 ## 存档/读档：自动存档 + 12 个手动槽位，显示存档时间与进度，支持删除。
-## 按 Figma 设计稿「都市物语 · 读取进度」实现（面板 764×438 设计像素）；保存模式沿用同一套样式。
+## 按 Figma 设计稿「都市物语 · 读取进度」实现（设计稿 764×438 设计像素；现与其他底栏面板统一为 BasePanel.DOCK_SIZE，内部按面板尺寸伸展）；保存模式沿用同一套样式。
 
 signal load_requested(slot: String)
 
@@ -17,7 +17,7 @@ var _switch_btn: Button
 
 func _init() -> void:
 	super._init()
-	panel_size = Vector2(764, 438) * S
+	panel_size = DOCK_SIZE
 
 
 func setup(m: String) -> SavePanel:
@@ -88,7 +88,7 @@ func _build_header() -> Control:
 	hsb.content_margin_right = 14 * S
 	head.add_theme_stylebox_override("panel", hsb)
 	head.position = Vector2.ZERO
-	head.size = Vector2(764, 52) * S
+	head.size = Vector2(panel_size.x, 52 * S)
 	head.custom_minimum_size = head.size
 	var row := HBoxContainer.new()
 	head.add_child(row)
@@ -136,7 +136,7 @@ func _build_grid() -> Control:
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	# 滚动条：宽 5，轨道 #573b61，滑块 #d6a3cc；位于设计稿 x=748、y=64、高 348
 	scroll.position = Vector2(0, 64) * S
-	scroll.size = Vector2(753, 348) * S
+	scroll.size = Vector2(panel_size.x - 11 * S, panel_size.y - 90 * S)
 	var vbar := scroll.get_v_scroll_bar()
 	var track := TitleStyle.flat(Color("#573b61"), 3)
 	track.content_margin_left = 5 * S / 2.0

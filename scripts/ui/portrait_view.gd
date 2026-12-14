@@ -11,11 +11,28 @@ var char_id := ""
 var expr := "normal"
 var outfit := "default"
 var interactive := false
-## half：半身（按角色数据 portrait_half 裁切，平时使用）；full：全身（人物档案）
+## half：半身（按角色数据 portrait_half 裁切，所有界面统一使用）；full：全身（目前未使用）
 var framing := "half"
+## 高度填满：立绘高度 = 控件高度，并按立绘比例自动设置最小宽度（用于面板左侧大立绘）
+var fill_height := false
+## 底部渐隐比例（0 = 不渐隐；0.15 = 底部 15% 渐隐为透明，让裁切边自然消失）
+var fade_bottom := 0.0
 var tex_rect: TextureRect
 var _p: Dictionary = {}
 var _hovered := false
+
+const _FADE_SHADER := """
+shader_type canvas_item;
+uniform float v0 = 0.0;   // 立绘区域在贴图中的 UV 上下边（AtlasTexture 裁切时不是 0..1）
+uniform float v1 = 1.0;
+uniform float fade = 0.15;
+void fragment() {
+	float t = (UV.y - v0) / max(v1 - v0, 0.0001);
+	// Godot 4 中 COLOR 进来时已是 贴图颜色 × modulate，只改透明度，不能再乘一次贴图（会发黑）
+	COLOR.a *= 1.0 - smoothstep(1.0 - fade, 1.0, t);
+}
+"""
+static var _fade_shader: Shader
 
 
 func _init() -> void:
@@ -59,8 +76,31 @@ func _refresh() -> void:
 		tex = _half(tex)
 	tex_rect.texture = tex
 	tex_rect.visible = tex != null
+	_apply_fade()
 	_fit()
 	queue_redraw()
+
+
+func _apply_fade() -> void:
+	var tex := tex_rect.texture
+	if fade_bottom <= 0.0 or tex == null:
+		tex_rect.material = null
+		return
+	if _fade_shader == null:
+		_fade_shader = Shader.new()
+		_fade_shader.code = _FADE_SHADER
+	var v0 := 0.0
+	var v1 := 1.0
+	if tex is AtlasTexture:
+		var h := float(tex.atlas.get_height())
+		v0 = tex.region.position.y / h
+		v1 = tex.region.end.y / h
+	var m := ShaderMaterial.new()
+	m.shader = _fade_shader
+	m.set_shader_parameter("v0", v0)
+	m.set_shader_parameter("v1", v1)
+	m.set_shader_parameter("fade", fade_bottom)
+	tex_rect.material = m
 
 
 ## 半身裁切：portrait_half = [x, y, w, h]（立绘原图像素）；未配置时取上部 52%
@@ -84,7 +124,12 @@ func _fit() -> void:
 	if tex == null or size.x <= 0 or size.y <= 0:
 		return
 	var ts := tex.get_size()
-	var k := minf(size.x / ts.x, size.y / ts.y)
+	if fill_height:
+		# 宽度跟随高度按比例变化；先更新最小宽度，容器会据此重新分配宽度
+		var want := ceilf(size.y * ts.x / ts.y)
+		if absf(custom_minimum_size.x - want) > 0.5:
+			custom_minimum_size.x = want
+	var k := size.y / ts.y if fill_height else minf(size.x / ts.x, size.y / ts.y)
 	tex_rect.size = ts * k
 	tex_rect.position = Vector2((size.x - tex_rect.size.x) / 2.0, size.y - tex_rect.size.y)
 	tex_rect.pivot_offset = tex_rect.size / 2.0

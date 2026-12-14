@@ -6,3 +6,6 @@ build/
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
 __pycache__/
+
+# Local Godot editor binary
+Godot_v*.exe

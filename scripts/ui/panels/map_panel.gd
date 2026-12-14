@@ -38,7 +38,7 @@ var _map_tint: ColorRect
 func _init() -> void:
 	super._init()
 	panel_title = "城市地图"
-	panel_size = Vector2(780, 448) * S
+	panel_size = DOCK_SIZE
 
 
 func _ready() -> void:

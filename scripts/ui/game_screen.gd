@@ -30,6 +30,7 @@ var dialogue_box: Control
 var _panel: Control = null
 var _busy := false
 var _exhausted_pending := false
+var _people_sig := ""
 
 
 func _ready() -> void:
@@ -568,8 +569,17 @@ func _fmt_minutes(mins: int) -> String:
 func _refresh_people() -> void:
 	if npc_layer == null:
 		return
-	UIKit.clear(npc_layer)
 	var present := Characters.present_at(GameState.location)
+	# 在场人物、表情（心情）、服装都没变时不重建，避免关闭面板等刷新时立绘闪烁
+	var sig := [GameState.location]
+	for id in present:
+		var sid := str(id)
+		sig.append([sid, int(Characters.state(sid).get("mood", 50)), str(Characters.state(sid).get("outfit", ""))])
+	var sig_str := var_to_str(sig)
+	if sig_str == _people_sig and npc_layer.get_child_count() > 0:
+		return
+	_people_sig = sig_str
+	UIKit.clear(npc_layer)
 	# 半身立绘 3:4；人多时缩小以放进 1320px 宽的人物区
 	var pw := minf(540.0, (1320.0 - 10.0 * (present.size() - 1)) / maxf(1.0, present.size()))
 	for id in present:
@@ -577,19 +587,6 @@ func _refresh_people() -> void:
 		var v := UIKit.vbox(0)
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.alignment = BoxContainer.ALIGNMENT_END
-		var tag := UIKit.panel(Color(0.06, 0.07, 0.12, 0.75), 16, 8)
-		tag.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var met := Characters.is_met(cid)
-		var tv := UIKit.vbox(0)
-		var nm := UIKit.title(Characters.display_name(cid) if met else "？？？", 26, Characters.color(cid) if met else UITheme.TEXT)
-		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tv.add_child(nm)
-		var al := UIKit.label(Characters.activity_of(cid), 18, UITheme.TEXT_DIM)
-		al.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		tv.add_child(al)
-		tag.add_child(tv)
-		v.add_child(tag)
 		var pv := PortraitView.new()
 		pv.custom_minimum_size = Vector2(pw, pw / 0.75)
 		var mood := int(Characters.state(cid).get("mood", 50))
