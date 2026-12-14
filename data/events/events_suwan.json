@@ -1,0 +1,44 @@
+{
+	"events": [
+		{
+			"id": "sw_01_meet", "title": "初遇 · 铁面总监", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 10, "minutes": 40,
+			"conditions": {"location": "company", "slots": ["forenoon", "afternoon"], "present": ["suwan"], "rel": {"suwan": {"stage": "stranger"}}}
+		},
+		{
+			"id": "sw_02_overtime", "title": "深夜的办公室", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 9, "minutes": 90,
+			"conditions": {"location": "company", "slots": ["dusk"], "present": ["suwan"], "stats": {"intellect": 14}, "rel": {"suwan": {"stage_min": "acquaintance", "affection": 6}}}
+		},
+		{
+			"id": "sw_03_contact", "title": "工作以外的号码", "char": "suwan",
+			"trigger": "talk", "type": "once", "priority": 10, "minutes": 20,
+			"conditions": {"events_done": ["sw_02_overtime"], "rel": {"suwan": {"stage": "acquaintance", "affection": 25, "trust": 18}}}
+		},
+		{
+			"id": "sw_04_bar", "title": "吧台边的侧脸", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 9, "minutes": 90,
+			"conditions": {"location": "restaurant", "slots": ["evening"], "present": ["suwan"], "rel": {"suwan": {"stage_min": "friend"}}}
+		},
+		{
+			"id": "sw_05_presentation", "title": "决定命运的提案", "char": "suwan",
+			"trigger": "morning", "type": "once", "priority": 9, "minutes": 30,
+			"conditions": {"weekday": [1, 2, 3, 4, 5], "events_done": ["sw_04_bar"], "stats": {"intellect": 24}, "rel": {"suwan": {"stage": "friend", "affection": 42, "trust": 36}}}
+		},
+		{
+			"id": "sw_06_taxi", "title": "雨夜的出租车", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 10, "minutes": 60,
+			"conditions": {"days_since_event": {"sw_03_contact": 10}, "location": "company", "slots": ["dusk"], "weather": ["rain", "cloudy"], "present": ["suwan"], "events_done": ["sw_05_presentation"], "rel": {"suwan": {"stage": "friend", "intimacy": 18}}}
+		},
+		{
+			"id": "sw_07_confession", "title": "天台的夜风", "char": "suwan",
+			"trigger": "talk", "type": "repeat", "cooldown_days": 2, "replay": true, "priority": 10, "minutes": 60,
+			"conditions": {"days_since_event": {"sw_06_taxi": 5}, "events_done": ["sw_06_taxi"], "rel": {"suwan": {"stage": "ambiguous", "affection": 75, "trust": 62, "intimacy": 45}}}
+		},
+		{
+			"id": "sw_08_ending", "title": "并肩而行", "char": "suwan",
+			"trigger": "morning", "type": "once", "priority": 18, "minutes": 120,
+			"conditions": {"days_since_event": {"sw_07_confession": 3}, "rel": {"suwan": {"stage": "lover", "affection": 88, "intimacy": 62}}}
+		}
+	]
+}

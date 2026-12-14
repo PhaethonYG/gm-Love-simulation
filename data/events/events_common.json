@@ -1,0 +1,44 @@
+{
+	"events": [
+		{
+			"id": "gen_01_intro", "title": "新生活的第一天",
+			"trigger": "morning", "type": "once", "priority": 100, "minutes": 0,
+			"conditions": {"day_max": 1}
+		},
+		{
+			"id": "gen_02_wallet", "title": "失物招领",
+			"trigger": "enter", "type": "once", "priority": 3, "minutes": 30,
+			"conditions": {"location": "street", "day_min": 2, "chance": 0.3}
+		},
+		{
+			"id": "gen_03_musician", "title": "街头音乐家",
+			"trigger": "enter", "type": "repeat", "cooldown_days": 4, "replay": false, "priority": 2, "minutes": 30,
+			"conditions": {"location": "park", "slots": ["dusk", "evening"], "chance": 0.35}
+		},
+		{
+			"id": "gen_04_rainy_morning", "title": "雨天的早晨",
+			"trigger": "morning", "type": "repeat", "cooldown_days": 5, "replay": false, "priority": 2, "minutes": 0,
+			"conditions": {"weather": ["rain"], "chance": 0.5}
+		},
+		{
+			"id": "gen_05_bonus", "title": "上司的表扬",
+			"trigger": "action", "action": "work", "type": "once", "priority": 3, "minutes": 10,
+			"conditions": {"stats": {"intellect": 22}, "chance": 0.3}
+		},
+		{
+			"id": "gen_06_ticket", "title": "影城的幸运抽奖",
+			"trigger": "enter", "type": "once", "priority": 2, "minutes": 10,
+			"conditions": {"location": "cinema"}
+		},
+		{
+			"id": "gen_07_payday", "title": "发薪日",
+			"trigger": "morning", "type": "repeat", "cooldown_days": 20, "replay": false, "priority": 5, "minutes": 0,
+			"conditions": {"date": {"day": 25}}
+		},
+		{
+			"id": "gen_08_weekend", "title": "周末的早晨",
+			"trigger": "morning", "type": "repeat", "cooldown_days": 6, "replay": false, "priority": 1, "minutes": 0,
+			"conditions": {"weekday": [6], "chance": 0.6}
+		}
+	]
+}

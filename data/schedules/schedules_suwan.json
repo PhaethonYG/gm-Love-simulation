@@ -1,0 +1,13 @@
+{
+	"character": "suwan",
+	"default_activity": "在家处理邮件",
+	"entries": [
+		{"weekdays": [1, 2, 3, 4, 5], "slots": ["forenoon", "afternoon"], "location": "company", "activity": "推进项目", "busy": true},
+		{"weekdays": [1, 2, 4], "slots": ["dusk"], "location": "company", "activity": "独自加班", "busy": true},
+		{"weekdays": [3], "slots": ["evening"], "location": "gym", "activity": "上瑜伽课"},
+		{"weekdays": [5], "slots": ["evening"], "location": "restaurant", "activity": "在吧台独酌"},
+		{"weekdays": [6], "slots": ["forenoon"], "location": "cafe", "activity": "读推理小说"},
+		{"weekdays": [6], "slots": ["evening"], "location": "restaurant", "activity": "品酒"},
+		{"weekdays": [7], "slots": ["afternoon"], "location": "cinema", "activity": "看老电影重映"}
+	]
+}

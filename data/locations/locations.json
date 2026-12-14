@@ -1,0 +1,893 @@
+{
+	"locations": [
+		{
+			"id": "apartment",
+			"name_en": "MY APARTMENT",
+			"name": "我的公寓",
+			"subtitle": "城东一间不大却温馨的一居室",
+			"desc": "你在这座城市的落脚点。可以休息、学习，也可以睡觉进入下一天。",
+			"kind": "apartment",
+			"colors": [
+				"#e9dccb",
+				"#c8b39a",
+				"#ff9ec0"
+			],
+			"map_pos": [
+				330,
+				760
+			],
+			"map_pin": {
+				"icon": "res://assets/map/apartment.png",
+				"icon_rect": [
+					61,
+					248,
+					35.33,
+					24.67
+				],
+				"label": [
+					53,
+					277
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				0,
+				48
+			],
+			"bgm": "daily",
+			"activities": [
+				{
+					"id": "sleep",
+					"name": "睡觉",
+					"desc": "结束今天，进入下一天。越晚睡恢复得越少。",
+					"special": "sleep"
+				},
+				{
+					"id": "nap",
+					"name": "小睡一会儿",
+					"desc": "躺下休息，恢复体力。",
+					"minutes": 120,
+					"stamina": -35,
+					"hours": [
+						9,
+						21
+					],
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 3
+						}
+					],
+					"result": "小睡了一会儿，精神好多了。"
+				},
+				{
+					"id": "study",
+					"name": "在家自学",
+					"desc": "看网课、啃专业书。",
+					"minutes": 120,
+					"stamina": 15,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "intellect",
+							"delta": 2
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": -3
+						}
+					],
+					"result": "认真学习了两个小时。"
+				},
+				{
+					"id": "workout_home",
+					"name": "居家锻炼",
+					"desc": "俯卧撑、平板支撑。",
+					"minutes": 60,
+					"stamina": 15,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 1
+						}
+					],
+					"result": "做了一组居家训练，出了一身汗。"
+				},
+				{
+					"id": "grooming",
+					"name": "整理仪容",
+					"desc": "刮胡子、打理发型、挑选今天的衣服。",
+					"minutes": 30,
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 1
+						}
+					],
+					"result": "镜子里的自己看起来精神多了。"
+				},
+				{
+					"id": "games",
+					"name": "打游戏放松",
+					"desc": "玩几局游戏放松心情。",
+					"minutes": 90,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 12
+						}
+					],
+					"result": "痛快地打了几局游戏，心情舒畅。"
+				}
+			]
+		},
+		{
+			"id": "company",
+			"name_en": "STAR TECH OFFICE",
+			"name": "星辰科技",
+			"subtitle": "你工作的互联网公司 · 二十三层",
+			"desc": "工作日可以上班赚取工资。智力越高，工资越高。",
+			"view_desc": "青蓝色玻璃幕墙映着晴空，日光照进挑高大厅。",
+			"view_desc_night": "青蓝玻璃幕墙映着街灯，挑高大厅透出清冷的光。",
+			"kind": "company",
+			"colors": [
+				"#dfe8f2",
+				"#b3c3d6",
+				"#7ac8ff"
+			],
+			"map_pos": [
+				1460,
+				290
+			],
+			"map_pin": {
+				"icon": "res://assets/map/office.png",
+				"icon_rect": [
+					396.67,
+					36.67,
+					44.67,
+					26.67
+				],
+				"label": [
+					395,
+					69
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				8,
+				22
+			],
+			"open_days": [
+				1,
+				2,
+				3,
+				4,
+				5
+			],
+			"bgm": "work",
+			"activities": [
+				{
+					"id": "work",
+					"name": "上班工作",
+					"desc": "认真完成今天的任务。",
+					"minutes": 240,
+					"stamina": 30,
+					"hours": [
+						8,
+						15
+					],
+					"salary": 260,
+					"salary_per_int": 6,
+					"daily_limit": 2,
+					"todo_done": "tutorial_work",
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "intellect",
+							"delta": 1
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": -4
+						}
+					],
+					"result": "完成了今天的工作。"
+				},
+				{
+					"id": "overtime",
+					"name": "加班",
+					"desc": "多赚一点加班费，但很累。",
+					"minutes": 120,
+					"stamina": 25,
+					"hours": [
+						17,
+						21
+					],
+					"salary": 160,
+					"salary_per_int": 3,
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": -8
+						}
+					],
+					"result": "加完班，窗外已是万家灯火。"
+				},
+				{
+					"id": "training",
+					"name": "参加内部培训",
+					"desc": "公司组织的技能培训。",
+					"minutes": 120,
+					"stamina": 10,
+					"hours": [
+						9,
+						17
+					],
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "intellect",
+							"delta": 3
+						}
+					],
+					"result": "培训内容很充实，收获不少。"
+				},
+				{
+					"id": "pantry",
+					"name": "茶水间闲聊",
+					"desc": "和同事们聊聊八卦。",
+					"minutes": 30,
+					"daily_limit": 2,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 4
+						},
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 1
+						}
+					],
+					"result": "听到了不少有趣的八卦。"
+				}
+			]
+		},
+		{
+			"id": "street",
+			"name_en": "SAKURA AVENUE",
+			"name": "樱花大道商业街",
+			"subtitle": "城市最热闹的步行街",
+			"desc": "礼品店、服装店、书店和游戏厅林立。购物、约会都很合适。",
+			"view_desc": "日光落在沿街店铺上，粉色樱花在步道上方连成一片。",
+			"view_desc_night": "沿街店铺亮着暖灯，粉色樱花在步道上方连成一片。",
+			"kind": "street",
+			"colors": [
+				"#2a2c5e",
+				"#e08a9f",
+				"#ffd27a"
+			],
+			"map_pos": [
+				960,
+				560
+			],
+			"map_pin": {
+				"icon": "res://assets/map/street.png",
+				"icon_rect": [
+					170,
+					123.33,
+					87.33,
+					32.67
+				],
+				"label": [
+					169,
+					162
+				],
+				"icon_scale": 1.4
+			},
+			"hours": [
+				10,
+				22
+			],
+			"bgm": "street",
+			"date_spot": true,
+			"activities": [
+				{
+					"id": "gift_shop",
+					"name": "礼品杂货店",
+					"desc": "鲜花、书籍、零食、各种礼物。",
+					"special": "shop",
+					"shop": "gift"
+				},
+				{
+					"id": "boutique",
+					"name": "精品服装店",
+					"desc": "提升魅力的服装与配饰。",
+					"special": "shop",
+					"shop": "boutique"
+				},
+				{
+					"id": "salon",
+					"name": "美发沙龙",
+					"desc": "换个清爽的发型。",
+					"minutes": 90,
+					"money": 200,
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 4
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 5
+						}
+					],
+					"result": "发型师的手艺不错，整个人焕然一新。"
+				},
+				{
+					"id": "arcade",
+					"name": "游戏厅",
+					"desc": "抓娃娃、打太鼓。",
+					"minutes": 60,
+					"money": 50,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 10
+						}
+					],
+					"result": "玩得很尽兴！"
+				},
+				{
+					"id": "stroll",
+					"name": "随便逛逛",
+					"desc": "看看橱窗，感受城市的热闹。",
+					"minutes": 60,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 6
+						}
+					],
+					"result": "在街上逛了一圈，心情不错。"
+				}
+			]
+		},
+		{
+			"id": "cafe",
+			"name_en": "CORNER CAFE",
+			"name": "星露咖啡馆",
+			"subtitle": "街角飘着咖啡香的小店",
+			"desc": "安静温馨的咖啡馆，适合看书、学习和约会。",
+			"view_desc": "珊瑚色条纹雨篷落下一片阴影，落地窗映着街景。",
+			"view_desc_night": "珊瑚色条纹雨篷下，落地窗透出温暖的灯光。",
+			"kind": "cafe",
+			"colors": [
+				"#d9a77a",
+				"#8a5a3c",
+				"#ffd27a"
+			],
+			"map_pos": [
+				760,
+				380
+			],
+			"map_pin": {
+				"icon": "res://assets/map/cafe.png",
+				"icon_rect": [
+					216.17,
+					24,
+					35,
+					38
+				],
+				"label": [
+					202,
+					63
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				7,
+				21
+			],
+			"bgm": "cafe",
+			"date_spot": true,
+			"activities": [
+				{
+					"id": "coffee",
+					"name": "点一杯咖啡",
+					"desc": "提神醒脑。",
+					"minutes": 30,
+					"money": 35,
+					"stamina": -12,
+					"daily_limit": 3,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 4
+						}
+					],
+					"result": "香浓的咖啡让人精神一振。"
+				},
+				{
+					"id": "read",
+					"name": "看书学习",
+					"desc": "在靠窗的位置安静地看书。",
+					"minutes": 120,
+					"money": 35,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "intellect",
+							"delta": 2
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 3
+						}
+					],
+					"result": "在咖啡香中读完了好几章。"
+				},
+				{
+					"id": "tea_time",
+					"name": "点心下午茶",
+					"desc": "蛋糕配红茶。",
+					"minutes": 45,
+					"money": 60,
+					"hours": [
+						12,
+						18
+					],
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 10
+						}
+					],
+					"result": "甜点治愈了疲惫的心。"
+				}
+			]
+		},
+		{
+			"id": "gym",
+			"name_en": "VITALITY GYM",
+			"name": "活力健身中心",
+			"subtitle": "器械齐全的综合健身房",
+			"desc": "锻炼身体，提升体质与体力上限。",
+			"view_desc": "薄荷绿饰边勾勒出建筑轮廓，透过玻璃能看见运动区。",
+			"view_desc_night": "薄荷绿的灯光勾勒出球场，透过玻璃能看见运动区。",
+			"kind": "gym",
+			"colors": [
+				"#5a6478",
+				"#2c313d",
+				"#ff7a7a"
+			],
+			"map_pos": [
+				1320,
+				780
+			],
+			"map_pin": {
+				"icon": "res://assets/map/gym.png",
+				"icon_rect": [
+					312.67,
+					238.67,
+					35.33,
+					28
+				],
+				"label": [
+					292,
+					271
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				6,
+				23
+			],
+			"bgm": "gym",
+			"activities": [
+				{
+					"id": "strength",
+					"name": "力量训练",
+					"desc": "器械训练，增强体质。",
+					"minutes": 90,
+					"money": 30,
+					"stamina": 25,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 2
+						}
+					],
+					"result": "完成了一组扎实的力量训练。"
+				},
+				{
+					"id": "cardio",
+					"name": "有氧训练",
+					"desc": "跑步机、动感单车。",
+					"minutes": 60,
+					"money": 30,
+					"stamina": 20,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 1
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 4
+						}
+					],
+					"result": "挥汗如雨，身心舒畅。"
+				},
+				{
+					"id": "pt",
+					"name": "私教课",
+					"desc": "专业教练一对一指导。",
+					"minutes": 90,
+					"money": 300,
+					"stamina": 30,
+					"daily_limit": 1,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 4
+						},
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 1
+						}
+					],
+					"result": "在教练的指导下，训练效率高了很多。"
+				},
+				{
+					"id": "gym_shop",
+					"name": "前台补给",
+					"desc": "运动饮料、蛋白棒。",
+					"special": "shop",
+					"shop": "gym"
+				}
+			]
+		},
+		{
+			"id": "park",
+			"name_en": "CENTRAL PARK",
+			"name": "中央公园",
+			"subtitle": "城市中心的绿洲",
+			"desc": "晨跑、散步、写生……很多人都喜欢来这里。",
+			"view_desc": "日光穿过林间步道，喷泉溅起淡青色的水光。",
+			"view_desc_night": "一圈暖灯绕着林间步道，喷泉映出淡青色的水光。",
+			"kind": "park",
+			"colors": [
+				"#9fd3f0",
+				"#e6f2d8",
+				"#ffd27a"
+			],
+			"map_pos": [
+				520,
+				300
+			],
+			"map_pin": {
+				"icon": "res://assets/map/park.png",
+				"icon_rect": [
+					28,
+					83,
+					102.45,
+					85.68
+				],
+				"label": [
+					52,
+					164
+				]
+			},
+			"hours": [
+				5,
+				24
+			],
+			"bgm": "park",
+			"date_spot": true,
+			"activities": [
+				{
+					"id": "jog",
+					"name": "慢跑",
+					"desc": "沿着湖边跑上几圈。",
+					"minutes": 60,
+					"stamina": 15,
+					"hours": [
+						5,
+						20
+					],
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 1
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 4
+						}
+					],
+					"result": "跑完步，呼吸着新鲜空气。"
+				},
+				{
+					"id": "walk",
+					"name": "散步",
+					"desc": "放空大脑，慢慢走走。",
+					"minutes": 45,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 8
+						}
+					],
+					"result": "在公园里散步，心情平静了许多。"
+				},
+				{
+					"id": "bench",
+					"name": "长椅上发呆",
+					"desc": "什么也不做，休息一下。",
+					"minutes": 30,
+					"stamina": -8,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 3
+						}
+					],
+					"result": "看着来来往往的行人，时间慢了下来。"
+				}
+			]
+		},
+		{
+			"id": "restaurant",
+			"name_en": "SKY RESTAURANT",
+			"name": "云端餐厅",
+			"subtitle": "高楼顶层的景观餐厅与酒吧",
+			"desc": "午餐实惠，晚餐浪漫，夜晚还有安静的吧台。",
+			"view_desc": "半圆形露台临河而建，日光在水面上泛起细碎的倒影。",
+			"view_desc_night": "半圆形的临河露台上，餐桌灯与水面的倒影相映。",
+			"kind": "restaurant",
+			"colors": [
+				"#2a1b3a",
+				"#6b3a2a",
+				"#ffb36b"
+			],
+			"map_pos": [
+				1640,
+				600
+			],
+			"map_pin": {
+				"icon": "res://assets/map/restaurant.png",
+				"icon_rect": [
+					465.33,
+					180.33,
+					45.33,
+					31.33
+				],
+				"label": [
+					462,
+					214
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				11,
+				24
+			],
+			"unlock": {
+				"day_min": 3
+			},
+			"unlock_hint": "第 3 天开放",
+			"bgm": "restaurant",
+			"date_spot": true,
+			"activities": [
+				{
+					"id": "lunch",
+					"name": "午餐套餐",
+					"desc": "实惠又美味。",
+					"minutes": 60,
+					"money": 68,
+					"stamina": -20,
+					"hours": [
+						11,
+						15
+					],
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 5
+						}
+					],
+					"result": "吃得很饱，下午又有力气了。"
+				},
+				{
+					"id": "dinner",
+					"name": "精致晚餐",
+					"desc": "犒劳一下自己。",
+					"minutes": 90,
+					"money": 220,
+					"stamina": -25,
+					"hours": [
+						17,
+						23
+					],
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 15
+						},
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 1
+						}
+					],
+					"result": "一顿丰盛的晚餐，享受城市夜景。"
+				},
+				{
+					"id": "bar",
+					"name": "吧台小酌",
+					"desc": "来一杯鸡尾酒。",
+					"minutes": 60,
+					"money": 120,
+					"hours": [
+						19,
+						24
+					],
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 10
+						},
+						{
+							"type": "stat",
+							"stat": "charm",
+							"delta": 1
+						}
+					],
+					"result": "微醺的感觉刚刚好。"
+				}
+			]
+		},
+		{
+			"id": "cinema",
+			"name_en": "STARLIGHT CINEMA",
+			"name": "星光影城",
+			"subtitle": "全城最大的电影院",
+			"desc": "看一场电影，享受两个小时的另一种人生。",
+			"view_desc": "日光映在玫红色的阶梯门廊上，银幕的故事从这里开始。",
+			"view_desc_night": "玫红色的阶梯门廊把夜色照亮，银幕的故事从这里开始。",
+			"kind": "cinema",
+			"colors": [
+				"#1a1030",
+				"#3a1a2a",
+				"#7ac8ff"
+			],
+			"map_pos": [
+				1170,
+				410
+			],
+			"map_pin": {
+				"icon": "res://assets/map/cinema.png",
+				"icon_rect": [
+					159.33,
+					218.61,
+					34,
+					34.9
+				],
+				"label": [
+					148,
+					257
+				],
+				"icon_scale": 1.6
+			},
+			"hours": [
+				10,
+				25
+			],
+			"unlock": {
+				"any": [
+					{
+						"day_min": 3
+					},
+					{
+						"items": {
+							"movie_ticket": 1
+						}
+					}
+				]
+			},
+			"unlock_hint": "第 3 天开放（持有电影票可提前入场）",
+			"bgm": "cinema",
+			"date_spot": true,
+			"activities": [
+				{
+					"id": "movie",
+					"name": "看电影",
+					"desc": "看一部正在热映的电影。",
+					"minutes": 150,
+					"money": 60,
+					"stamina": 5,
+					"effects": [
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 18
+						}
+					],
+					"result": "电影很精彩，意犹未尽。"
+				},
+				{
+					"id": "free_movie",
+					"name": "用免费票看电影",
+					"desc": "使用免费电影票。",
+					"minutes": 150,
+					"stamina": 5,
+					"conditions": {
+						"items": {
+							"movie_ticket": 1
+						}
+					},
+					"locked_text": "没有免费电影票",
+					"hide_when_locked": true,
+					"effects": [
+						{
+							"type": "item",
+							"id": "movie_ticket",
+							"delta": -1
+						},
+						{
+							"type": "stat",
+							"stat": "mood",
+							"delta": 18
+						}
+					],
+					"result": "白嫖的电影格外好看！"
+				},
+				{
+					"id": "cinema_shop",
+					"name": "影城小卖部",
+					"desc": "爆米花与周边。",
+					"special": "shop",
+					"shop": "cinema"
+				}
+			]
+		}
+	]
+}

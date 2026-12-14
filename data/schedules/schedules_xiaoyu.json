@@ -1,0 +1,16 @@
+{
+	"character": "xiaoyu",
+	"default_activity": "在出租屋里画画",
+	"_说明": "按顺序匹配第一条满足的条目。weekdays: 1=周一…7=周日；slots: morning/forenoon/afternoon/dusk/evening/late_night；busy=true 表示该时间不接受约会。",
+	"entries": [
+		{"weekdays": [1, 2, 3, 4, 5], "slots": ["forenoon", "afternoon"], "location": "cafe", "activity": "在吧台煮咖啡", "busy": true},
+		{"weekdays": [1, 3, 5], "slots": ["dusk"], "weather": ["sunny", "cloudy"], "location": "park", "activity": "在长椅上写生"},
+		{"weekdays": [1, 2, 3, 4, 5], "slots": ["dusk"], "location": "cafe", "activity": "收拾店面", "busy": true},
+		{"weekdays": [5], "slots": ["evening"], "location": "street", "activity": "在文具店挑画材"},
+		{"weekdays": [6], "slots": ["forenoon"], "location": "cafe", "activity": "周末早班", "busy": true},
+		{"weekdays": [6], "slots": ["afternoon"], "location": "street", "activity": "在书店看绘本"},
+		{"weekdays": [7], "slots": ["forenoon", "afternoon"], "weather": ["sunny", "cloudy"], "location": "park", "activity": "在公园喂猫、写生"},
+		{"weekdays": [7], "slots": ["afternoon"], "location": "cafe", "activity": "以客人身份来店里看书"},
+		{"weekdays": [7], "slots": ["evening"], "location": "cinema", "activity": "一个人看动画电影"}
+	]
+}

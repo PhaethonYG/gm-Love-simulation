@@ -1,0 +1,255 @@
+{
+	"events": [
+		{
+			"id": "xq_01_meet",
+			"title": "初遇 · 健身房的魔鬼教练",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 10,
+			"minutes": 40,
+			"conditions": {
+				"location": "gym",
+				"present": [
+					"xiaqing"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "stranger"
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_02_run",
+			"title": "晨光中的奔跑",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 9,
+			"minutes": 60,
+			"conditions": {
+				"location": "park",
+				"slots": [
+					"morning"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage_min": "acquaintance",
+						"affection": 8
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_03_hint",
+			"title": "",
+			"char": "xiaqing",
+			"trigger": "talk",
+			"type": "repeat",
+			"cooldown_days": 3,
+			"replay": false,
+			"priority": 5,
+			"minutes": 10,
+			"conditions": {
+				"stats_max": {
+					"fitness": 13
+				},
+				"rel": {
+					"xiaqing": {
+						"stage": "acquaintance",
+						"affection": 25,
+						"trust": 15
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_03_contact",
+			"title": "训练搭档",
+			"char": "xiaqing",
+			"trigger": "talk",
+			"type": "once",
+			"priority": 10,
+			"minutes": 20,
+			"conditions": {
+				"stats": {
+					"fitness": 14
+				},
+				"rel": {
+					"xiaqing": {
+						"stage": "acquaintance",
+						"affection": 25,
+						"trust": 15
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_04_hotpot",
+			"title": "特辣火锅挑战",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 9,
+			"minutes": 90,
+			"conditions": {
+				"location": "restaurant",
+				"slots": [
+					"evening"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage_min": "friend"
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_05_injury",
+			"title": "膝盖上的旧伤",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 9,
+			"minutes": 60,
+			"conditions": {
+				"location": "gym",
+				"slots": [
+					"dusk",
+					"evening"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"events_done": [
+					"xq_04_hotpot"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend",
+						"affection": 42,
+						"trust": 32
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_06_rain",
+			"title": "雨天的健身房",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 10,
+			"minutes": 60,
+			"conditions": {
+				"days_since_event": {
+					"xq_03_contact": 10
+				},
+				"location": "gym",
+				"weather": [
+					"rain",
+					"cloudy"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"events_done": [
+					"xq_05_injury"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend",
+						"intimacy": 18
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_06b_reconcile",
+			"title": "清晨跑道上的和解",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "repeat",
+			"cooldown_days": 3,
+			"replay": false,
+			"priority": 10,
+			"minutes": 40,
+			"conditions": {
+				"days_since_event": {
+					"xq_06_rain": 2
+				},
+				"location": "park",
+				"slots": [
+					"morning"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"flags": {
+					"xq_rain_failed": true
+				},
+				"rel": {
+					"xiaqing": {
+						"stage": "friend",
+						"trust": 28
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_07_confession",
+			"title": "终点线上的告白",
+			"char": "xiaqing",
+			"trigger": "talk",
+			"type": "repeat",
+			"cooldown_days": 2,
+			"replay": true,
+			"priority": 10,
+			"minutes": 60,
+			"conditions": {
+				"days_since_event": {
+					"xq_06_rain": 5
+				},
+				"events_done": [
+					"xq_06_rain"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "ambiguous",
+						"affection": 75,
+						"trust": 60,
+						"intimacy": 45
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_08_studio",
+			"title": "一起奔跑的未来",
+			"char": "xiaqing",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 19,
+			"minutes": 180,
+			"conditions": {
+				"days_since_event": {
+					"xq_07_confession": 3
+				},
+				"rel": {
+					"xiaqing": {
+						"stage": "lover",
+						"affection": 88,
+						"intimacy": 62
+					}
+				}
+			}
+		}
+	]
+}

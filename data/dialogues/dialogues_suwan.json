@@ -1,0 +1,169 @@
+{
+	"sw_01_meet": [
+		{"bg": "company"},
+		{"text": "早会上，部门经理领着一位穿着深色西装的女人走了进来。"},
+		{"show": "suwan", "expr": "normal"},
+		{"who": "suwan", "expr": "normal", "text": "我是苏婉，从今天起负责「星图」项目。我只说三件事：不准迟到，不准敷衍，不准找借口。"},
+		{"text": "会议室里鸦雀无声。散会后，她径直走到了你的工位前。"},
+		{"who": "suwan", "expr": "normal", "text": "你就是{player}？上周那份竞品分析是你写的？"},
+		{"choice": [
+			{"text": "是的。有哪里需要改进吗？", "effects": [{"type": "rel", "char": "suwan", "affection": 3, "trust": 5}], "goto": "humble"},
+			{"text": "是我写的。苏总监觉得怎么样？", "effects": [{"type": "rel", "char": "suwan", "affection": 4, "trust": 2}], "goto": "confident"},
+			{"text": "苏总监您真年轻漂亮啊！", "effects": [{"type": "rel", "char": "suwan", "affection": -3, "trust": -3}], "goto": "flatter"}
+		]},
+		{"label": "humble"},
+		{"who": "suwan", "expr": "normal", "text": "数据详实，结论太保守。下次把你真正的判断写出来，不要怕错。"},
+		{"goto": "end"},
+		{"label": "confident"},
+		{"who": "suwan", "expr": "smile", "text": "……有自信是好事。数据不错，结论保守了。下次大胆一点。"},
+		{"goto": "end"},
+		{"label": "flatter"},
+		{"who": "suwan", "expr": "angry", "text": "我不需要奉承。把夸人的心思用在工作上。", "voice": "suwan/sw_v01"},
+		{"label": "end"},
+		{"text": "她转身离开，高跟鞋的声音干脆利落。"},
+		{"effects": [{"type": "stage", "char": "suwan", "stage": "acquaintance"}]}
+	],
+	"sw_02_overtime": [
+		{"bg": "company"},
+		{"text": "傍晚，办公室里的人陆续走光了。只有总监办公室还亮着灯。"},
+		{"show": "suwan", "expr": "sad"},
+		{"text": "你路过时，看见苏婉正揉着太阳穴，盯着屏幕上密密麻麻的表格。"},
+		{"who": "suwan", "expr": "normal", "text": "……还没走？正好。这份预算表的数据对不上，你来看看。"},
+		{"text": "你坐下来，逐行核对。半个小时后，你找到了一个被错误引用的单元格。"},
+		{"who": "suwan", "expr": "surprised", "text": "……就是这里。我看了一个下午都没发现。"},
+		{"who": "suwan", "expr": "smile", "text": "你倒是比我想象中靠谱。", "voice": "suwan/sw_v02"},
+		{"choice": [
+			{"text": "总监也早点休息吧，别太累了。", "effects": [{"type": "rel", "char": "suwan", "affection": 5, "trust": 4}]},
+			{"text": "我去楼下买两份宵夜？", "effects": [{"type": "rel", "char": "suwan", "affection": 4, "trust": 3, "intimacy": 2}, {"type": "money", "delta": -40}]}
+		]},
+		{"who": "suwan", "expr": "normal", "text": "……谢谢。今天辛苦了。"},
+		{"effects": [{"type": "rel", "char": "suwan", "trust": 6}, {"type": "stat", "stat": "intellect", "delta": 1}]}
+	],
+	"sw_03_contact": [
+		{"show": "suwan", "expr": "normal"},
+		{"who": "suwan", "expr": "normal", "text": "{player}，下周的项目节点你来跟进。这是我的私人号码，紧急情况可以直接打。"},
+		{"text": "她递过来一张名片，背面用钢笔写着一串数字。"},
+		{"who": "suwan", "expr": "shy", "text": "……工作以外的事情，也不是不可以。不过别在半夜发什么无聊的消息。"},
+		{"effects": [{"type": "stage", "char": "suwan", "stage": "friend"}, {"type": "contact", "char": "suwan"}, {"type": "rel", "char": "suwan", "affection": 3, "trust": 4}]}
+	],
+	"sw_04_bar": [
+		{"bg": "restaurant"},
+		{"text": "周五晚上的云端餐厅，吧台边，你看到了一个意想不到的身影。"},
+		{"show": "suwan", "expr": "normal", "outfit": "casual"},
+		{"text": "苏婉换下了西装，穿着一件简单的针织衫，面前放着一杯红酒。灯光下，她的侧脸看起来比平时柔和许多。"},
+		{"cg": "sw_cg_bar"},
+		{"who": "suwan", "expr": "surprised", "text": "……被你看到了。坐吧，今晚不谈工作。", "voice": "suwan/sw_v03"},
+		{"text": "酒过三巡，她转动着酒杯，忽然开口。"},
+		{"who": "suwan", "expr": "sad", "text": "你知道吗，三年前的今天，本来应该是我的婚礼。"},
+		{"who": "suwan", "expr": "sad", "text": "婚礼前一个月，我发现他和别人在一起。……很俗套的故事，对吧？"},
+		{"choice": [
+			{"text": "那不是你的错。", "effects": [{"type": "rel", "char": "suwan", "affection": 5, "trust": 8}]},
+			{"text": "（默默为她倒满酒）今晚我陪你。", "effects": [{"type": "rel", "char": "suwan", "affection": 6, "trust": 5, "intimacy": 4}, {"type": "money", "delta": -120}]}
+		]},
+		{"cg": ""},
+		{"who": "suwan", "expr": "normal", "text": "……从那以后，我就只相信工作。工作不会背叛你。"},
+		{"who": "suwan", "expr": "smile", "text": "今天的事，你就当没听过。周一见，{player}。"},
+		{"effects": [{"type": "stat", "stat": "mood", "delta": 5}]}
+	],
+	"sw_05_presentation": [
+		{"bg": "company"},
+		{"text": "今天是「星图」项目向董事会提案的日子。会议开始前十分钟，苏婉匆匆找到了你。"},
+		{"show": "suwan", "expr": "sad"},
+		{"who": "suwan", "expr": "sad", "text": "核心数据的版本错了……投影里的还是上周的旧稿。来不及重做了。"},
+		{"text": "这是你第一次看到她慌张的样子。"},
+		{"choice": [
+			{"text": "我昨晚刚好按最新数据做了备份，马上替换！", "if": {"stats": {"intellect": 28}}, "effects": [{"type": "rel", "char": "suwan", "affection": 6, "trust": 12}], "goto": "save"},
+			{"text": "我来口头补充最新数据，你只管讲。", "effects": [{"type": "rel", "char": "suwan", "affection": 5, "trust": 9}], "goto": "help"},
+			{"text": "要不……跟董事会申请改期？", "effects": [{"type": "rel", "char": "suwan", "trust": -3}], "goto": "delay"}
+		]},
+		{"label": "save"},
+		{"text": "你在最后一分钟完成了替换。提案进行得异常顺利，董事长当场拍板通过。"},
+		{"goto": "end"},
+		{"label": "help"},
+		{"text": "会上，每当讲到关键数据，你都及时补充了最新的数字。虽然有些惊险，提案最终还是通过了。"},
+		{"goto": "end"},
+		{"label": "delay"},
+		{"who": "suwan", "expr": "normal", "text": "……不行。今天必须讲。我自己想办法。"},
+		{"text": "她硬着头皮讲完了提案。结果是「再议」。"},
+		{"end": true},
+		{"label": "end"},
+		{"who": "suwan", "expr": "smile", "text": "{player}。……谢谢你。今天如果没有你，我就完了。"},
+		{"who": "suwan", "expr": "shy", "text": "我很久没有这样……依靠过别人了。"},
+		{"effects": [{"type": "rel", "char": "suwan", "intimacy": 4}, {"type": "money", "delta": 1000}, {"type": "toast", "text": "提案成功，获得项目奖金 ¥1000"}]}
+	],
+	"sw_06_taxi": [
+		{"bg": "taxi"},
+		{"text": "加完班走出大楼，天空阴沉沉的，很快下起了雨。苏婉站在门口，看着手机上排到一百多位的打车队列。"},
+		{"show": "suwan", "expr": "normal", "outfit": "casual"},
+		{"who": "suwan", "expr": "normal", "text": "……看来今天要等很久了。"},
+		{"text": "好不容易拦到一辆出租车，你们一起坐进了后座。车窗外，城市的灯光被雨水晕成一片。"},
+		{"cg": "sw_cg_taxi"},
+		{"text": "车子摇摇晃晃。不知过了多久，肩膀上忽然一沉——她靠着你睡着了。"},
+		{"choice": [
+			{"text": "（一动不动，让她安心地睡）", "effects": [{"type": "stage", "char": "suwan", "stage": "ambiguous"}, {"type": "rel", "char": "suwan", "affection": 6, "trust": 6, "intimacy": 8}], "goto": "still"},
+			{"text": "（轻轻把外套披在她身上）", "effects": [{"type": "stage", "char": "suwan", "stage": "ambiguous"}, {"type": "rel", "char": "suwan", "affection": 8, "trust": 5, "intimacy": 6}], "goto": "coat"}
+		]},
+		{"label": "still"},
+		{"text": "快到她家时，她醒了。发现自己靠在你肩上，她愣了几秒，却没有马上坐直。"},
+		{"goto": "end"},
+		{"label": "coat"},
+		{"text": "她迷迷糊糊地拉紧了外套，嘴角微微上扬。"},
+		{"label": "end"},
+		{"who": "suwan", "expr": "shy", "text": "……我平时不会在别人面前睡着的。"},
+		{"who": "suwan", "expr": "shy", "text": "外套明天还你。……晚安，{player}。"},
+		{"cg": ""}
+	],
+	"sw_07_confession": [
+		{"show": "suwan", "expr": "normal"},
+		{"who": "suwan", "expr": "normal", "text": "下班后，来一趟天台。有话跟你说。"},
+		{"choice": [
+			{"text": "好，我会去的。", "goto": "go"},
+			{"text": "今天恐怕不行……", "goto": "later"}
+		]},
+		{"label": "later"},
+		{"who": "suwan", "expr": "normal", "text": "……知道了。"},
+		{"end": true},
+		{"label": "go"},
+		{"bg": "night_street"},
+		{"text": "公司天台。夜风吹乱了她的长发，脚下是整座城市的灯火。"},
+		{"who": "suwan", "expr": "normal", "text": "{player}，我二十九岁了。我不年轻了，没时间玩暧昧的游戏。"},
+		{"who": "suwan", "expr": "sad", "text": "我曾经把一切都交给一个人，结果输得很惨。所以我只问一次——", "voice": "suwan/sw_v04"},
+		{"who": "suwan", "expr": "normal", "text": "你对我，是认真的吗？"},
+		{"choice": [
+			{"text": "我是认真的。我想和你一起走下去。", "goto": "yes"},
+			{"text": "……我还没想清楚。", "goto": "no"}
+		]},
+		{"label": "no"},
+		{"who": "suwan", "expr": "sad", "text": "……好。那就等你想清楚。"},
+		{"effects": [{"type": "rel", "char": "suwan", "trust": -5}, {"type": "mood", "char": "suwan", "delta": -20}]},
+		{"end": true},
+		{"label": "yes"},
+		{"if": {"rel": {"suwan": {"mood_min": 35}}}, "goto": "accept", "else": "wait"},
+		{"label": "wait"},
+		{"who": "suwan", "expr": "sad", "text": "……对不起。我以为我准备好了。可是听到你这么说，我却害怕了。"},
+		{"who": "suwan", "expr": "normal", "text": "再给我一点时间。我会给你答案。"},
+		{"end": true},
+		{"label": "accept"},
+		{"bgm": "romance"},
+		{"cg": "sw_cg_confess"},
+		{"who": "suwan", "expr": "smile", "text": "……笨蛋。你知道我等这句话等了多久吗。"},
+		{"text": "她向前一步，额头抵在你的胸口。你感觉到衬衫被什么打湿了一小片。"},
+		{"who": "suwan", "expr": "shy", "text": "以后在公司，我还是苏总监。但是下班以后……我只是苏婉。"},
+		{"cg": ""},
+		{"effects": [{"type": "stage", "char": "suwan", "stage": "lover"}, {"type": "rel", "char": "suwan", "affection": 10, "trust": 8, "intimacy": 10}, {"type": "stat", "stat": "mood", "delta": 30}]},
+		{"text": "——这一天，你们成为了恋人。"}
+	],
+	"sw_08_ending": [
+		{"bg": "company"},
+		{"text": "「星图」项目上线的庆功会上，苏婉站在台上发言。"},
+		{"show": "suwan", "expr": "smile"},
+		{"who": "suwan", "expr": "smile", "text": "这个项目的成功，要感谢每一位同事。尤其是——"},
+		{"text": "她的目光越过人群，落在你身上。"},
+		{"who": "suwan", "expr": "shy", "text": "——尤其是一直站在我身边的那个人。"},
+		{"text": "台下一片哗然。她却只是微微一笑，走下台，在所有人的注视下，牵起了你的手。"},
+		{"who": "suwan", "expr": "smile", "text": "走吧，{player}。今晚不谈工作。"},
+		{"video": "sw_ending_movie"},
+		{"effects": [{"type": "ending", "id": "suwan_true"}, {"type": "flag", "key": "sw_ending", "value": true}, {"type": "stat", "stat": "mood", "delta": 30}]},
+		{"text": "【苏婉路线 · 完】\n——你们的故事还会继续。"}
+	]
+}

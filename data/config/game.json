@@ -1,0 +1,237 @@
+{
+	"game_title": "都市物语",
+	"start": {
+		"year": 2026,
+		"month": 4,
+		"day": 1,
+		"weather": "sunny",
+		"money": 3000,
+		"location": "apartment",
+		"player_name": "周远",
+		"stats": {
+			"stamina": 100,
+			"mood": 70,
+			"charm": 10,
+			"intellect": 10,
+			"fitness": 10
+		},
+		"items": {
+			"energy_drink": 1
+		}
+	},
+	"stages": [
+		"stranger",
+		"acquaintance",
+		"friend",
+		"ambiguous",
+		"lover"
+	],
+	"stage_names": {
+		"stranger": "陌生人",
+		"acquaintance": "相识",
+		"friend": "朋友",
+		"ambiguous": "暧昧",
+		"lover": "恋人"
+	},
+	"caps": {
+		"stranger": {
+			"affection": 15,
+			"trust": 10,
+			"intimacy": 5
+		},
+		"acquaintance": {
+			"affection": 35,
+			"trust": 25,
+			"intimacy": 10
+		},
+		"friend": {
+			"affection": 60,
+			"trust": 50,
+			"intimacy": 30
+		},
+		"ambiguous": {
+			"affection": 85,
+			"trust": 75,
+			"intimacy": 60
+		},
+		"lover": {
+			"affection": 100,
+			"trust": 100,
+			"intimacy": 100
+		}
+	},
+	"weather": {
+		"spring": {
+			"sunny": 5,
+			"cloudy": 3,
+			"rain": 3
+		},
+		"summer": {
+			"sunny": 6,
+			"cloudy": 2,
+			"rain": 3
+		},
+		"autumn": {
+			"sunny": 5,
+			"cloudy": 4,
+			"rain": 2
+		},
+		"winter": {
+			"sunny": 4,
+			"cloudy": 4,
+			"rain": 1,
+			"snow": 2
+		}
+	},
+	"topics": {
+		"work": "工作",
+		"food": "美食",
+		"movie": "电影",
+		"sports": "运动",
+		"books": "读书",
+		"music": "音乐",
+		"travel": "旅行",
+		"animals": "小动物",
+		"fashion": "时尚",
+		"dreams": "梦想",
+		"weather": "天气"
+	},
+	"topic_openers": {
+		"work": [
+			"最近工作还顺利吗？",
+			"每天上班都在忙些什么呢？"
+		],
+		"food": [
+			"这附近有什么好吃的推荐吗？",
+			"你平时喜欢吃什么？"
+		],
+		"movie": [
+			"最近有看什么电影吗？",
+			"你喜欢什么类型的电影？"
+		],
+		"sports": [
+			"你平时运动吗？",
+			"我最近想开始锻炼身体……"
+		],
+		"books": [
+			"最近在读什么书？",
+			"你喜欢看书吗？"
+		],
+		"music": [
+			"平时都听什么音乐？",
+			"有没有最近单曲循环的歌？"
+		],
+		"travel": [
+			"如果放长假，你最想去哪里？",
+			"你去过最喜欢的地方是哪里？"
+		],
+		"animals": [
+			"你喜欢小动物吗？",
+			"公园里好像有只流浪猫，你见过吗？"
+		],
+		"fashion": [
+			"你今天的打扮很好看。",
+			"你平时都在哪里买衣服？"
+		],
+		"dreams": [
+			"你有什么梦想吗？",
+			"十年后，你想成为什么样的人？"
+		],
+		"weather": [
+			"今天天气还不错呢。",
+			"最近的天气真是变化无常。"
+		]
+	},
+	"phone_topics": {
+		"work": "今天工作好累啊，你那边怎么样？",
+		"food": "刚吃到一家很好吃的店！下次推荐给你。",
+		"movie": "最近有部新片评价很高，你看了吗？",
+		"sports": "今天去锻炼了，浑身酸痛哈哈。",
+		"books": "最近在读一本书，读到一句话想分享给你。",
+		"music": "这首歌我最近一直在听，分享给你～",
+		"travel": "突然好想去旅行啊，你最想去哪？",
+		"animals": "路上看到一只超可爱的猫！",
+		"fashion": "今天买了件新衣服，感觉还不错。",
+		"dreams": "睡前突然在想，你小时候的梦想是什么？",
+		"weather": "今天的天气好舒服，你那边呢？"
+	},
+	"message_chance": {
+		"stranger": 0.0,
+		"acquaintance": 0.0,
+		"friend": 0.3,
+		"ambiguous": 0.5,
+		"lover": 0.75
+	},
+	"invite_hours": [
+		10,
+		14,
+		19
+	],
+	"date_cost": {
+		"cafe": 80,
+		"park": 0,
+		"restaurant": 320,
+		"cinema": 120,
+		"street": 150
+	},
+	"shops": {
+		"gift": "商业街 · 礼品杂货店",
+		"boutique": "商业街 · 精品服装店",
+		"cinema": "影城小卖部",
+		"gym": "健身房前台"
+	},
+	"item_types": {
+		"gift": "礼物",
+		"consumable": "消耗品",
+		"book": "书籍",
+		"clothes": "服装",
+		"key": "重要物品"
+	},
+	"endings": {
+		"xiaoyu_true": "林小雨 · 雨后的绘本",
+		"xiaqing_true": "夏晴 · 一起奔跑的未来",
+		"suwan_true": "苏婉 · 并肩而行"
+	},
+	"backgrounds": {
+		"title": {
+			"kind": "title",
+			"colors": [
+				"#0a0d2a",
+				"#3d2a63",
+				"#ff7aa2"
+			]
+		},
+		"night_street": {
+			"kind": "street",
+			"colors": [
+				"#0c1130",
+				"#2c2350",
+				"#ff9ec0"
+			]
+		},
+		"riverside": {
+			"kind": "park",
+			"colors": [
+				"#1a1f4a",
+				"#ff9a7a",
+				"#ffd27a"
+			]
+		},
+		"taxi": {
+			"kind": "street",
+			"colors": [
+				"#10142c",
+				"#2a3050",
+				"#ffd27a"
+			]
+		}
+	},
+	"player": {
+		"portrait_half": [
+			238,
+			0,
+			600,
+			800
+		]
+	}
+}

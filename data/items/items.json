@@ -1,0 +1,25 @@
+{
+	"items": [
+		{"id": "daisy", "name": "白色雏菊花束", "type": "gift", "price": 120, "tags": ["flower", "cute"], "shops": ["gift"], "color": "#f2f2e6", "desc": "清新素雅的小雏菊，花语是「藏在心底的爱」。"},
+		{"id": "rose", "name": "红玫瑰", "type": "gift", "price": 260, "tags": ["flower", "romantic", "luxury"], "shops": ["gift"], "color": "#d6304a", "desc": "热烈的红玫瑰。送给普通朋友可能有点太直接了。"},
+		{"id": "picture_book", "name": "精装绘本", "type": "gift", "price": 150, "tags": ["book", "art", "cute"], "shops": ["gift"], "color": "#8fc7e8", "desc": "插画精美的绘本，适合大人阅读。"},
+		{"id": "mystery_novel", "name": "推理小说", "type": "gift", "price": 80, "tags": ["book"], "shops": ["gift"], "color": "#3b3f5c", "desc": "当红作家的本格推理新作。"},
+		{"id": "cat_plush", "name": "猫咪玩偶", "type": "gift", "price": 160, "tags": ["cute"], "shops": ["gift"], "color": "#f2c38a", "desc": "软乎乎的橘猫玩偶。"},
+		{"id": "chocolate", "name": "手工巧克力", "type": "gift", "price": 90, "tags": ["sweet", "food"], "shops": ["gift"], "color": "#6b3f2a", "desc": "包装精致的手工巧克力。"},
+		{"id": "wine", "name": "勃艮第红酒", "type": "gift", "price": 480, "tags": ["alcohol", "luxury"], "shops": ["boutique"], "color": "#7a1f3d", "desc": "口感醇厚的进口红酒。"},
+		{"id": "perfume", "name": "香水", "type": "gift", "price": 680, "tags": ["luxury", "fashion"], "shops": ["boutique"], "color": "#e6b8e8", "desc": "淡雅的木质调香水。"},
+		{"id": "sports_bottle", "name": "运动水壶", "type": "gift", "price": 140, "tags": ["sport"], "shops": ["gym", "gift"], "color": "#5fc7d8", "desc": "保冷保温的大容量运动水壶。"},
+		{"id": "protein_bar", "name": "蛋白棒礼盒", "type": "gift", "price": 100, "tags": ["sport", "food"], "shops": ["gym"], "color": "#d8a75f", "desc": "低糖高蛋白，健身人士的最爱。"},
+		{"id": "headphones", "name": "运动蓝牙耳机", "type": "gift", "price": 900, "tags": ["sport", "music", "tech"], "shops": ["boutique"], "color": "#2f2f3a", "desc": "防汗防水，跑步时也不会掉。"},
+		{"id": "jazz_record", "name": "爵士黑胶唱片", "type": "gift", "price": 350, "tags": ["music", "art"], "shops": ["boutique"], "color": "#1c1c24", "desc": "经典爵士专辑的复刻黑胶。"},
+		{"id": "sketch_set", "name": "专业画材套装", "type": "gift", "price": 380, "tags": ["art"], "shops": ["gift"], "color": "#f29e6b", "desc": "进口水彩颜料与画笔的套装。"},
+		{"id": "movie_ticket", "name": "免费电影票", "type": "key", "price": 0, "tags": ["movie"], "giftable": false, "color": "#7ac8ff", "desc": "星光影城的免费观影券，可在影城使用。"},
+		{"id": "energy_drink", "name": "功能饮料", "type": "consumable", "price": 25, "shops": ["gift", "gym"], "color": "#ffd23f", "desc": "喝下后恢复 25 点体力。", "use_effects": [{"type": "stat", "stat": "stamina", "delta": 25}]},
+		{"id": "snack", "name": "小零食", "type": "consumable", "price": 15, "shops": ["gift"], "color": "#ff9e6b", "desc": "吃点零食，心情 +6。", "use_effects": [{"type": "stat", "stat": "mood", "delta": 6}]},
+		{"id": "popcorn", "name": "焦糖爆米花", "type": "consumable", "price": 30, "shops": ["cinema"], "color": "#ffe08a", "desc": "心情 +8，体力 +5。", "use_effects": [{"type": "stat", "stat": "mood", "delta": 8}, {"type": "stat", "stat": "stamina", "delta": 5}]},
+		{"id": "self_help", "name": "《职场进阶指南》", "type": "book", "price": 120, "shops": ["gift"], "color": "#4a6fa5", "desc": "读完后智力 +4。", "use_effects": [{"type": "stat", "stat": "intellect", "delta": 4}, {"type": "time", "minutes": 60}]},
+		{"id": "style_mag", "name": "时尚杂志", "type": "book", "price": 40, "shops": ["gift", "cinema"], "color": "#e87aa2", "desc": "学习穿搭技巧，魅力 +1，心情 +2。", "use_effects": [{"type": "stat", "stat": "charm", "delta": 1}, {"type": "stat", "stat": "mood", "delta": 2}]},
+		{"id": "shirt", "name": "质感衬衫", "type": "clothes", "price": 400, "shops": ["boutique"], "color": "#e8e8f2", "desc": "剪裁合身的衬衫。穿上后魅力 +4。", "use_effects": [{"type": "stat", "stat": "charm", "delta": 4}]},
+		{"id": "jacket", "name": "休闲夹克", "type": "clothes", "price": 900, "shops": ["boutique"], "color": "#5a6b4a", "desc": "百搭的休闲夹克。穿上后魅力 +8。", "use_effects": [{"type": "stat", "stat": "charm", "delta": 8}]}
+	]
+}

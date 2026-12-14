@@ -1,0 +1,18 @@
+{
+	"_说明": "资源映射表：将资源 id 映射到任意文件路径（res:// 或 user:// 或绝对路径）。未映射的资源按约定目录自动查找。",
+	"bgm": {
+		"work": "res://assets/audio/bgm/daily.wav",
+		"street": "res://assets/audio/bgm/daily.wav",
+		"park": "res://assets/audio/bgm/daily.wav",
+		"gym": "res://assets/audio/bgm/daily.wav",
+		"restaurant": "res://assets/audio/bgm/cafe.wav",
+		"cinema": "res://assets/audio/bgm/cafe.wav"
+	},
+	"backgrounds": {
+		"night_street": "res://assets/backgrounds/street_night.jpg"
+	},
+	"characters": {},
+	"cg": {},
+	"voice": {},
+	"videos": {}
+}

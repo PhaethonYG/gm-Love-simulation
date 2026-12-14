@@ -1,0 +1,55 @@
+{
+	"gen_01_intro": [
+		{"bg": "apartment"},
+		{"bgm": "daily"},
+		{"text": "四月一日，清晨。阳光透过窗帘的缝隙洒进这间还堆着纸箱的小公寓。"},
+		{"who": "player", "text": "终于搬好了……从今天开始，就是在这座城市的新生活了。"},
+		{"text": "你在「星辰科技」找到了一份工作。存款不多，朋友也几乎没有。不过，一切都是新的开始。"},
+		{"text": "【操作提示】\n· 右侧列表可以进行当前地点的活动，每项活动会消耗时间与体力。\n· 底部「地图」可以前往城市各处；不同时间、不同天气，遇到的人也不一样。"},
+		{"text": "【操作提示】\n· 点击场景中的人物可以搭话、聊天、送礼。关系需要通过特定剧情才能更进一步。\n· 「手机」里有消息、联系人、日历和待办事项。成为朋友后，可以用手机邀请对方约会。"},
+		{"text": "【操作提示】\n· 晚上记得回公寓睡觉。熬夜到凌晨 3 点会体力不支，睡得越晚恢复越少。\n· 每天早上会自动存档；也可以随时在「存档」中手动保存。"},
+		{"who": "player", "text": "好，先出门转转吧。听说附近有一家不错的咖啡馆……"}
+	],
+	"gen_02_wallet": [
+		{"text": "人来人往的商业街上，你注意到地上躺着一个棕色的钱包。"},
+		{"choice": [
+			{"text": "交给附近的警务亭。", "effects": [{"type": "stat", "stat": "charm", "delta": 2}, {"type": "stat", "stat": "mood", "delta": 8}], "goto": "police"},
+			{"text": "打开看看有没有失主的联系方式。", "effects": [{"type": "stat", "stat": "mood", "delta": 5}], "goto": "call"}
+		]},
+		{"label": "police"},
+		{"text": "警察记下了你的电话。傍晚，失主——一位老奶奶——专门打来电话道谢，还坚持要给你寄一盒自家做的点心。"},
+		{"effects": [{"type": "item", "id": "snack", "delta": 3}]},
+		{"end": true},
+		{"label": "call"},
+		{"text": "钱包里有一张名片。你拨通电话，十分钟后，一位气喘吁吁的大叔赶了过来，硬是塞给你两百块钱当谢礼。"},
+		{"effects": [{"type": "money", "delta": 200}]}
+	],
+	"gen_03_musician": [
+		{"text": "公园的喷泉边，一位街头艺人正弹着吉他唱歌。温柔的旋律在晚风里飘荡。"},
+		{"text": "你停下脚步听了一会儿。不知不觉间，一天的疲惫好像都被歌声带走了。"},
+		{"effects": [{"type": "stat", "stat": "mood", "delta": 10}]}
+	],
+	"gen_04_rainy_morning": [
+		{"text": "窗外下着淅淅沥沥的小雨。你泡了一杯热茶，听着雨声发了一会儿呆。"},
+		{"effects": [{"type": "stat", "stat": "mood", "delta": 4}]}
+	],
+	"gen_05_bonus": [
+		{"bg": "company"},
+		{"text": "下班前，部门经理拍了拍你的肩膀。"},
+		{"text": "「小{player}，最近的表现很不错啊！这是给你的特别奖金，继续加油！」"},
+		{"effects": [{"type": "money", "delta": 500}, {"type": "stat", "stat": "mood", "delta": 10}]}
+	],
+	"gen_06_ticket": [
+		{"text": "影城门口正在举办开业周年抽奖活动。你随手抽了一张——"},
+		{"text": "「恭喜！免费电影票一张！」"},
+		{"effects": [{"type": "item", "id": "movie_ticket", "delta": 1}]}
+	],
+	"gen_07_payday": [
+		{"text": "手机震动了一下，是银行的短信——本月的绩效奖金到账了。"},
+		{"effects": [{"type": "money", "delta": 1500}, {"type": "stat", "stat": "mood", "delta": 8}]}
+	],
+	"gen_08_weekend": [
+		{"text": "周六的早晨，不用早起上班。你在被窝里多赖了一会儿，感觉格外幸福。"},
+		{"effects": [{"type": "stat", "stat": "mood", "delta": 6}, {"type": "stat", "stat": "stamina", "delta": 10}]}
+	]
+}
