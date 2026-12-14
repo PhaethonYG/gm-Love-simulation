@@ -38,7 +38,7 @@
 		{
 			"id": "sw_08_ending", "title": "并肩而行", "char": "suwan",
 			"trigger": "morning", "type": "once", "priority": 18, "minutes": 120,
-			"conditions": {"days_since_event": {"sw_11_past": 2}, "rel": {"suwan": {"stage": "lover", "affection": 88, "intimacy": 62}}, "events_done": ["sw_11_past"]}
+			"conditions": {"days_since_event": {"sw_11_past": 2}, "weekday": [5], "rel": {"suwan": {"stage": "lover", "affection": 88, "intimacy": 62}}, "events_done": ["sw_11_past"]}
 		},
 		{
 			"id": "sw_09_kitchen", "title": "她的厨房", "char": "suwan",

@@ -24,6 +24,7 @@ func _ready() -> void:
 		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_audio", "test_save_load",
 		"test_crossover",
 		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_seeds",
+		"test_economy",
 	]
 	for t in tests:
 		_section = t
@@ -491,7 +492,7 @@ func test_save_load() -> void:
 # ---------------------------------------------------------------- 路线机器人
 
 ## 模拟玩家：每天追着目标角色的日程走，聊天、送礼、邀约、工作、睡觉，直到达成结局。
-func play_route(target: String, ending: String, max_days: int, love_gift: String, seed: int = 1) -> int:
+func play_route(target: String, ending: String, max_days: int, love_gift: String, seed: int = 1, money_log: Array = []) -> int:
 	GameState.new_game("测试员")
 	GameState.pending_morning = false
 	Gallery.reset_all()  # 结局/CG 跨存档持久，每次模拟前清空，否则会直接判定已通关
@@ -504,6 +505,7 @@ func play_route(target: String, ending: String, max_days: int, love_gift: String
 			if TimeManager.minutes < h * 60:
 				TimeManager.minutes = h * 60
 			_bot_slot(target, love_gift)
+		money_log.append(GameState.money)
 		if Gallery.has("endings", ending):
 			return TimeManager.day_index
 		TimeManager.minutes = 23 * 60
@@ -749,6 +751,21 @@ func test_route_seeds() -> void:
 			days.append(d)
 			ok(d > 0, "%s 路线种子 %d 可通关" % [r[0], sd])
 		print("  %s 多种子通关天数：%s" % [r[0], str(days)])
+
+
+## 经济统计：路线机器人每天结束时的金钱。机器人只在目标正忙、且不在公司时去上班，其余时间都用来攻略，
+## 代表「不刻意赚钱」的玩家；用于观察金钱是否构成取舍（太少会卡住，太多则失去决策价值）。
+## 苏婉白天就在公司，机器人整条路线几乎不领工资，相当于「零工资」下限：只靠开局资金和一次性奖金也要能通关。
+func test_economy() -> void:
+	for r in [["xiaoyu", "xiaoyu_true", "daisy"], ["xiaqing", "xiaqing_true", "sports_bottle"], ["suwan", "suwan_true", "mystery_novel"]]:
+		var log: Array = []
+		var d := play_route(r[0], r[1], 180, r[2], 1, log)
+		var lo: int = log.min()
+		var lo_day := log.find(lo) + 1
+		print("  %s 经济：开局 ¥3000，最低 ¥%d（第 %d 天），通关时 ¥%d，第 7/14/21 天 ¥%s" % [r[0], lo, lo_day, log[-1], str([log[mini(6, log.size() - 1)], log[mini(13, log.size() - 1)], log[mini(20, log.size() - 1)]])])
+		ok(d > 0, "%s 路线在机器人的花钱方式下可以通关" % r[0])
+		if r[0] != "suwan":
+			ok(lo > 0, "%s 路线（有上班收入）全程不会身无分文" % r[0])
 
 
 ## 音频清单：每条授权信息齐全、文件可加载；数据里引用的 bgm / 环境音 id 都能找到音频（或回退到占位）

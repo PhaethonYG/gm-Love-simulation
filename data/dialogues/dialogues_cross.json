@@ -1385,7 +1385,22 @@
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "我想请小雨给我的工作室画海报，她居然说不收钱！"
+			"text": "我想请小雨给我的工作室画海报，她居然说不收钱！",
+			"if": {
+				"events_done": [
+					"xq_06_rain"
+				]
+			}
+		},
+		{
+			"if": {
+				"events_not_done": [
+					"xq_06_rain"
+				]
+			},
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我想请小雨帮我画一张海报——以后要用在很重要的地方！她居然说不收钱！"
 		},
 		{
 			"who": "xiaoyu",
