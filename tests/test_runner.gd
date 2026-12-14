@@ -627,7 +627,7 @@ func test_route_xiaoyu() -> void:
 	_print_done("xy_")
 	ok(day > 0, "林小雨路线可以完整通关")
 	ok(Characters.stage_of("xiaoyu") == "lover", "最终成为恋人")
-	for e in ["xy_01_meet", "xy_04_contact", "xy_06_first_date", "xy_09_doubt", "xy_10_lantern", "xy_11_confession", "xy_12_ending"]:
+	for e in ["xy_01_meet", "xy_04_contact", "xy_06_first_date", "xy_09_doubt", "xy_10_lantern", "xy_11_confession", "xy_13_room", "xy_14_mother", "xy_15_last_page", "xy_12_ending"]:
 		ok(Events.is_done(e), "经历了关键剧情 %s" % e)
 	ok(Gallery.has("cg", "xy_cg_confess"), "解锁告白 CG")
 
@@ -637,10 +637,14 @@ func test_route_others() -> void:
 	print("  夏晴路线：第 %d 天达成结局（阶段 %s）" % [d1, Characters.stage_of("xiaqing")])
 	_print_done("xq_")
 	ok(d1 > 0, "夏晴路线可以通关")
+	for e in ["xq_09_public", "xq_10_plan", "xq_11_relapse"]:
+		ok(Events.is_done(e), "经历了恋人剧情 %s" % e)
 	var d2 := play_route("suwan", "suwan_true", 180, "mystery_novel")
 	print("  苏婉路线：第 %d 天达成结局（阶段 %s，智力 %d）" % [d2, Characters.stage_of("suwan"), GameState.get_stat("intellect")])
 	_print_done("sw_")
 	ok(d2 > 0, "苏婉路线可以通关")
+	for e in ["sw_09_kitchen", "sw_10_rumor", "sw_11_past"]:
+		ok(Events.is_done(e), "经历了恋人剧情 %s" % e)
 
 
 func _print_done(prefix: String) -> void:

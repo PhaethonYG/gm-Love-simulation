@@ -38,7 +38,22 @@
 		{
 			"id": "sw_08_ending", "title": "并肩而行", "char": "suwan",
 			"trigger": "morning", "type": "once", "priority": 18, "minutes": 120,
-			"conditions": {"days_since_event": {"sw_07_confession": 3}, "rel": {"suwan": {"stage": "lover", "affection": 88, "intimacy": 62}}}
+			"conditions": {"days_since_event": {"sw_11_past": 2}, "rel": {"suwan": {"stage": "lover", "affection": 88, "intimacy": 62}}, "events_done": ["sw_11_past"]}
+		},
+		{
+			"id": "sw_09_kitchen", "title": "她的厨房", "char": "suwan",
+			"trigger": "talk", "type": "once", "priority": 11, "minutes": 180,
+			"conditions": {"days_since_event": {"sw_07_confession": 2}, "events_not_done": ["sw_08_ending"], "weekday": [5, 6, 7], "rel": {"suwan": {"stage": "lover"}}}
+		},
+		{
+			"id": "sw_10_rumor", "title": "茶水间的传言", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 11, "minutes": 60,
+			"conditions": {"days_since_event": {"sw_09_kitchen": 2}, "events_not_done": ["sw_08_ending"], "location": "company", "weekday": [1, 2, 3, 4, 5], "slots": ["forenoon", "afternoon"], "present": ["suwan"], "rel": {"suwan": {"stage": "lover"}}}
+		},
+		{
+			"id": "sw_11_past", "title": "过去的影子", "char": "suwan",
+			"trigger": "enter", "type": "once", "priority": 11, "minutes": 120,
+			"conditions": {"days_since_event": {"sw_10_rumor": 2}, "events_not_done": ["sw_08_ending"], "location": "restaurant", "slots": ["evening"], "present": ["suwan"], "rel": {"suwan": {"stage": "lover"}}}
 		}
 	]
 }

@@ -787,5 +787,614 @@
 		{
 			"text": "【苏婉路线 · 完】\n——你们的故事还会继续。"
 		}
+	],
+	"sw_09_kitchen": [
+		{
+			"show": "suwan",
+			"expr": "normal",
+			"outfit": "casual"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "今晚有空吗？来我家吃饭。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……别用那种眼神看我。我学了一道新菜，需要一个试吃员。仅此而已。"
+		},
+		{
+			"bg": "sw_home"
+		},
+		{
+			"text": "苏婉的公寓和她的办公室一样：黑白灰的色调，一尘不染，书架上的推理小说按作者首字母排列。"
+		},
+		{
+			"text": "唯一的例外是厨房。灶台上摊着一本翻开的菜谱，旁边贴满了写着笔记的便利贴。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "你坐着。十五分钟。"
+		},
+		{
+			"text": "二十分钟后，厨房里传来一声闷响。"
+		},
+		{
+			"text": "四十分钟后，烟雾报警器响了。"
+		},
+		{
+			"show": "suwan",
+			"expr": "sad"
+		},
+		{
+			"text": "苏婉端着一盘颜色可疑的红烧排骨走出来，脸上还沾着一点酱汁。她把盘子放下，表情像是在汇报一个失败的项目。"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "……火候失控。酱汁比例偏差。结论：失败。"
+		},
+		{
+			"choice": [
+				{
+					"text": "（夹起一块吃掉）……很有个性的味道。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 4,
+							"trust": 3,
+							"intimacy": 3
+						}
+					],
+					"goto": "eat"
+				},
+				{
+					"text": "我们一起重新做一次吧，我给你打下手。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"trust": 3,
+							"intimacy": 6
+						}
+					],
+					"goto": "cook"
+				},
+				{
+					"text": "要不……点外卖？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": -2
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": -5
+						}
+					],
+					"goto": "takeout"
+				}
+			]
+		},
+		{
+			"label": "takeout"
+		},
+		{
+			"who": "suwan",
+			"expr": "angry",
+			"text": "……{player}，你明天的周报加一页。"
+		},
+		{
+			"text": "她嘴上这么说，却还是拿起手机，熟练地点开了外卖软件。看来不是第一次了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……下次我会做成功的。你等着。"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "eat"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……你不用勉强。"
+		},
+		{
+			"text": "你又夹了一块。她盯着你看了几秒，忽然别过脸去，肩膀轻轻地抖。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……笨蛋。哪有人这样哄人的。"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "cook"
+		},
+		{
+			"text": "你们挤在不大的厨房里。你切菜，她掌勺，你看着火候提醒她，她一边念叨着菜谱上的克数一边认真地称盐。"
+		},
+		{
+			"cg": "sw_cg_kitchen"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……这次成功了。"
+		},
+		{
+			"text": "她尝了一口，眼睛亮了一下。那是你在会议室里从没见过的表情。"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"label": "after"
+		},
+		{
+			"text": "饭后，你们坐在沙发上。她抱着膝盖，看着窗外的夜景。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……其实我以前会做饭的。那时候为了一个人学的。"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "后来就不做了。一个人吃饭，做什么都一样。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "所以这次……是重新学。为了另一个人。"
+		},
+		{
+			"who": "suwan",
+			"expr": "shy",
+			"text": "……刚才那句，你就当没听到。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 10
+				}
+			]
+		}
+	],
+	"sw_10_rumor": [
+		{
+			"bg": "company"
+		},
+		{
+			"text": "午休时，你经过茶水间，听到里面压低声音的议论。"
+		},
+		{
+			"name": "同事A",
+			"text": "……你听说了吗？苏总监和那个新人，周末有人在她家楼下看见了。"
+		},
+		{
+			"name": "同事B",
+			"text": "难怪上次提案让他上台。我就说嘛，一个新人凭什么……"
+		},
+		{
+			"text": "你站在门外，手里的咖啡慢慢变凉。"
+		},
+		{
+			"text": "下午，苏婉把你叫进了办公室。她关上门，拉下了百叶窗。"
+		},
+		{
+			"show": "suwan",
+			"expr": "normal"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "传言你听到了吧。副总上午找我谈过话。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "我已经想好了。下个月市场部有个空缺，我会推荐你调过去。职级不变，对你的履历没有影响。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "这样，谁都不会再说什么。"
+		},
+		{
+			"text": "她说得很平静，像是在宣布一个已经拍板的方案。"
+		},
+		{
+			"choice": [
+				{
+					"text": "你不该一个人替我们两个做决定。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"trust": 7,
+							"intimacy": 2
+						}
+					],
+					"goto": "together"
+				},
+				{
+					"text": "让我用工作证明。下一个项目，我会做到无可挑剔。",
+					"if": {
+						"stats": {
+							"intellect": 30
+						}
+					},
+					"show_locked": true,
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 5,
+							"trust": 5,
+							"intimacy": 2
+						},
+						{
+							"type": "stat",
+							"stat": "intellect",
+							"delta": 2
+						}
+					],
+					"goto": "prove"
+				},
+				{
+					"text": "……好，我听你的。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"trust": -4
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": -10
+						}
+					],
+					"goto": "obey"
+				}
+			]
+		},
+		{
+			"label": "obey"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……嗯。"
+		},
+		{
+			"text": "她点点头，低头看回屏幕。可是过了很久，你都没有听到她敲键盘的声音。"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "……{player}。你为什么不反对？"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "我以为……你至少会生气。我习惯了一个人决定所有事，可是我说完那些话的时候，其实一直在等你说「不」。"
+		},
+		{
+			"goto": "decide"
+		},
+		{
+			"label": "prove"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "好大的口气。不过——我确实见过你做到。"
+		},
+		{
+			"goto": "decide"
+		},
+		{
+			"label": "together"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……"
+		},
+		{
+			"text": "她握着钢笔的手停住了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "……你说得对。三年来我一直一个人扛，扛习惯了。连这种事，都下意识地想自己处理掉。"
+		},
+		{
+			"label": "decide"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "那就换个方案。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "明天，我们一起去人事部，按公司规定报备我们的关系。我回避你所有的绩效评定，你的项目由副总直接审批。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "光明正大，谁也挑不出毛病。……至于那些闲话，让他们说去。"
+		},
+		{
+			"text": "她站起身，拉开了百叶窗。午后的阳光照进来，落在她的侧脸上。"
+		},
+		{
+			"who": "suwan",
+			"expr": "shy",
+			"text": "……我不想再藏着了。和你在一起这件事，我不觉得有什么需要藏的。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 5
+				}
+			]
+		}
+	],
+	"sw_11_past": [
+		{
+			"bg": "restaurant"
+		},
+		{
+			"show": "suwan",
+			"expr": "smile",
+			"outfit": "casual"
+		},
+		{
+			"text": "夜晚的云端餐厅。你和苏婉坐在吧台边，她正在跟你讲一部老电影的结局。"
+		},
+		{
+			"text": "一个穿着考究的男人走了过来，在她身边停下。"
+		},
+		{
+			"name": "陌生男人",
+			"text": "……小婉？真的是你。"
+		},
+		{
+			"show": "suwan",
+			"expr": "surprised"
+		},
+		{
+			"text": "苏婉握着酒杯的手僵住了。你从来没见过她的脸色这么白。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……顾言。"
+		},
+		{
+			"name": "顾言",
+			"text": "我回国了。听说你现在是总监了，真厉害。……我们能单独聊聊吗？"
+		},
+		{
+			"name": "顾言",
+			"text": "这三年我一直很后悔。那时候是我太年轻，犯了错。小婉，我想重新——"
+		},
+		{
+			"choice": [
+				{
+					"text": "（站起来，挡在她面前）她现在不想跟你聊。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"trust": -2,
+							"intimacy": 2
+						}
+					],
+					"goto": "block"
+				},
+				{
+					"text": "（在吧台下握住她的手，什么也不说）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 4,
+							"trust": 6,
+							"intimacy": 5
+						}
+					],
+					"goto": "hand"
+				},
+				{
+					"text": "（起身）你们聊吧，我在外面等你。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"trust": 5,
+							"intimacy": -2
+						}
+					],
+					"goto": "leave"
+				}
+			]
+		},
+		{
+			"label": "block"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……{player}，坐下。"
+		},
+		{
+			"text": "她的声音很轻，却很坚定。她按住你的手臂，让你坐回去。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "谢谢你。不过这件事，我要自己了结。"
+		},
+		{
+			"goto": "face"
+		},
+		{
+			"label": "leave"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……不用。"
+		},
+		{
+			"text": "她拉住了你的袖口。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "你留下。我没有什么话，是你不能听的。"
+		},
+		{
+			"goto": "face"
+		},
+		{
+			"label": "hand"
+		},
+		{
+			"text": "她的手很凉，在发抖。你握紧了它。"
+		},
+		{
+			"text": "过了几秒，那只手不再发抖了。她反过来，紧紧扣住了你的手指。"
+		},
+		{
+			"label": "face"
+		},
+		{
+			"show": "suwan",
+			"expr": "normal"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "顾言。三年前，我恨过你。恨到不相信任何人，恨到以为自己这辈子只剩下工作了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "但我现在不恨你了。"
+		},
+		{
+			"name": "顾言",
+			"text": "小婉……"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "不是因为原谅你。是因为我遇到了一个人，让我重新相信了——有人会在雨夜里陪我等一辆出租车，会吃掉我做砸的菜，会在所有人都在议论的时候，站在我身边。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "所以，没有什么需要重新开始的。请回吧。"
+		},
+		{
+			"text": "顾言张了张嘴，最终什么也没说，转身离开了。"
+		},
+		{
+			"text": "苏婉看着他的背影消失在门口，长长地呼出一口气。然后，她把头靠在了你的肩上。"
+		},
+		{
+			"cg": "sw_cg_closure"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "……我刚才是不是很狼狈？"
+		},
+		{
+			"choice": [
+				{
+					"text": "是我见过最帅的苏总监。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 4,
+							"trust": 2,
+							"intimacy": 3
+						}
+					]
+				},
+				{
+					"text": "（轻轻揽住她的肩膀）都结束了。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"trust": 3,
+							"intimacy": 5
+						}
+					]
+				}
+			]
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……嗯。都结束了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "下周五是「星图」的庆功会。我有一件事，想在那天做。"
+		},
+		{
+			"who": "suwan",
+			"expr": "shy",
+			"text": "……到时候你就知道了。别迟到。"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 10
+				}
+			]
+		}
 	]
 }

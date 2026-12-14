@@ -240,13 +240,93 @@
 			"minutes": 180,
 			"conditions": {
 				"days_since_event": {
-					"xq_07_confession": 3
+					"xq_11_relapse": 2
 				},
 				"rel": {
 					"xiaqing": {
 						"stage": "lover",
 						"affection": 88,
 						"intimacy": 62
+					}
+				},
+				"events_done": [
+					"xq_11_relapse"
+				]
+			}
+		},
+		{
+			"id": "xq_09_public",
+			"title": "藏不住的恋爱",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 11,
+			"minutes": 60,
+			"conditions": {
+				"days_since_event": {
+					"xq_07_confession": 2
+				},
+				"events_not_done": [
+					"xq_08_studio"
+				],
+				"location": "gym",
+				"present": [
+					"xiaqing"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_10_plan",
+			"title": "工作室计划书",
+			"char": "xiaqing",
+			"trigger": "talk",
+			"type": "once",
+			"priority": 11,
+			"minutes": 120,
+			"conditions": {
+				"days_since_event": {
+					"xq_09_public": 2
+				},
+				"events_not_done": [
+					"xq_08_studio"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_11_relapse",
+			"title": "不肯停下的脚步",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 11,
+			"minutes": 150,
+			"conditions": {
+				"days_since_event": {
+					"xq_10_plan": 2
+				},
+				"events_not_done": [
+					"xq_08_studio"
+				],
+				"location": [
+					"gym",
+					"park"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
 					}
 				}
 			}

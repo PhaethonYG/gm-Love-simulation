@@ -1561,5 +1561,629 @@
 		{
 			"text": "【林小雨路线 · 完】\n——你们的故事还会继续。可以继续自由地生活下去。"
 		}
+	],
+	"xy_13_room": [
+		{
+			"show": "xiaoyu",
+			"expr": "shy",
+			"outfit": "casual"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "{player}……那个，今天下班以后，你要不要来我住的地方坐坐？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "不、不是那个意思！就是……我想给你看看我画画的地方。你是第一个。"
+		},
+		{
+			"bg": "xy_room"
+		},
+		{
+			"bgm": "romance"
+		},
+		{
+			"text": "老小区的六楼，没有电梯。推开门，是一间不到二十平米的房间。"
+		},
+		{
+			"text": "墙上、床头、甚至冰箱门上，贴满了大大小小的画稿。窗边立着一个掉了漆的画架。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "有点乱……你随便坐。我去冲热可可。"
+		},
+		{
+			"text": "你在书桌前坐下。一摞速写本最上面那本没有合上，露出的那一页，画的是一个撑着伞的背影。"
+		},
+		{
+			"text": "你往前翻。咖啡馆的吧台前、公园的长椅旁、灯会的人群里……每一页，都是你。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "啊——！那本不能看！"
+		},
+		{
+			"text": "她端着两杯热可可冲过来，脸红到了耳根。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……从你第一次来店里，我就偷偷画了。画了好多好多。很奇怪吧？"
+		},
+		{
+			"choice": [
+				{
+					"text": "一点都不奇怪。能送我一张吗？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 4,
+							"trust": 3,
+							"intimacy": 4
+						}
+					],
+					"goto": "gift"
+				},
+				{
+					"text": "下次要画我的话，叫我当模特吧。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"trust": 3,
+							"intimacy": 6
+						},
+						{
+							"type": "flag",
+							"key": "xy_model",
+							"value": true
+						}
+					],
+					"goto": "model"
+				},
+				{
+					"text": "原来你暗恋我这么久啊。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"intimacy": 3
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": 5
+						}
+					],
+					"goto": "tease"
+				}
+			]
+		},
+		{
+			"label": "gift"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "嗯……那你挑一张。不对，我送你最好的一张。"
+		},
+		{
+			"text": "她小心地撕下一页，是雨天里你把伞递给她的那个瞬间。右下角写着日期，和一行小字：「那天的雨，很温柔。」"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "model"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "……真、真的可以吗？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "那说好了。以后我画你的时候，你不许乱动，也不许偷看画稿。"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "tease"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……！不准笑！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……好吧，是很久。所以你要负责。"
+		},
+		{
+			"label": "after"
+		},
+		{
+			"text": "你们捧着热可可，挤在窗边看楼下的路灯。她的手机在桌上震了好几次，她都没有接。"
+		},
+		{
+			"text": "屏幕上的备注是「妈妈」。"
+		},
+		{
+			"choice": [
+				{
+					"text": "不接吗？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"trust": 3
+						}
+					],
+					"goto": "ask"
+				},
+				{
+					"text": "（假装没看到，继续陪她看路灯）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 2,
+							"intimacy": 2
+						}
+					],
+					"goto": "quiet"
+				}
+			]
+		},
+		{
+			"label": "ask"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……接了的话，又是那几句话。「什么时候回来」「别画了」……"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "今天不想听。今天只想和你待在一起。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "quiet"
+		},
+		{
+			"text": "她把屏幕扣在桌上，轻轻靠到了你的肩膀上。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "{player}，谢谢你来。这个房间……好像一下子变得没那么小了。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 10
+				}
+			]
+		}
+	],
+	"xy_14_mother": [
+		{
+			"show": "xiaoyu",
+			"expr": "sad"
+		},
+		{
+			"text": "你走近时，林小雨正背对着你打电话。她的声音很小，却在发抖。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……妈，我知道。我知道比赛不一定能拿奖。可是……"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……二十四岁又怎么了？……银行的工作我不想去。我不是小孩子了……"
+		},
+		{
+			"text": "电话那头的声音隔着听筒都听得见。她咬着嘴唇听了很久，最后只说了一句「我先挂了」。"
+		},
+		{
+			"text": "她转过身，看到你，慌忙擦了擦眼睛。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……你什么时候来的？让你看到丢人的样子了。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "妈妈给我找了老家银行的工作，下个月就要去报到。她说画画是不能当饭吃的梦，该醒了。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "也许她是对的。投了十几次都被退回来……这次比赛要是也不行……"
+		},
+		{
+			"choice": [
+				{
+					"text": "先别管别人怎么说。你自己想回去吗？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"trust": 7,
+							"intimacy": 2
+						}
+					],
+					"goto": "brave"
+				},
+				{
+					"text": "要不要……让我跟阿姨说几句？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 4,
+							"trust": 4,
+							"intimacy": 5
+						},
+						{
+							"type": "flag",
+							"key": "xy_mom_phone",
+							"value": true
+						}
+					],
+					"goto": "phone"
+				},
+				{
+					"text": "阿姨说的……其实也有道理。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"trust": -6
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -15
+						}
+					],
+					"goto": "doubt"
+				}
+			]
+		},
+		{
+			"label": "doubt"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……连你也这么觉得吗。"
+		},
+		{
+			"text": "她低下头，沉默了很久。你意识到自己说错了话。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "……不。我不想再听别人告诉我该怎么活了。就算是你也一样。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "我要等到比赛结果出来。在那之前，我哪儿也不去。"
+		},
+		{
+			"text": "她说完，自己先愣住了。好像第一次听到自己用这么坚定的语气说话。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……对不起，凶了你。但是谢谢你。被你这么一说，我反而知道自己想要什么了。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "brave"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "……我自己？"
+		},
+		{
+			"text": "她愣了一下。好像从来没有人这样问过她。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……不想。一点都不想。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "我想留在这里。想在星露煮咖啡，想在公园画团子，想……和你在一起。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "我要再给妈妈打个电话。好好说，不吵架。就说——等比赛结果出来，再让我自己做决定。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "phone"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "诶？！你、你要跟我妈说话？"
+		},
+		{
+			"text": "她犹豫了很久，还是回拨了电话，把手机递给你。"
+		},
+		{
+			"name": "小雨的妈妈",
+			"text": "……喂？你是谁？"
+		},
+		{
+			"choice": [
+				{
+					"text": "阿姨好，我是小雨的男朋友。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 2,
+							"intimacy": 3
+						}
+					]
+				},
+				{
+					"text": "阿姨好，我是小雨的……朋友，在附近公司上班。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"trust": 2
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "小雨的妈妈",
+			"text": "……她在那边，一个人，过得好不好？我就是怕她吃苦。"
+		},
+		{
+			"text": "你告诉她：小雨每天在咖啡馆工作到很晚，回家还要画画到深夜；她的画被很多客人喜欢；她这次的作品，是你见过最好的东西。"
+		},
+		{
+			"name": "小雨的妈妈",
+			"text": "……这孩子从来不跟我说这些。"
+		},
+		{
+			"name": "小雨的妈妈",
+			"text": "你让她接电话吧。"
+		},
+		{
+			"text": "母女俩聊了很久。挂掉电话时，小雨的眼睛又红了，嘴角却是上扬的。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "妈妈说……等比赛结果出来再说。她还问我，你是个什么样的人。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "我说……是个会在雨天把伞给别人的人。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"effects": [
+				{
+					"type": "todo",
+					"text": "小雨在等比赛结果。下雨或阴天时，去找她聊聊吧",
+					"key": "xy_last_page"
+				}
+			]
+		}
+	],
+	"xy_15_last_page": [
+		{
+			"show": "xiaoyu",
+			"expr": "normal"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "{player}，比赛进入决赛了。评委要求……把绘本的最后一页重画。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "可是我画不出来。画了十几稿，最后一页的那个人，怎么画都没有脸。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "你……今天能陪我一下吗？"
+		},
+		{
+			"bg": "park"
+		},
+		{
+			"bgm": "romance"
+		},
+		{
+			"text": "傍晚的公园，天色阴沉，细细的雨丝开始落下。她撑开画板，你撑着伞站在她身边。"
+		},
+		{
+			"if": {
+				"flags": {
+					"xy_model": true
+				}
+			},
+			"goto": "model_echo"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "就……就站在那里，别动。拿着伞，看着我就好。"
+		},
+		{
+			"goto": "draw"
+		},
+		{
+			"label": "model_echo"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "上次你说过的，要给我当模特。现在兑现的时候到了哦。不许乱动。"
+		},
+		{
+			"label": "draw"
+		},
+		{
+			"cg": "xy_cg_lastpage"
+		},
+		{
+			"text": "铅笔在纸上沙沙作响。雨落在伞面上，声音很轻。"
+		},
+		{
+			"text": "她画得很慢，时不时抬起头看你一眼，又低下头去。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "我一直以为，那只小猫的故事，是在讲「找到家」。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "现在才明白，家不是一个地方。是有一个人，愿意在雨里等你。"
+		},
+		{
+			"if": {
+				"flags": {
+					"xy_mom_phone": true
+				}
+			},
+			"goto": "mom_echo"
+		},
+		{
+			"goto": "finish"
+		},
+		{
+			"label": "mom_echo"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "对了，妈妈昨天又打电话来了。没催我回去，只问了一句——「那个男孩子，对你好不好」。"
+		},
+		{
+			"label": "finish"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……画好了。"
+		},
+		{
+			"text": "她把画板转过来。雨中的路灯下，一个撑伞的人蹲着身，向一只湿漉漉的小猫伸出手。"
+		},
+		{
+			"text": "那个人终于有了脸。是你。"
+		},
+		{
+			"choice": [
+				{
+					"text": "画得真好。……我能一直当这个模特吗？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 5,
+							"trust": 3,
+							"intimacy": 6
+						}
+					]
+				},
+				{
+					"text": "（把伞往她那边倾过去）你的肩膀湿了。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 4,
+							"trust": 4,
+							"intimacy": 5
+						}
+					]
+				}
+			]
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……傻瓜。这种事，不用问的。"
+		},
+		{
+			"text": "她踮起脚，在伞下轻轻碰了碰你的脸颊。"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"effects": [
+				{
+					"type": "todo_done",
+					"key": "xy_last_page"
+				},
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 15
+				}
+			]
+		},
+		{
+			"text": "——修改稿当晚寄出了。剩下的，就是等待。"
+		}
 	]
 }

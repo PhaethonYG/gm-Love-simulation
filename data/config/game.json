@@ -224,7 +224,9 @@
 				"#2a3050",
 				"#ffd27a"
 			]
-		}
+		},
+		"xy_room": {"kind": "apartment", "colors": ["#f3e6d6", "#cdb79e", "#8fc7e8"]},
+		"sw_home": {"kind": "apartment", "colors": ["#1e1d26", "#4a4658", "#c27aff"]}
 	},
 	"player": {
 		"portrait_half": [

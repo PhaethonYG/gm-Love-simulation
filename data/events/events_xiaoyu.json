@@ -68,7 +68,22 @@
 		{
 			"id": "xy_12_ending", "title": "雨后的绘本", "char": "xiaoyu",
 			"trigger": "morning", "type": "once", "priority": 20, "minutes": 180,
-			"conditions": {"days_since_event": {"xy_11_confession": 3}, "rel": {"xiaoyu": {"stage": "lover", "affection": 88, "intimacy": 62}}}
+			"conditions": {"days_since_event": {"xy_15_last_page": 2}, "rel": {"xiaoyu": {"stage": "lover", "affection": 88, "intimacy": 62}}, "events_done": ["xy_15_last_page"]}
+		},
+		{
+			"id": "xy_13_room", "title": "出租屋的小画室", "char": "xiaoyu",
+			"trigger": "talk", "type": "once", "priority": 11, "minutes": 150,
+			"conditions": {"days_since_event": {"xy_11_confession": 2}, "events_not_done": ["xy_12_ending"], "rel": {"xiaoyu": {"stage": "lover"}}}
+		},
+		{
+			"id": "xy_14_mother", "title": "妈妈的电话", "char": "xiaoyu",
+			"trigger": "enter", "type": "once", "priority": 11, "minutes": 60,
+			"conditions": {"days_since_event": {"xy_13_room": 2}, "events_not_done": ["xy_12_ending"], "location": ["cafe", "park"], "slots": ["dusk", "evening"], "present": ["xiaoyu"], "rel": {"xiaoyu": {"stage": "lover"}}}
+		},
+		{
+			"id": "xy_15_last_page", "title": "伞下的最后一页", "char": "xiaoyu",
+			"trigger": "talk", "type": "once", "priority": 11, "minutes": 120,
+			"conditions": {"days_since_event": {"xy_14_mother": 2}, "events_not_done": ["xy_12_ending"], "rel": {"xiaoyu": {"stage": "lover"}}}
 		}
 	]
 }
