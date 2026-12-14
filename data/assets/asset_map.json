@@ -1,12 +1,24 @@
 {
 	"_说明": "资源映射表：将资源 id 映射到任意文件路径（res:// 或 user:// 或绝对路径）。未映射的资源按约定目录自动查找。",
 	"bgm": {
-		"work": "res://assets/audio/bgm/daily.wav",
-		"street": "res://assets/audio/bgm/daily.wav",
-		"park": "res://assets/audio/bgm/daily.wav",
-		"gym": "res://assets/audio/bgm/daily.wav",
-		"restaurant": "res://assets/audio/bgm/cafe.wav",
-		"cinema": "res://assets/audio/bgm/cafe.wav"
+		"work": "daily",
+		"street": "daily",
+		"park": "daily",
+		"gym": "daily",
+		"restaurant": "cafe",
+		"cinema": "daily",
+		"morning": "daily",
+		"night": "daily",
+		"xiaoyu": "romance",
+		"xiaqing": "daily",
+		"suwan": "cafe",
+		"date": "romance",
+		"sweet": "romance",
+		"confession": "romance",
+		"sad": "daily",
+		"tension": "daily",
+		"ending_happy": "romance",
+		"ending_bittersweet": "romance"
 	},
 	"backgrounds": {
 		"night_street": "res://assets/backgrounds/street_night.jpg"
@@ -14,5 +26,11 @@
 	"characters": {},
 	"cg": {},
 	"voice": {},
-	"videos": {}
+	"videos": {},
+	"_audio_note": "bgm/sfx 中值不含 :// 的为别名（指向同类另一个 id）。这里是占位音频的回退表：第三方素材见 audio_manifest.json，文件存在时优先。",
+	"sfx": {
+		"menu": "click",
+		"rel_up": "notify",
+		"event": "notify"
+	}
 }

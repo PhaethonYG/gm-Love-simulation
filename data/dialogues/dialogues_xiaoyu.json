@@ -629,6 +629,9 @@
 	],
 	"xy_06_first_date": [
 		{
+			"bgm": "sweet"
+		},
+		{
 			"show": "xiaoyu",
 			"expr": "shy",
 			"outfit": "casual"
@@ -1054,6 +1057,9 @@
 		},
 		{
 			"label": "bad"
+		},
+		{
+			"bgm": "sad"
 		},
 		{
 			"who": "xiaoyu",
@@ -1495,7 +1501,7 @@
 			"bg": "park"
 		},
 		{
-			"bgm": "romance"
+			"bgm": "ending_happy"
 		},
 		{
 			"cg": "xy_cg_ending"

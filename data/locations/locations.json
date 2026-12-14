@@ -127,7 +127,9 @@
 					],
 					"result": "痛快地打了几局游戏，心情舒畅。"
 				}
-			]
+			],
+			"bgm_morning": "morning",
+			"bgm_night": "night"
 		},
 		{
 			"id": "company",
@@ -371,7 +373,10 @@
 					],
 					"result": "在街上逛了一圈，心情不错。"
 				}
-			]
+			],
+			"outdoor": true,
+			"ambience": "amb_street",
+			"bgm_night": "night"
 		},
 		{
 			"id": "cafe",
@@ -469,7 +474,8 @@
 					],
 					"result": "甜点治愈了疲惫的心。"
 				}
-			]
+			],
+			"ambience": "amb_cafe"
 		},
 		{
 			"id": "gym",
@@ -669,7 +675,12 @@
 					],
 					"result": "看着来来往往的行人，时间慢了下来。"
 				}
-			]
+			],
+			"outdoor": true,
+			"ambience": "amb_park",
+			"ambience_night": "amb_night",
+			"bgm_morning": "morning",
+			"bgm_night": "night"
 		},
 		{
 			"id": "restaurant",
@@ -783,7 +794,8 @@
 					],
 					"result": "微醺的感觉刚刚好。"
 				}
-			]
+			],
+			"ambience": "amb_cafe"
 		},
 		{
 			"id": "cinema",

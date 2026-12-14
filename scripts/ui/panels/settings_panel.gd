@@ -36,6 +36,7 @@ func build() -> void:
 		Assets.reload()
 		Bus.notify("素材已重新加载，切换场景后生效", "info"), 24, Vector2(0, 56)))
 	v.add_child(h)
+	_add_credits(v)
 	if GameState.in_game:
 		v.add_child(HSeparator.new())
 		var ht := UIKit.hbox(12)
@@ -81,3 +82,24 @@ func _fmt(key: String, x: float) -> String:
 func close() -> void:
 	Settings.save_settings()
 	super.close()
+
+
+## 素材授权与署名（音乐、音效来自 data/assets/audio_manifest.json；字体为 SIL OFL）
+func _add_credits(v: VBoxContainer) -> void:
+	v.add_child(HSeparator.new())
+	v.add_child(UIKit.title("素材授权", 28))
+	var seen := {}
+	var lines: Array = []
+	for key in Assets.audio_manifest:
+		var e: Dictionary = Assets.audio_manifest[key]
+		var a := str(e.get("attribution", ""))
+		if a == "" or seen.has(a):
+			continue
+		seen[a] = true
+		lines.append(("音乐：" if str(e.get("kind", "")) == "bgm" else "音效：") + a)
+	lines.sort()
+	lines.append("界面音效（点击、提示、好感度等）与脚步声：本项目原创")
+	lines.append("字体：Noto Serif SC、DM Mono（SIL Open Font License 1.1）")
+	for l in lines:
+		v.add_child(UIKit.label(str(l), 18, UITheme.TEXT_DIM, true))
+	v.add_child(UIKit.label("完整清单与授权链接见游戏目录中的 CREDITS.md。", 18, UITheme.TEXT_DIM, true))

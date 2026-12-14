@@ -77,7 +77,7 @@ func receive(id: String, text: String, extra: Dictionary = {}) -> void:
 	message_received.emit(id)
 	threads_changed.emit()
 	Bus.notify("%s 发来一条新消息" % Characters.display_name(id), "phone")
-	AudioManager.play_sfx("notify")
+	AudioManager.play_sfx("phone")
 
 
 func send_player(id: String, text: String) -> void:

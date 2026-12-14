@@ -5,6 +5,10 @@ extends Node
 ##   1. 映射表 data/assets/asset_map.json 与 user://custom_assets/asset_map.json
 ##   2. user://custom_assets/<分类>/...（外部 AI 生成素材的导入目录，无需重新导出游戏）
 ##   3. res://assets/<分类>/...
+##
+## 音频另有 data/assets/audio_manifest.json：第三方授权素材清单（文件、音量补偿、授权信息）。
+## 清单中的文件存在时优先使用；不存在（例如公开仓库里未包含的不可再分发素材）时回退到上面的查找顺序，
+## 最终回退到 assets/audio/ 下的程序合成占位音频。
 
 const IMG_EXT := ["png", "jpg", "jpeg", "webp"]
 const AUDIO_EXT := ["ogg", "wav", "mp3"]
@@ -13,7 +17,9 @@ const CUSTOM_ROOT := "user://custom_assets"
 const RES_ROOT := "res://assets"
 
 var asset_map: Dictionary = {}
+var audio_manifest: Dictionary = {}   ## "bgm/<id>" / "sfx/<id>" -> 清单条目
 var _cache: Dictionary = {}
+var _gain: Dictionary = {}
 
 
 func _ready() -> void:
@@ -24,7 +30,17 @@ func _ready() -> void:
 
 func reload() -> void:
 	_cache.clear()
+	_gain.clear()
 	asset_map = {}
+	audio_manifest = {}
+	var am = DataDB.read_json("res://data/assets/audio_manifest.json")
+	if am is Dictionary:
+		for e in am.get("tracks", []):
+			if e is Dictionary:
+				audio_manifest["%s/%s" % [e.get("kind", ""), e.get("id", "")]] = e
+				# aliases：数据里沿用的旧 id（如 romance、park）也使用这条素材
+				for a in e.get("aliases", []):
+					audio_manifest["%s/%s" % [e.get("kind", ""), a]] = e
 	for p in ["res://data/assets/asset_map.json", CUSTOM_ROOT + "/asset_map.json"]:
 		var d = DataDB.read_json(p)
 		if d is Dictionary:
@@ -136,16 +152,27 @@ func _load_texture(p: String) -> Texture2D:
 # ---------------------------------------------------------------- 音频 / 视频
 
 ## kind: bgm / sfx / voice；voice 的 id 形如 "xiaoyu/xy_v01"
-func get_audio(kind: String, id: String) -> AudioStream:
-	if id == "":
+func get_audio(kind: String, id: String, _depth := 0) -> AudioStream:
+	if id == "" or _depth > 4:
 		return null
 	var ck := "audio:%s:%s" % [kind, id]
 	if _cache.has(ck):
 		return _cache[ck]
 	var stream: AudioStream = null
+	var gain := 0.0
+	var entry: Dictionary = audio_manifest.get("%s/%s" % [kind, id], {})
+	if not entry.is_empty():
+		stream = _load_audio(str(entry.get("file", "")))
+		if stream != null:
+			gain = float(entry.get("gain_db", 0.0))
 	var mapped = asset_map.get(kind, {}).get(id, null)
-	if mapped is String:
-		stream = _load_audio(mapped)
+	if stream == null and mapped is String:
+		if str(mapped).contains("://"):
+			stream = _load_audio(mapped)
+		else:
+			# 别名：指向同类的另一个 id（如 romance -> confession）
+			stream = get_audio(kind, str(mapped), _depth + 1)
+			gain = audio_gain(kind, str(mapped))
 	if stream == null:
 		for root in [CUSTOM_ROOT, RES_ROOT]:
 			for ext in AUDIO_EXT:
@@ -155,7 +182,16 @@ func get_audio(kind: String, id: String) -> AudioStream:
 			if stream != null:
 				break
 	_cache[ck] = stream
+	_gain[ck] = gain
 	return stream
+
+
+## 曲目的音量补偿（dB，来自音频清单的响度统一结果）；占位音频为 0
+func audio_gain(kind: String, id: String) -> float:
+	var ck := "audio:%s:%s" % [kind, id]
+	if not _cache.has(ck):
+		get_audio(kind, id)
+	return float(_gain.get(ck, 0.0))
 
 
 func _load_audio(p: String) -> AudioStream:

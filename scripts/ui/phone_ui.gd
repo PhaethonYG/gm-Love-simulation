@@ -197,7 +197,7 @@ func open(page: String = "home", arg: String = "") -> void:
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(frame, "position:x", x_open, 0.35)
 	tw.tween_property(self, "modulate:a", 1.0, 0.25)
-	AudioManager.play_sfx("phone")
+	AudioManager.play_sfx("menu")
 	_go("home")
 	if page != "home":
 		_go(page, arg)

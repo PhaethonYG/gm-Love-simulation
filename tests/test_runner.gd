@@ -21,7 +21,7 @@ func _ready() -> void:
 	var tests := [
 		"test_data_integrity", "test_time", "test_conditions_effects", "test_stage_caps",
 		"test_event_trigger", "test_dialogue_runner", "test_activities", "test_unlocks", "test_phone",
-		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_save_load",
+		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_audio", "test_save_load",
 		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_seeds",
 	]
 	for t in tests:
@@ -744,3 +744,38 @@ func test_route_seeds() -> void:
 			days.append(d)
 			ok(d > 0, "%s 路线种子 %d 可通关" % [r[0], sd])
 		print("  %s 多种子通关天数：%s" % [r[0], str(days)])
+
+
+## 音频清单：每条授权信息齐全、文件可加载；数据里引用的 bgm / 环境音 id 都能找到音频（或回退到占位）
+func test_audio() -> void:
+	var req := ["kind", "id", "file", "author", "license", "commercial_ok", "attribution_required", "modification_ok", "redistributable_raw", "usage"]
+	for key in Assets.audio_manifest:
+		var e: Dictionary = Assets.audio_manifest[key]
+		for f in req:
+			ok(e.has(f), "音频清单 %s 含字段 %s" % [key, f])
+		ok(bool(e.get("commercial_ok", false)), "音频 %s 允许商用" % key)
+		var st := Assets.get_audio(str(e["kind"]), key.get_slice("/", 1))
+		ok(st != null, "音频 %s 可加载" % key)
+	var ids := {}
+	for did in DataDB.dialogues:
+		for c in DataDB.dialogues[did]:
+			if c is Dictionary and c.has("bgm") and str(c["bgm"]) != "":
+				ids[str(c["bgm"])] = "bgm"
+	for lid in DataDB.locations:
+		var L: Dictionary = DataDB.locations[lid]
+		for k in ["bgm", "bgm_morning", "bgm_night"]:
+			if L.has(k):
+				ids[str(L[k])] = "bgm"
+		for k in ["ambience", "ambience_night"]:
+			if L.has(k):
+				ids[str(L[k])] = "sfx"
+	for cid in DataDB.characters:
+		if DataDB.characters[cid].has("theme_bgm"):
+			ids[str(DataDB.characters[cid]["theme_bgm"])] = "bgm"
+	for id in ["title", "date", "rain"]:
+		ids[id] = "sfx" if id == "rain" else "bgm"
+	for id in ids:
+		ok(Assets.get_audio(ids[id], id) != null, "引用的音频 %s/%s 存在" % [ids[id], id])
+	# 别名指向同一资源：地点之间切换不会从头重播
+	ok(Assets.get_audio("bgm", "park") == Assets.get_audio("bgm", "daily"), "park 与 daily 为同一曲目")
+	ok(Assets.audio_gain("bgm", "daily") < 0.0, "BGM 带响度补偿")

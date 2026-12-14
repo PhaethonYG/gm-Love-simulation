@@ -599,6 +599,9 @@
 			"label": "bad"
 		},
 		{
+			"bgm": "sad"
+		},
+		{
 			"who": "xiaqing",
 			"expr": "sad",
 			"text": "……也是。哈哈，我就随便说说。"
@@ -750,6 +753,9 @@
 			"label": "no"
 		},
 		{
+			"bgm": "ending_bittersweet"
+		},
+		{
 			"cg": ""
 		},
 		{
@@ -824,7 +830,7 @@
 			"bg": "street"
 		},
 		{
-			"bgm": "romance"
+			"bgm": "ending_happy"
 		},
 		{
 			"text": "几个月后。商业街的拐角，一家小小的工作室挂上了招牌——「晴空运动康复」。"

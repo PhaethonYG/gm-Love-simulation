@@ -44,6 +44,9 @@ func _ready() -> void:
 	DialogueManager.finished.connect(_on_dialogue_finished)
 	PhoneManager.threads_changed.connect(_refresh_badge)
 	Characters.relation_changed.connect(func(_id): _refresh_people())
+	Characters.relation_delta.connect(_on_relation_delta)
+	Characters.stage_changed.connect(_on_stage_changed)
+	Events.event_started.connect(_on_event_started)
 	_show_location(GameState.location)
 	_refresh_all()
 	if GameState.pending_morning:
@@ -459,7 +462,39 @@ func _show_location(loc: String) -> void:
 	loc_desc.get_parent().visible = loc_desc.text != ""
 	bg.set_background(loc)
 	bg.set_time_of_day(TimeManager.get_slot(), TimeManager.weather)
-	AudioManager.play_bgm(str(data.get("bgm", "daily")))
+	_location_audio(loc)
+
+
+## 地点音乐与环境音：地点数据 bgm / bgm_morning / bgm_night、ambience / ambience_night；
+## 室外地点（outdoor）下雨时环境音换成雨声
+func _location_audio(loc: String) -> void:
+	var data := Activities.location(loc)
+	var slot := TimeManager.get_slot()
+	var period := "night" if slot in ["evening", "late_night"] else ("morning" if slot == "morning" else "day")
+	AudioManager.play_bgm(str(data.get("bgm_" + period, data.get("bgm", "daily"))))
+	var amb := str(data.get("ambience_" + period, data.get("ambience", "")))
+	if TimeManager.weather == "rain" and bool(data.get("outdoor", false)):
+		amb = "rain"
+	AudioManager.play_ambience(amb)
+
+
+func _on_event_started(eid: String) -> void:
+	var ev := Events.get_event(eid)
+	if str(ev.get("title", "")) != "":
+		AudioManager.play_sfx("event")
+	# 事件背景音乐：事件的 bgm 字段，否则用角色主题曲（对话里的 bgm 指令会再覆盖）
+	var bgm := str(ev.get("bgm", Characters.data(str(ev.get("char", ""))).get("theme_bgm", "")))
+	if bgm != "":
+		AudioManager.play_bgm(bgm)
+
+
+func _on_relation_delta(_id: String, total: int) -> void:
+	AudioManager.play_sfx("rel_up" if total > 0 else "rel_down")
+
+
+func _on_stage_changed(_id: String, stage: String) -> void:
+	if stage in ["ambiguous", "lover"]:
+		AudioManager.play_sfx("heartbeat")
 
 
 func _refresh_actions() -> void:
@@ -682,6 +717,8 @@ func _on_exhausted() -> void:
 
 func _on_slot_changed(slot: String) -> void:
 	bg.set_time_of_day(slot, TimeManager.weather)
+	if not DialogueManager.active:
+		_location_audio(GameState.location)
 	_refresh_actions()
 	_refresh_people()
 
@@ -704,6 +741,12 @@ func _travel(loc: String) -> void:
 		Bus.notify("太晚了，出不了门了", "warn")
 		return
 	_busy = true
+	if GameState.location == "apartment":
+		AudioManager.play_sfx("door_open")
+	elif loc == "apartment":
+		AudioManager.play_sfx("door_close")
+	else:
+		AudioManager.play_sfx("footsteps")
 	await Router.fade_out(0.25)
 	TimeManager.advance(mins)
 	GameState.set_location(loc)
@@ -780,6 +823,7 @@ func _open_phone(page: String = "home", arg: String = "") -> void:
 
 func _open_panel(p: Control) -> void:
 	_close_panel()
+	AudioManager.play_sfx("menu")
 	overlay.add_child(p)
 	_panel = p
 	if p.has_signal("closed"):

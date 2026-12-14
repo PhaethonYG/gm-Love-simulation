@@ -7,6 +7,8 @@ extends Node
 
 signal relation_changed(char_id: String)
 signal stage_changed(char_id: String, stage: String)
+## 关系数值的净变化（好感+信任+亲密之和，非 0 时发出），用于提示音
+signal relation_delta(char_id: String, total: int)
 
 var states: Dictionary = {}
 var _cap_warned: Dictionary = {}
@@ -130,6 +132,11 @@ func change_rel(id: String, deltas: Dictionary) -> Dictionary:
 		_cap_warned[id] = true
 		Bus.notify("与%s的关系似乎到了瓶颈……需要一个契机。" % display_name(id), "hint")
 	relation_changed.emit(id)
+	var total := 0
+	for k in out:
+		total += int(out[k])
+	if total != 0:
+		relation_delta.emit(id, total)
 	return out
 
 
@@ -414,7 +421,7 @@ func date_script(id: String, loc: String) -> Array:
 	if repeat:
 		pref = maxi(-1, pref - 1)
 	var cost := int(DataDB.config.get("date_cost", {}).get(loc, 0))
-	var lines: Array = []
+	var lines: Array = [{"bgm": "date"}]
 	lines.append({"text": "你和%s如约在%s见面了。" % [display_name(id), DataDB.location_name(loc)]})
 	# 约会服装（角色数据 date_outfit，对应 characters/<id>/<outfit>/ 立绘）
 	if d.has("date_outfit"):

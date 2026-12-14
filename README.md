@@ -20,7 +20,7 @@
 godot --path .
 ```
 
-3. （可选）重新生成占位音频：`python3 tools/gen_placeholder_audio.py`
+3. （可选）重新生成占位音频：`python3 tools/gen_placeholder_audio.py`（第三方音频缺失时的回退）
 
 > 仓库中没有任何美术图片。缺失的背景、立绘、CG 会由程序实时绘制占位图，游戏可以完整游玩。正式素材放入约定目录后自动替换，见 [docs/AI素材导入.md](docs/AI素材导入.md)。
 
@@ -159,11 +159,19 @@ godot --path . res://tests/screenshot.tscn -- /tmp/shots
 
 ## 导出发布
 
-在 Godot 中「项目 → 导出」添加 macOS / Windows 预设。注意在「资源 → 筛选导出非资源文件」中填入 `*.json`，以确保 `data/` 下的内容被打包。玩家自定义的素材与 MOD 放在 `user://` 目录，无需重新导出。
+在 Godot 中「项目 → 导出」添加 macOS / Windows 预设。注意在「资源 → 筛选导出非资源文件」中填入 `*.json, CREDITS.md`，以确保 `data/` 下的内容与授权清单被打包（CC BY 素材要求随作品提供署名）。玩家自定义的素材与 MOD 放在 `user://` 目录，无需重新导出。
 
 ## 版权
 
-程序代码与剧情文本为本项目原创。占位音频由 `tools/gen_placeholder_audio.py` 程序合成，占位图形由代码实时绘制。
+程序代码与剧情文本为本项目原创。占位图形由代码实时绘制。**第三方素材的作者、授权与署名见 [CREDITS.md](CREDITS.md)**，游戏内「设置 → 素材授权」也会显示署名。
+
+### 音频
+
+- **BGM**：PeriTune 的 15 首曲目（CC BY 4.0，需署名），位于 `assets/audio/thirdparty/bgm/`，按场景、角色主题、剧情情绪分配。
+- **音效 / 环境音**：PDsounds.org（公有领域）与 Wikimedia Commons（CC BY 2.1 JP）的录音，经 `tools/audio_build_sfx.py` 裁剪并做成无缝循环，位于 `assets/audio/thirdparty/sfx/`；界面提示音为原创合成（`assets/audio/sfx_original/`）。
+- **清单**：`data/assets/audio_manifest.json` 记录每个文件的来源、授权、用途、别名与音量补偿 `gain_db`（`python3 tools/audio_loudness.py` 重新计算）。
+- **回退**：清单中的文件缺失时，自动回退到 `tools/gen_placeholder_audio.py` 合成的占位音频（`assets/audio/bgm/`、`assets/audio/sfx/`）。
+- **播放规则**：BGM 交叉淡入淡出、循环；同一曲目（包括别名，如公园与街道共用日常曲）不会从头重播；地点数据的 `bgm` / `bgm_morning` / `bgm_night`、`ambience` / `ambience_night`、`outdoor`（下雨时换成雨声）控制场景音乐与环境音；角色数据 `theme_bgm` 为其剧情事件的默认音乐，对话里的 `{"bgm": ...}` 指令优先。
 
 标题页按 Figma 设计稿「都市物语 · 标题页面」实现：插画 `assets/backgrounds/title.png`、线饰与图标 `assets/ui/title/`（SVG 源文件在 `src/`，用 `godot --headless --path . -s tools/rasterize_ui_svgs.gd` 重新生成 PNG）。
 
