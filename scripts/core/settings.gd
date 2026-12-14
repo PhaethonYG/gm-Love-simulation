@@ -12,6 +12,8 @@ var voice_volume := 1.0
 var text_speed := 45.0   ## 每秒显示字数
 var auto_delay := 1.2    ## 自动播放时每句额外停顿（秒）
 var fullscreen := false
+var char_intro := true   ## 人物首次登场演出
+var reduce_flash := false   ## 减少闪光（登场演出等处的闪白改为柔和暗转）
 
 
 func _ready() -> void:
@@ -30,6 +32,8 @@ func load_settings() -> void:
 	text_speed = float(cf.get_value("text", "speed", text_speed))
 	auto_delay = float(cf.get_value("text", "auto_delay", auto_delay))
 	fullscreen = bool(cf.get_value("display", "fullscreen", fullscreen))
+	char_intro = bool(cf.get_value("text", "char_intro", char_intro))
+	reduce_flash = bool(cf.get_value("display", "reduce_flash", reduce_flash))
 
 
 func save_settings() -> void:
@@ -41,6 +45,8 @@ func save_settings() -> void:
 	cf.set_value("text", "speed", text_speed)
 	cf.set_value("text", "auto_delay", auto_delay)
 	cf.set_value("display", "fullscreen", fullscreen)
+	cf.set_value("text", "char_intro", char_intro)
+	cf.set_value("display", "reduce_flash", reduce_flash)
 	cf.save(PATH)
 
 

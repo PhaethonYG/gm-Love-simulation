@@ -172,6 +172,38 @@ static func header_button(min_px: Vector2, cb: Callable) -> Button:
 	return b
 
 
+## 左侧大立绘（人物面板、互动面板共用）：半身裁切，高度撑满所在行，宽度按立绘比例自适应，底部渐隐
+static func big_portrait(id: String, e: String, est_w: float = 560.0) -> PortraitView:
+	var pv := PortraitView.new()
+	pv.fill_height = true
+	pv.fade_bottom = 0.14
+	pv.framing = "half"
+	pv.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	pv.custom_minimum_size = Vector2(est_w, 0)   # 首帧布局前的预估宽度，之后按实际高度自动修正
+	pv.setup(id, e)
+	return pv
+
+
+## 次要按钮（中性色）：用于「告别」这类退出 / 取消性质的操作，与紫色主选项区分开
+static func muted_button(b: Button) -> Button:
+	var mk := func(bg: String, border: String) -> StyleBoxFlat:
+		var sb := TitleStyle.flat(Color(bg), 7, Color(border), 1)
+		sb.content_margin_left = TitleStyle.px(10)
+		sb.content_margin_right = TitleStyle.px(10)
+		sb.content_margin_top = TitleStyle.px(4)
+		sb.content_margin_bottom = TitleStyle.px(4)
+		return sb
+	# 幽灵按钮：几乎透明的底 + 低饱和灰紫描边，跟紫色面板协调又不抢主选项
+	b.add_theme_stylebox_override("normal", mk.call("#ffffff08", "#ffffff2e"))
+	b.add_theme_stylebox_override("hover", mk.call("#ffffff14", "#ffffff59"))
+	b.add_theme_stylebox_override("pressed", mk.call("#ffffff1f", "#ffffff73"))
+	b.add_theme_stylebox_override("hover_pressed", mk.call("#ffffff1f", "#ffffff73"))
+	b.add_theme_color_override("font_color", Color("#b8adbf"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", Color.WHITE)
+	return b
+
+
 ## 内容卡片（与存档空槽位一致的深紫底 + 淡紫描边）
 static func card_panel(pad_px: float = 12.0) -> PanelContainer:
 	var p := PanelContainer.new()

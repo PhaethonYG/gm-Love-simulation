@@ -59,7 +59,7 @@ func _show_player() -> void:
 		var h := UIKit.hbox(24)
 		h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		detail.add_child(h)
-		h.add_child(_big_portrait("player", "normal"))
+		h.add_child(big_portrait("player", "normal"))
 		host = UIKit.vbox(12)
 		host.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(host)
@@ -103,7 +103,7 @@ func _show_char(id: String) -> void:
 	var h := UIKit.hbox(24)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	detail.add_child(h)
-	h.add_child(_big_portrait(id, "smile"))
+	h.add_child(big_portrait(id, "smile"))
 	var info := UIKit.vbox(10)
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var sc := UIKit.scroll(info)
@@ -145,18 +145,6 @@ func _show_char(id: String) -> void:
 		if kt.size() > 0:
 			var names: Array = kt.map(func(t): return DataDB.topic_name(t))
 			_section(info, "她喜欢的话题", "、".join(PackedStringArray(names)))
-
-
-## 左侧大立绘：半身裁切，高度撑满信息区（上边到底边），宽度按立绘比例自适应，底部渐隐
-func _big_portrait(id: String, e: String) -> PortraitView:
-	var pv := PortraitView.new()
-	pv.fill_height = true
-	pv.fade_bottom = 0.14
-	pv.framing = "half"
-	pv.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	pv.custom_minimum_size = Vector2(560, 0)   # 首帧布局前的预估宽度，之后按实际高度自动修正
-	pv.setup(id, e)
-	return pv
 
 
 func _loc_text(loc: String) -> String:

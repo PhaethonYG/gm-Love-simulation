@@ -115,6 +115,8 @@ func _page_story() -> Control:
 	var v := SettingsKit.page("剧情设置", "调整对话文字的显示节奏。")
 	_slider(v, "文字显示速度", "text_speed", 10.0, 120.0, 5.0, func(x): return "%d 字/秒" % int(x))
 	_slider(v, "自动播放间隔", "auto_delay", 0.3, 4.0, 0.1, func(x): return "%.1f 秒" % x)
+	SettingsKit.segmented(v, "人物登场演出", ["开启", "关闭"], 0 if Settings.char_intro else 1,
+		func(i: int): Settings.set_value("char_intro", i == 0))
 	return v
 
 
@@ -122,6 +124,8 @@ func _page_display() -> Control:
 	var v := SettingsKit.page("画面设置")
 	SettingsKit.segmented(v, "显示模式", ["窗口模式", "全屏模式"], 1 if Settings.fullscreen else 0,
 		func(i: int): Settings.set_value("fullscreen", i == 1))
+	SettingsKit.segmented(v, "减少闪光", ["关闭", "开启"], 1 if Settings.reduce_flash else 0,
+		func(i: int): Settings.set_value("reduce_flash", i == 1))
 	return v
 
 

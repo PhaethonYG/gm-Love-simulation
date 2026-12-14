@@ -362,6 +362,9 @@ func _build_action_panel() -> void:
 	hintm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hint.add_child(_ic("ic_info"))
 	action_hint = _t("", TitleStyle.regular(0.1), 9, C_DIM)
+	# 营业时间较长的地点（如「仅工作日」）文字会换行，不撑宽面板
+	action_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	action_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.add_child(action_hint)
 	hintm.add_child(hint)
 	v.add_child(hintm)
@@ -506,7 +509,9 @@ func _refresh_actions() -> void:
 		if reason != "" and act.get("hide_when_locked", false):
 			continue
 		action_list.add_child(_action_row(act, reason))
-	action_hint.text = "%s · %s" % [Activities.open_text(loc), "时间所剩不多，记得回家睡觉" if TimeManager.minutes >= 23 * 60 else "点击人物可以搭话"]
+	var open_t := Activities.open_text(loc)
+	# 营业时间带说明（如「仅工作日」）时较长，提示另起一行
+	action_hint.text = "%s%s%s" % [open_t, "\n" if open_t.contains("（") else " · ", "时间所剩不多，记得回家睡觉" if TimeManager.minutes >= 23 * 60 else "点击人物可以搭话"]
 
 
 func _action_row(act: Dictionary, reason: String) -> Button:
@@ -569,7 +574,8 @@ func _fmt_minutes(mins: int) -> String:
 func _refresh_people() -> void:
 	if npc_layer == null:
 		return
-	var present := Characters.present_at(GameState.location)
+	# 还没认识的人物不在场景里露面：初遇剧情的登场演出才是她的第一次出场
+	var present := Characters.present_at(GameState.location).filter(func(i): return Characters.is_met(str(i)))
 	# 在场人物、表情（心情）、服装都没变时不重建，避免关闭面板等刷新时立绘闪烁
 	var sig := [GameState.location]
 	for id in present:

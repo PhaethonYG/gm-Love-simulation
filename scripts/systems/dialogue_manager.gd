@@ -9,6 +9,7 @@ extends Node
 ##   {"bg":"cafe"} {"show":"xiaoyu","expr":"smile","pos":"left"} {"hide":"xiaoyu"|"all"}
 ##   {"cg":"xy_cg_umbrella"} {"cg":""} {"bgm":"romance"} {"sfx":"door"} {"video":"id"} {"wait":0.8}
 ##   {"end":true}
+## 未认识的角色第一次 show 时会先播放人物登场演出（CharacterIntro）；"intro":false 关闭，"intro":true 强制播放。
 ## 任意命令都可以带 "if" 条件，不满足时跳过（有 "else" 则跳到 else 标签）。
 
 signal started(dialogue_id: String)
@@ -32,6 +33,9 @@ var _script: Array = []
 var _pc := 0
 var _labels: Dictionary = {}
 var _pending: Array = []
+## 正在等待 UI 播完人物登场演出（演出结束后 UI 仅在此为 true 时调用 next，避免与外部推进重复）
+var intro_pending := false
+var _intro_seen: Dictionary = {}
 
 
 func start(id: String, context: Dictionary = {}) -> bool:
@@ -49,6 +53,8 @@ func start_script(data: Array, id: String = "inline", context: Dictionary = {}) 
 	_script = data
 	_pc = 0
 	_pending = []
+	intro_pending = false
+	_intro_seen.clear()
 	dialogue_id = id
 	ctx = context
 	replay = bool(context.get("replay", false))
@@ -78,6 +84,7 @@ func pending_choices() -> Array:
 func next() -> void:
 	if not active or _pending.size() > 0:
 		return
+	intro_pending = false
 	_step()
 
 
@@ -142,6 +149,13 @@ func _step() -> void:
 				Gallery.unlock_cg(str(c["cg"]))
 			if c.has("video") and not replay:
 				Gallery.unlock_video(str(c["video"]))
+			if _wants_intro(c):
+				_intro_seen[str(c["show"])] = true
+				var ic: Dictionary = c.duplicate()
+				ic["intro"] = true
+				intro_pending = true
+				command.emit(ic)
+				return   # 等待 UI 播完演出后调用 next()
 			command.emit(c)
 			for b in BLOCKING:
 				if c.has(b):
@@ -167,6 +181,20 @@ func _step() -> void:
 		if c.has("goto"):
 			_jump(str(c["goto"]))
 			continue
+
+
+## 人物首次登场：未认识的角色在本段对话里第一次 show（回放、设置关闭时不播）
+func _wants_intro(c: Dictionary) -> bool:
+	if not c.has("show"):
+		return false
+	var id := str(c["show"])
+	if not DataDB.characters.has(id):
+		return false
+	if c.has("intro"):
+		return bool(c["intro"])
+	if replay or not Settings.char_intro:
+		return false
+	return not Characters.is_met(id) and not _intro_seen.has(id)
 
 
 func _emit_line(c: Dictionary) -> void:

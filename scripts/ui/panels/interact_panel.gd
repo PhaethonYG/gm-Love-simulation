@@ -12,12 +12,15 @@ var body: VBoxContainer
 
 func _init() -> void:
 	super._init()
+	styled = true
+	title_icon = "dock_chars"
 	panel_size = Vector2(1180, 780)
 
 
 func setup(id: String) -> InteractPanel:
 	char_id = id
 	panel_title = Characters.display_name(id)
+	panel_en = str(Characters.data(id).get("name_en", "")).to_upper() if Characters.is_met(id) else ""
 	return self
 
 
@@ -25,28 +28,26 @@ func build() -> void:
 	var h := UIKit.hbox(28)
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_child(h)
-	var pv := PortraitView.new()
-	pv.custom_minimum_size = Vector2(390, 520)
-	pv.setup(char_id, "smile" if int(Characters.state(char_id).get("mood", 50)) >= 60 else "normal")
-	h.add_child(pv)
+	# 与人物面板一致：左侧半身立绘撑满高度、底部渐隐
+	h.add_child(big_portrait(char_id, "smile" if int(Characters.state(char_id).get("mood", 50)) >= 60 else "normal", 450))
 	var right := UIKit.vbox(14)
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(right)
 	var d := Characters.data(char_id)
 	var st := Characters.state(char_id)
-	var info := UIKit.hbox(12)
-	info.add_child(UIKit.label("%s · %d岁 · %s" % [d.get("name", ""), int(d.get("age", 0)), d.get("job", "")], 24, UITheme.TEXT_DIM))
-	info.add_child(UIKit.spacer(0, 0, true))
-	info.add_child(UIKit.chip(DataDB.stage_name(Characters.stage_of(char_id)), Characters.color(char_id)))
-	info.add_child(UIKit.chip("心情：" + Characters.mood_label(char_id), UITheme.ACCENT_2))
-	right.add_child(info)
+	right.add_child(UIKit.label("%d 岁 · %s" % [int(d.get("age", 0)), d.get("job", "")], 24, UITheme.TEXT_DIM, true))
+	var chips := UIKit.hbox(10)
+	chips.add_child(UIKit.chip(DataDB.stage_name(Characters.stage_of(char_id)), Characters.color(char_id)))
+	chips.add_child(UIKit.chip("心情：" + Characters.mood_label(char_id), UITheme.ACCENT_2))
+	right.add_child(chips)
 	right.add_child(UIKit.label("「%s」" % Characters.activity_of(char_id), 24, UITheme.TEXT_DIM))
 	for key in ["affection", "trust", "intimacy"]:
 		var row := UIKit.hbox(12)
 		row.add_child(UIKit.label(Fx.REL_NAMES[key], 22, UITheme.TEXT_DIM))
 		var col: Color = {"affection": UITheme.ACCENT, "trust": UITheme.ACCENT_2, "intimacy": UITheme.GOLD}[key]
-		var b := UIKit.bar(int(st[key]), 100, col, 420, 14)
+		var b := UIKit.bar(int(st[key]), 100, col, 200, 14)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(b)
 		row.add_child(UIKit.label("%d / %d" % [int(st[key]), Characters.cap(char_id, key)], 22, UITheme.TEXT))
 		right.add_child(row)
@@ -77,17 +78,20 @@ func _show_main() -> void:
 	if reason != "":
 		body.add_child(UIKit.label(reason, 22, UITheme.TEXT_DIM, true))
 	body.add_child(UIKit.spacer(0, 0, true))
-	body.add_child(UIKit.button("告别", close, 26, Vector2(0, 56)))
+	# 与上方选项同高，灰色以区分「离开」
+	body.add_child(muted_button(UIKit.button("告别", close, 28, Vector2(0, 66))))
 
 
 func _show_topics() -> void:
 	UIKit.clear(body)
 	body.add_child(UIKit.label("想聊些什么？", 26, UITheme.TEXT_DIM))
 	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 12)
-	body.add_child(grid)
+	grid.columns = 4
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 10)
+	grid.add_theme_constant_override("v_separation", 10)
+	# 话题放在独立滚动区：话题多时也不撑高弹窗
+	body.add_child(UIKit.scroll(grid))
 	var known: Array = Characters.state(char_id).get("known_topics", [])
 	var today: Array = Characters.state(char_id).get("topics_today", [])
 	var topics: Dictionary = DataDB.config.get("topics", {})
@@ -97,11 +101,11 @@ func _show_topics() -> void:
 			label += " ♥"
 		var b := UIKit.button(label, func():
 			talk_requested.emit(char_id, t)
-			close(), 26, Vector2(220, 60))
+			close(), 23, Vector2(0, 54))
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if today.has(t):
 			b.modulate = Color(1, 1, 1, 0.55)
 		grid.add_child(b)
-	body.add_child(UIKit.spacer(0, 0, true))
 	body.add_child(UIKit.button("返回", _show_main, 24, Vector2(0, 52)))
 
 

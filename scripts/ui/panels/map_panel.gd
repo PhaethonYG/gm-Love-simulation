@@ -534,8 +534,13 @@ func _select(loc_id: String) -> void:
 	var st_text := "未解锁" if locked else ("营业中" if open else "已打烊")
 	cr.add_child(TitleStyle.text(st_text, TitleStyle.medium(0), 10, Color("#d0d0d4") if locked else (Color("#c6f6dd") if open else Color("#ffd0da"))))
 	chip.add_child(cr)
+	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	st.add_child(chip)
-	st.add_child(TitleStyle.text(Activities.open_text(loc_id), TitleStyle.regular(0), 10, C_DIM))
+	# 营业时间文字过长时换行，不撑宽详情栏
+	var hours := TitleStyle.text(Activities.open_text(loc_id).replace("（", "\n（"), TitleStyle.regular(0), 10, C_DIM)
+	hours.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hours.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	st.add_child(hours)
 	_detail.add_child(st)
 
 	# 设计稿：图片下方是场景描写（view_desc，深夜用 view_desc_night）；没有时显示玩法说明（desc）。玩法说明同时作为悬停提示

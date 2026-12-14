@@ -264,7 +264,7 @@ func _show_detail() -> void:
 ## 顶部大图：物品图标 + 低调的径向渐变光晕
 func _hero(id: String) -> Control:
 	var box := Control.new()
-	box.custom_minimum_size = Vector2(0, 230)
+	box.custom_minimum_size = Vector2(0, 330)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var glow := TextureRect.new()
 	var g := Gradient.new()
@@ -282,15 +282,15 @@ func _hero(id: String) -> Control:
 	glow.stretch_mode = TextureRect.STRETCH_SCALE
 	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	glow.set_anchors_preset(Control.PRESET_CENTER)
-	glow.offset_left = -170
-	glow.offset_right = 170
-	glow.offset_top = -125
-	glow.offset_bottom = 125
+	glow.offset_left = -240
+	glow.offset_right = 240
+	glow.offset_top = -175
+	glow.offset_bottom = 175
 	box.add_child(glow)
 	var cc := CenterContainer.new()
 	cc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	cc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cc.add_child(ItemIcon.make(id, 168))
+	cc.add_child(ItemIcon.make(id, 290))
 	box.add_child(cc)
 	return box
 

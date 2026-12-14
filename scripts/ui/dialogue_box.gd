@@ -322,6 +322,9 @@ func _on_command(c: Dictionary) -> void:
 		bg.set_background(str(c["bg"]))
 		if GameState.in_game:
 			bg.set_time_of_day(str(c.get("slot", TimeManager.get_slot())), TimeManager.weather)
+	if c.has("show") and bool(c.get("intro", false)):
+		_play_intro(c)
+		return
 	if c.has("show"):
 		_ensure_portrait(str(c["show"]), str(c.get("expr", "normal")), str(c.get("pos", "")), str(c.get("outfit", "")))
 	if c.has("hide"):
@@ -373,6 +376,27 @@ func _on_command(c: Dictionary) -> void:
 		vo.play(str(c["video"]))
 		await vo.finished
 		_blocked = false
+		DialogueManager.next()
+
+
+## 人物首次登场演出：播完后再放入普通立绘并继续剧情
+func _play_intro(c: Dictionary) -> void:
+	_blocked = true
+	text_panel.visible = false
+	name_panel.visible = false
+	var id := str(c["show"])
+	# 放在独立画布层上：不受对话框自身淡入透明度影响，完整盖住普通 UI
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	var ci := CharacterIntro.new()
+	layer.add_child(ci)
+	ci.play(id, str(c.get("expr", "normal")), str(c.get("outfit", "")), skip_mode)
+	await ci.finished
+	layer.queue_free()
+	_blocked = false
+	_ensure_portrait(id, str(c.get("expr", "normal")), str(c.get("pos", "")), str(c.get("outfit", "")))
+	if DialogueManager.intro_pending:
 		DialogueManager.next()
 
 
