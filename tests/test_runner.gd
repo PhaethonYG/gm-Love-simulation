@@ -22,6 +22,7 @@ func _ready() -> void:
 		"test_data_integrity", "test_time", "test_conditions_effects", "test_stage_caps",
 		"test_event_trigger", "test_dialogue_runner", "test_activities", "test_unlocks", "test_phone",
 		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_audio", "test_save_load",
+		"test_crossover",
 		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_seeds",
 	]
 	for t in tests:
@@ -783,3 +784,52 @@ func test_audio() -> void:
 	# 别名指向同一资源：地点之间切换不会从头重播
 	ok(Assets.get_audio("bgm", "park") == Assets.get_audio("bgm", "daily"), "park 与 daily 为同一曲目")
 	ok(Assets.audio_gain("bgm", "daily") < 0.0, "BGM 带响度补偿")
+
+
+## 女主角之间的交集事件：按日程在对应时段可触发，普通 / 恋人两种状态都能跑完
+func test_crossover() -> void:
+	var cases := [
+		["cx_01_regular", "cafe", 6, 10, "sunny", ["xiaoyu", "suwan"], []],
+		["cx_02_cover", "cafe", 6, 10, "sunny", ["xiaoyu", "suwan"], ["cx_01_regular"]],
+		["cx_03_yoga", "gym", 3, 20, "sunny", ["xiaqing", "suwan"], []],
+		["cx_04_spicy", "restaurant", 5, 20, "sunny", ["xiaqing", "suwan"], ["cx_03_yoga"]],
+		["cx_05_brake", "park", 7, 10, "sunny", ["xiaoyu", "xiaqing"], []],
+		["cx_06_poster", "park", 7, 10, "cloudy", ["xiaoyu", "xiaqing"], ["cx_05_brake"]],
+	]
+	for c in cases:
+		for lover_of in ["", c[5][0], c[5][1]]:
+			GameState.new_game("测试员")
+			GameState.pending_morning = false
+			for ch in c[5]:
+				Characters.meet(ch)
+				Characters.set_stage(ch, "acquaintance")
+			if lover_of != "":
+				Characters.set_stage(lover_of, "lover")
+				# 已是恋人 = 该角色主线已走完；主线事件优先级更高，未完成时会先于交集事件触发
+				for eid in DataDB.events:
+					if str(DataDB.events[eid].get("char", "")) == lover_of:
+						Events.done[eid] = 0
+			for pre in c[6]:
+				Events.done[pre] = 0
+			TimeManager.next_day()
+			for i in 10:
+				TimeManager.next_day()
+			_set_time(c[2], c[3])
+			TimeManager.weather = c[4]
+			GameState.set_location(c[1])
+			ok(Characters.is_present(c[5][0], c[1]) and Characters.is_present(c[5][1], c[1]), "%s：两人按日程同时在%s" % [c[0], c[1]])
+			var ev := Events.find("enter", {"location": c[1]})
+			ok(str(ev.get("id", "")) == c[0], "%s 可触发（恋人：%s，实际 %s）" % [c[0], lover_of, str(ev.get("id", ""))])
+			if str(ev.get("id", "")) != c[0]:
+				continue
+			Events.run(ev)
+			var steps := run_dialogue_auto()
+			ok(not DialogueManager.active and steps < 500, "%s 对话跑完（恋人：%s）" % [c[0], lover_of])
+			ok(Events.is_done(c[0]), "%s 记为完成" % c[0])
+	# 未认识其中一人时不触发
+	GameState.new_game("测试员")
+	Characters.meet("xiaoyu")
+	Characters.set_stage("xiaoyu", "acquaintance")
+	_set_time(6, 10)
+	GameState.set_location("cafe")
+	ok(str(Events.find("enter", {"location": "cafe"}).get("id", "")) != "cx_01_regular", "未认识苏婉时不触发交集事件")

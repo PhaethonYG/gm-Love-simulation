@@ -1,0 +1,34 @@
+{
+	"events": [
+		{
+			"id": "cx_01_regular", "title": "周六早上的常客",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 40, "bgm": "daily",
+			"conditions": {"location": "cafe", "weekday": [6], "slots": ["forenoon"], "present": ["xiaoyu", "suwan"], "met": ["xiaoyu", "suwan"]}
+		},
+		{
+			"id": "cx_02_cover", "title": "绘本与推理小说",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 60, "bgm": "daily",
+			"conditions": {"location": "cafe", "weekday": [6], "slots": ["forenoon"], "present": ["xiaoyu", "suwan"], "events_done": ["cx_01_regular"], "days_since_event": {"cx_01_regular": 7}}
+		},
+		{
+			"id": "cx_03_yoga", "title": "瑜伽课的代课老师",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 60, "bgm": "daily",
+			"conditions": {"location": "gym", "weekday": [3], "slots": ["evening"], "present": ["xiaqing", "suwan"], "met": ["xiaqing", "suwan"]}
+		},
+		{
+			"id": "cx_04_spicy", "title": "辣锅与红酒",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 90, "bgm": "daily",
+			"conditions": {"location": "restaurant", "weekday": [5], "slots": ["evening"], "present": ["xiaqing", "suwan"], "events_done": ["cx_03_yoga"], "days_since_event": {"cx_03_yoga": 2}}
+		},
+		{
+			"id": "cx_05_brake", "title": "公园里的急刹车",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 40, "bgm": "daily",
+			"conditions": {"location": "park", "weekday": [7], "slots": ["forenoon"], "present": ["xiaoyu", "xiaqing"], "met": ["xiaoyu", "xiaqing"]}
+		},
+		{
+			"id": "cx_06_poster", "title": "晴空的海报",
+			"trigger": "enter", "type": "once", "priority": 5, "minutes": 60, "bgm": "daily",
+			"conditions": {"location": "park", "weekday": [7], "slots": ["forenoon"], "present": ["xiaoyu", "xiaqing"], "events_done": ["cx_05_brake"], "days_since_event": {"cx_05_brake": 7}}
+		}
+	]
+}

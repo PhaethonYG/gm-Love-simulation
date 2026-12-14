@@ -1,0 +1,1638 @@
+{
+	"cx_01_regular": [
+		{
+			"bg": "cafe"
+		},
+		{
+			"text": "周六上午的星露咖啡馆。靠窗的老位置上，坐着一个穿浅色针织衫的女人，面前摊着一本推理小说。"
+		},
+		{
+			"text": "你愣了一下。那是苏婉。不穿西装的苏婉。"
+		},
+		{
+			"show": "suwan",
+			"expr": "surprised",
+			"pos": "right",
+			"outfit": "casual"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……{player}？周末也能碰到你。"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "smile",
+			"pos": "left"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "苏小姐，您的美式，不加糖。……诶？{player}，你们认识？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "他是我部门的人。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "啊！那、那苏小姐就是{player}说的那位……「铁面总监」？"
+		},
+		{
+			"text": "空气凝固了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……哦？他平时是这么说的？"
+		},
+		{
+			"choice": [
+				{
+					"text": "（冷汗）我说的是「铁面无私」，是夸您……",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 2
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": 5
+						}
+					],
+					"goto": "excuse"
+				},
+				{
+					"text": "我说的是「要求很严，但很厉害的上司」。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"trust": 3
+						}
+					],
+					"goto": "honest"
+				},
+				{
+					"text": "小雨，你不是还有客人要招呼吗！",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 1
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": 5
+						}
+					],
+					"goto": "flee"
+				}
+			]
+		},
+		{
+			"label": "excuse"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……编得不错。周一的周报，希望你也能这么有创意。"
+		},
+		{
+			"goto": "sketch"
+		},
+		{
+			"label": "honest"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……前半句我接受。后半句，算你会说话。"
+		},
+		{
+			"goto": "sketch"
+		},
+		{
+			"label": "flee"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "啊，对、对不起！我是不是说错话了……"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "没关系。我知道公司里怎么叫我。"
+		},
+		{
+			"label": "sketch"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "那个……苏小姐，其实有件事我一直想说。"
+		},
+		{
+			"text": "小雨从围裙口袋里掏出一个小本子，紧张地翻开。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "您每周六都坐在这个位置，看书看得很专心……我、我偷偷画过您。对不起，没有经过您同意……"
+		},
+		{
+			"text": "纸上是窗边看书的苏婉。阳光落在书页上，她的嘴角带着一点几乎看不出来的笑意。"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "画得比我本人温柔。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "不是的。您看书的时候，就是这个表情。"
+		},
+		{
+			"text": "苏婉没有说话。她看着那幅画，看了很久。"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaoyu": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "x_lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"suwan": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "s_lover"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "x_lover"
+		},
+		{
+			"text": "小雨把你的咖啡端上来，拿铁拉花是一颗歪歪扭扭的心。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……原来如此。难怪你周一总是心情很好。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "诶？！苏、苏小姐……！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "s_lover"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "再来一杯拿铁。……给他的。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "……诶？"
+		},
+		{
+			"text": "小雨看看苏婉，又看看你，眼睛慢慢弯成了月牙。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……我明白了。我会做一杯特别好喝的。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "这张画……能卖给我吗？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "送、送给您！不用钱的！"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "不行。专业的作品，就要付专业的价钱。"
+		},
+		{
+			"text": "那天之后，苏婉的办公桌上多了一个小小的相框。"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaoyu",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "rel",
+					"char": "suwan",
+					"affection": 2,
+					"trust": 2
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	],
+	"cx_02_cover": [
+		{
+			"bg": "cafe"
+		},
+		{
+			"show": "suwan",
+			"expr": "normal",
+			"pos": "right",
+			"outfit": "casual"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "sad",
+			"pos": "left"
+		},
+		{
+			"text": "你推门进来，发现苏婉没有坐在窗边。她坐在吧台前，正对着小雨，表情是你在会议室里见过的那种。"
+		},
+		{
+			"if": {
+				"events_done": [
+					"xy_08_contest"
+				]
+			},
+			"goto": "contest",
+			"else": "bookmark"
+		},
+		{
+			"label": "contest"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "你来得正好。她下周要去出版社面谈，我在帮她模拟。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "{player}……苏小姐好可怕……"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "编辑不会比我温柔。继续。第一个问题：你的绘本，和市面上的同类作品有什么不同？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "呃……我、我的画……比较……温暖？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "「比较」？编辑听到这个词，就会翻到下一份稿子。"
+		},
+		{
+			"text": "小雨的手指紧紧抓住了围裙的衣角。"
+		},
+		{
+			"choice": [
+				{
+					"text": "（在苏婉背后，悄悄给小雨比了个加油的手势）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"trust": 2
+						}
+					],
+					"goto": "cheer"
+				},
+				{
+					"text": "小雨，就说你画团子的时候在想什么。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 2,
+							"trust": 3
+						},
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 1,
+							"trust": 2
+						}
+					],
+					"goto": "hint"
+				}
+			]
+		},
+		{
+			"label": "cheer"
+		},
+		{
+			"text": "小雨看到了。她深吸一口气，松开了衣角。"
+		},
+		{
+			"goto": "answer"
+		},
+		{
+			"label": "hint"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……场外提示扣一分。不过，是个好提示。"
+		},
+		{
+			"label": "answer"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "……我的故事里没有坏人，也没有魔法。只是一只被雨淋湿的小猫，和一个愿意停下来的人。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "我想画给那些一个人在城市里、觉得自己很渺小的人。告诉他们，总会有人为你停下来的。"
+		},
+		{
+			"text": "咖啡馆里安静了几秒。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……这就是你的提案。逻辑立住了，剩下的只是细节。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "去面谈的时候，就这么说。一个字都不用改。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……嗯！谢谢您，苏小姐！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "bookmark"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "你来得正好。我在和她谈一笔生意。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "{player}，苏小姐想让我给她最喜欢的推理小说画书签，还说要付钱……可是我从来没接过这种委托……"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "报价。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……五、五十块？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "太低了。你在贬低自己的作品，也在贬低委托你的人的眼光。"
+		},
+		{
+			"choice": [
+				{
+					"text": "小雨的画值更多。我作证。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"trust": 2
+						}
+					],
+					"goto": "price"
+				},
+				{
+					"text": "苏总监，谈判的时候您不应该帮对方抬价吧？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 2
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": 5
+						}
+					],
+					"goto": "joke"
+				}
+			]
+		},
+		{
+			"label": "joke"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "我不是在谈判。我是在投资。"
+		},
+		{
+			"label": "price"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "三百。一套四张，下个月交稿。我会按时验收。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "三、三百……！"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "还有。以后有人委托你，先想想这句话：你值多少，取决于你敢不敢开口。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"text": "苏婉喝完咖啡，起身离开。走到门口时，她回过头。"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "下周六，老位置。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……嗯！老样子，美式不加糖！"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaoyu",
+					"affection": 3,
+					"trust": 3
+				},
+				{
+					"type": "rel",
+					"char": "suwan",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "flag",
+					"key": "cx_xs_mentor",
+					"value": true
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	],
+	"cx_03_yoga": [
+		{
+			"bg": "gym"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"pos": "left"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哟，{player}！来得正好！瑜伽老师今天请假，我代课，正缺一个示范对象！"
+		},
+		{
+			"text": "你还没来得及拒绝，就被她拽进了瑜伽教室。角落里，一个熟悉的身影正在铺垫子。"
+		},
+		{
+			"show": "suwan",
+			"expr": "surprised",
+			"pos": "right",
+			"outfit": "casual"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……{player}。"
+		},
+		{
+			"text": "苏婉穿着一身运动服，头发扎成了马尾。和平时判若两人。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "好！大家跟我做——下犬式！"
+		},
+		{
+			"text": "十分钟后。夏晴在教室里转了一圈，最后停在苏婉身后。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "这位同学！你的肩膀硬得跟钢板一样！平时压力多大啊？"
+		},
+		{
+			"who": "suwan",
+			"expr": "angry",
+			"text": "……我的肩膀没有问题。"
+		},
+		{
+			"text": "夏晴双手按住她的肩胛骨，往下一压。苏婉倒吸一口凉气。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "你看，这里全是结。哪家公司把人累成这样？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……星辰科技。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "诶？那不是{player}的公司吗？……等等，你就是那个让他天天加班的总监？！"
+		},
+		{
+			"choice": [
+				{
+					"text": "其实加班大多是我自愿的。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 2,
+							"trust": 3
+						}
+					],
+					"goto": "defend"
+				},
+				{
+					"text": "……（假装专心做下犬式）",
+					"effects": [
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": 5
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": 5
+						}
+					],
+					"goto": "silent"
+				},
+				{
+					"text": "她自己加班比谁都多。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 2,
+							"trust": 2
+						},
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 1,
+							"trust": 1
+						}
+					],
+					"goto": "worry"
+				}
+			]
+		},
+		{
+			"label": "defend"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……听到了吗。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈，好好好，你们公司的人都这么护着领导吗？"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "silent"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈哈！你看他，腿都在抖了！"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……确实。"
+		},
+		{
+			"text": "苏婉居然笑出了声。你从来没听过她笑出声。"
+		},
+		{
+			"goto": "after"
+		},
+		{
+			"label": "worry"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……这样啊。"
+		},
+		{
+			"text": "夏晴按在苏婉肩上的手放轻了。"
+		},
+		{
+			"label": "after"
+		},
+		{
+			"text": "下课后，夏晴把一张手写的单子塞给苏婉。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "肩颈放松计划。每天十分钟，睡前做。不许偷懒，我会抽查的。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……谢谢。我会按计划执行。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "「执行」？哈哈哈，你说话跟开会一样！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "我叫夏晴！以后叫你婉姐可以吧？"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……随你。"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "q_lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"suwan": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "s_lover"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "q_lover"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "对了婉姐，他是我男朋友！上班的时候帮我看着点，别让他偷懒！"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……放心。我一向看得很紧。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "s_lover"
+		},
+		{
+			"text": "苏婉收拾东西的时候，夏晴凑到你耳边。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "喂，她刚才一直在镜子里偷看你。你们俩……"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "夏教练。我听得见。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈哈！果然！"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "rel",
+					"char": "suwan",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "stat",
+					"stat": "fitness",
+					"delta": 1
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	],
+	"cx_04_spicy": [
+		{
+			"bg": "restaurant"
+		},
+		{
+			"text": "周五晚上的云端餐厅。吧台边坐着苏婉，大厅另一头，夏晴面前的红油锅正咕嘟咕嘟冒着泡。"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"pos": "left"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "{player}！这边这边！……咦，那不是婉姐吗？"
+		},
+		{
+			"text": "三分钟后，苏婉被夏晴从吧台「请」到了火锅桌前。她看着那锅红油，表情像在看一份漏洞百出的预算表。"
+		},
+		{
+			"show": "suwan",
+			"expr": "normal",
+			"pos": "right",
+			"outfit": "casual"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……我不太能吃辣。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "就一口！微辣的！"
+		},
+		{
+			"text": "苏婉夹起一片毛肚，犹豫了一下，放进嘴里。"
+		},
+		{
+			"text": "三秒后，她的脸红到了耳根，却硬是一声没吭，端起水杯一饮而尽。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……哇。婉姐，你不服输的样子跟我一模一样。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……没有的事。再来一片。"
+		},
+		{
+			"text": "酒过三巡。夏晴托着下巴，看着苏婉。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "婉姐，你每次都一个人坐吧台吗？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "习惯了。工作以外的时间……我不太知道该做什么。工作至少不会背叛你。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……我以前也这么想过。觉得只有跑道不会背叛我。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "后来膝盖坏了，跑道也没了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "surprised",
+			"text": "……那你是怎么走出来的？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "继续跑呗。跑不快，就慢慢跑。一个人跑不动，就找人陪着跑。"
+		},
+		{
+			"text": "两个人同时看向了你。"
+		},
+		{
+			"choice": [
+				{
+					"text": "下次周五，我们三个一起来吧。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 2,
+							"trust": 2
+						},
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 2,
+							"trust": 3
+						}
+					],
+					"goto": "again"
+				},
+				{
+					"text": "（给两个人都倒满）敬不服输的人。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 3,
+							"intimacy": 1
+						},
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": 3,
+							"intimacy": 1
+						},
+						{
+							"type": "money",
+							"delta": -120
+						}
+					],
+					"goto": "toast"
+				}
+			]
+		},
+		{
+			"label": "again"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "好啊！婉姐，说定了，下周挑战中辣！"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……微辣。最多微辣。"
+		},
+		{
+			"goto": "lover"
+		},
+		{
+			"label": "toast"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "干杯！"
+		},
+		{
+			"who": "suwan",
+			"expr": "smile",
+			"text": "……干杯。"
+		},
+		{
+			"label": "lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"suwan": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "s_lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "q_lover"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "s_lover"
+		},
+		{
+			"text": "苏婉去洗手间的时候，夏晴用筷子戳了戳你。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "婉姐笑起来超好看的。你小子运气不错，好好对她。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……我说真的。她这种人，受过一次伤就不会再轻易交出去了。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "q_lover"
+		},
+		{
+			"text": "夏晴去加汤的时候，苏婉放下了筷子。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "她很好。直率，坚强，也很会照顾人。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "但这种人，最容易一个人逞强。……别让她一个人扛着。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "rel",
+					"char": "suwan",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 8
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	],
+	"cx_05_brake": [
+		{
+			"bg": "park"
+		},
+		{
+			"text": "周日上午的中央公园。小雨坐在湖边的长椅上写生，脚边趴着一只晒太阳的猫。"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "smile",
+			"pos": "left"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "啊，{player}，早上好。"
+		},
+		{
+			"text": "话音未落，一辆自行车从小路拐角冲了出来——"
+		},
+		{
+			"name": "？？？",
+			"text": "让一让让一让——！"
+		},
+		{
+			"shake": true
+		},
+		{
+			"text": "刺耳的急刹车声。自行车在离猫不到半米的地方停住了。猫炸着毛窜上了树，小雨的写生本散了一地。"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "surprised",
+			"pos": "right"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "对不起对不起对不起！你没事吧？！猫呢？猫没事吧？！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "……没、没事……"
+		},
+		{
+			"text": "小雨被她的音量吓得往后缩了缩，下意识地躲到了你身后。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……{player}？你怎么也在？你们认识？"
+		},
+		{
+			"if": {
+				"events_done": [
+					"xy_07_cat"
+				]
+			},
+			"goto": "dango",
+			"else": "cat"
+		},
+		{
+			"label": "dango"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "那、那只猫叫团子……它腿受过伤，刚刚才好……"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "……啊。"
+		},
+		{
+			"text": "夏晴的表情一下子变了。她二话不说，把自行车往旁边一扔，走到树下，蹲下来，朝树上伸出手。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "团子，下来吧。对不起吓到你了。……腿受过伤的家伙，可不能乱爬啊。"
+		},
+		{
+			"text": "不知道为什么，团子真的从树上下来了，在她手心里蹭了蹭。"
+		},
+		{
+			"goto": "pages"
+		},
+		{
+			"label": "cat"
+		},
+		{
+			"text": "夏晴把自行车往旁边一扔，走到树下，朝树上的猫伸出手。等了足足五分钟，猫才犹犹豫豫地爬下来。"
+		},
+		{
+			"label": "pages"
+		},
+		{
+			"text": "你帮小雨捡起散落的画稿。其中一张让你停住了——是一个在湖边奔跑的人，马尾在风里扬起。"
+		},
+		{
+			"text": "夏晴也看到了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……这是我？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "对、对不起！我在公园见过您好多次……每天早上都在跑步。您跑步的样子……很好看。所以就……"
+		},
+		{
+			"choice": [
+				{
+					"text": "小雨画得很像吧？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 2,
+							"trust": 2
+						}
+					],
+					"goto": "praise"
+				},
+				{
+					"text": "夏晴，你吓到人家了，先道歉。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 2,
+							"trust": 1
+						},
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"trust": 2
+						}
+					],
+					"goto": "apologize"
+				}
+			]
+		},
+		{
+			"label": "apologize"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "……对哦。真的对不起！我嗓门大，人也莽，吓到你了吧？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……没关系的。"
+		},
+		{
+			"label": "praise"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "何止是像！比照片还好看！我从来不知道自己跑起来是这个样子的……"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……原来我跑步的时候，是笑着的啊。"
+		},
+		{
+			"text": "她盯着那张画看了很久。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "我叫夏晴！你呢？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……林小雨。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "小雨！好名字！以后我每天早上跑过这里都跟你打招呼！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……嗯。不过，能不能……小声一点？"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaoyu": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "x_lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "q_lover"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "x_lover"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "对了，你刚才躲到{player}身后的动作好自然啊。……该不会？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈哈，脸红了！好好好，我懂了！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "q_lover"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "夏晴小姐和{player}……是很亲近的关系吧？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "诶？！怎么看出来的？"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "画画的人，很擅长观察的。你看他的眼神，和看别人不一样。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaoyu",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": 2,
+					"trust": 2
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	],
+	"cx_06_poster": [
+		{
+			"bg": "park"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"pos": "right"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "normal",
+			"pos": "left"
+		},
+		{
+			"text": "周日的公园。湖边的长椅上，夏晴和小雨正头碰头地看着一本写生本。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "{player}！你来评评理！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我想请小雨给我的工作室画海报，她居然说不收钱！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "因为……夏晴小姐是朋友，而且我也不知道该收多少……"
+		},
+		{
+			"if": {
+				"flags": {
+					"cx_xs_mentor": true
+				}
+			},
+			"goto": "mentor",
+			"else": "plain"
+		},
+		{
+			"label": "mentor"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "……啊。"
+		},
+		{
+			"text": "小雨忽然停住了。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "苏小姐跟我说过：「你值多少，取决于你敢不敢开口。」"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "苏小姐？是婉姐吗？她也这么说？哈哈，果然是婉姐！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……那，一张海报五百块。可以吗？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "成交！"
+		},
+		{
+			"goto": "run"
+		},
+		{
+			"label": "plain"
+		},
+		{
+			"choice": [
+				{
+					"text": "朋友之间更要算清楚。小雨的画值这个价。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 3,
+							"trust": 3
+						},
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 1,
+							"trust": 1
+						}
+					],
+					"goto": "pay"
+				},
+				{
+					"text": "那就用别的方式回报吧，比如请小雨吃饭？",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 2
+						},
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": 1,
+							"trust": 1
+						}
+					],
+					"goto": "meal"
+				}
+			]
+		},
+		{
+			"label": "pay"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……那，五百块……会不会太贵？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "太便宜了！一千！不许讨价还价！"
+		},
+		{
+			"goto": "run"
+		},
+		{
+			"label": "meal"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "那不行！钱照付，饭照请！我请你们吃火锅！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……火锅……辣的吗……"
+		},
+		{
+			"label": "run"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "好！谈完生意，该运动了！小雨，陪我跑一圈，就当找海报灵感！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "surprised",
+			"text": "诶？！我、我不行的……"
+		},
+		{
+			"text": "两百米后。小雨扶着树干，上气不接下气。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……灵、灵感……找到了……是「累」……"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈哈！明天开始，每天早上跟我跑五百米！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "……那，作为交换，夏晴小姐要来咖啡馆，坐着不动让我画一个小时。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "一、一个小时不动？！这比跑马拉松还难！"
+		},
+		{
+			"text": "两个人对视了一眼，同时笑了出来。"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaqing": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "q_lover"
+		},
+		{
+			"if": {
+				"rel": {
+					"xiaoyu": {
+						"stage": "lover"
+					}
+				}
+			},
+			"goto": "x_lover"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "q_lover"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "海报上……我想画两个人一起跑步的样子。夏晴小姐，和{player}。可以吗？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "……可、可以啊！不过要把他画帅一点！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "x_lover"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "喂，{player}，小雨可是我的朋友了。你要是敢欺负她——"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "——我就罚你跑一百公里！"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "shy",
+			"text": "……他、他不会的啦。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"effects": [
+				{
+					"type": "rel",
+					"char": "xiaoyu",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": 2,
+					"trust": 2
+				},
+				{
+					"type": "stat",
+					"stat": "fitness",
+					"delta": 1
+				},
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 8
+				}
+			]
+		},
+		{
+			"hide": "all"
+		}
+	]
+}
