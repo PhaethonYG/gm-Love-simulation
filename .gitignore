@@ -9,3 +9,6 @@ __pycache__/
 
 # Local Godot editor binary
 Godot_v*.exe
+
+# Local editor settings
+.vscode/
