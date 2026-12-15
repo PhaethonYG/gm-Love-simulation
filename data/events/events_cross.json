@@ -6,7 +6,7 @@
 			"conditions": {"location": "cafe", "weekday": [6], "slots": ["forenoon"], "present": ["xiaoyu", "suwan"], "met": ["xiaoyu", "suwan"]}
 		},
 		{
-			"id": "cx_02_cover", "title": "绘本与推理小说",
+			"id": "cx_02_cover", "title": "你值多少",
 			"trigger": "enter", "type": "once", "priority": 5, "minutes": 60, "bgm": "daily",
 			"conditions": {"location": "cafe", "weekday": [6], "slots": ["forenoon"], "present": ["xiaoyu", "suwan"], "events_done": ["cx_01_regular"], "days_since_event": {"cx_01_regular": 7}}
 		},

@@ -2,6 +2,7 @@
 	"character": "xiaqing",
 	"default_activity": "在家拉伸放松",
 	"entries": [
+		{"conditions": {"events_done": ["xq_10_fight"], "events_not_done": ["xq_12_choice"]}, "slots": ["morning", "forenoon", "afternoon", "dusk"], "location": "park", "activity": "一个人在湖边跑步"},
 		{"weekdays": [1, 2, 3, 4, 5, 6], "slots": ["morning"], "weather": ["sunny", "cloudy"], "location": "park", "activity": "沿湖晨跑"},
 		{"weekdays": [1, 2, 3, 4, 5, 6], "slots": ["morning"], "location": "gym", "activity": "下雨天在室内热身"},
 		{"weekdays": [1, 2, 3, 4, 5, 6], "slots": ["forenoon", "afternoon"], "location": "gym", "activity": "带团体课", "busy": true},

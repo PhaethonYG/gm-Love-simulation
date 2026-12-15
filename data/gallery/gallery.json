@@ -1,20 +1,22 @@
 {
 	"cg": [
+		{"id": "xy_cg_bento", "title": "便当盒上的猫", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#fff3dc", "#d9a066"]},
 		{"id": "xy_cg_umbrella", "title": "雨中的一把伞", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#2d3a5c", "#8fb7d8"]},
+		{"id": "xy_cg_night", "title": "煮沸的热可可", "chars": ["xiaoyu"], "expr": "surprised", "colors": ["#2a1f1a", "#ffcf8a"]},
 		{"id": "xy_cg_cat", "title": "名叫团子的小猫", "chars": ["xiaoyu"], "expr": "smile", "colors": ["#ffd9a0", "#7fbf7f"]},
-		{"id": "xy_cg_lantern", "title": "灯会之夜", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#1b1540", "#ff9a5a"]},
-		{"id": "xy_cg_confess", "title": "樱花树下的告白", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#ffd6e5", "#ff7aa2"]},
-		{"id": "xy_cg_lastpage", "title": "伞下的最后一页", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#4a5a7a", "#cfe3f5"]},
-		{"id": "xy_cg_ending", "title": "雨后的绘本", "chars": ["xiaoyu"], "expr": "smile", "colors": ["#bfe3ff", "#fff3c4"]},
+		{"id": "xy_cg_confess", "title": "只给你的一杯", "chars": ["xiaoyu"], "expr": "shy", "colors": ["#3a2a22", "#ffb38a"]},
+		{"id": "xy_cg_ending", "title": "店长的热可可", "chars": ["xiaoyu"], "expr": "smile", "colors": ["#fff3dc", "#c98a5a"]},
 		{"id": "xq_cg_run", "title": "晨光中的奔跑", "chars": ["xiaqing"], "expr": "smile", "colors": ["#ffcf8a", "#8fd3ff"]},
-		{"id": "xq_cg_rain", "title": "雨天的健身房", "chars": ["xiaqing"], "expr": "shy", "colors": ["#3a4660", "#ff8a6b"]},
-		{"id": "xq_cg_confess", "title": "终点线上的告白", "chars": ["xiaqing"], "expr": "shy", "colors": ["#ff9a6b", "#ffd27a"]},
-		{"id": "xq_cg_finish", "title": "一起冲过终点", "chars": ["xiaqing"], "expr": "smile", "colors": ["#ffb36b", "#8fd3ff"]},
-		{"id": "sw_cg_bar", "title": "吧台边的侧脸", "chars": ["suwan"], "expr": "normal", "colors": ["#1c1428", "#a0507a"]},
+		{"id": "xq_cg_shopping", "title": "改造计划", "chars": ["xiaqing"], "expr": "smile", "colors": ["#ffd27a", "#ff8ab3"]},
+		{"id": "xq_cg_fight", "title": "连你也要管我", "chars": ["xiaqing"], "expr": "angry", "colors": ["#3a3a46", "#ff8a6b"]},
+		{"id": "xq_cg_confess", "title": "替我保管", "chars": ["xiaqing"], "expr": "shy", "colors": ["#ff9a6b", "#ffd27a"]},
+		{"id": "xq_cg_ending", "title": "首饰自由", "chars": ["xiaqing"], "expr": "smile", "colors": ["#ff9a4a", "#ffe08a"]},
+		{"id": "sw_cg_split", "title": "白天与深夜", "chars": ["suwan"], "expr": "normal", "colors": ["#1c1a24", "#c27aff"]},
+		{"id": "sw_cg_offline", "title": "认错人了", "chars": ["suwan"], "expr": "surprised", "colors": ["#2a2340", "#ffb3d1"]},
+		{"id": "sw_cg_gameroom", "title": "门里的房间", "chars": ["suwan"], "expr": "smile", "colors": ["#1e1d26", "#c27aff"]},
 		{"id": "sw_cg_taxi", "title": "雨夜的出租车", "chars": ["suwan"], "expr": "shy", "colors": ["#0f1426", "#ffd27a"]},
-		{"id": "sw_cg_confess", "title": "天台的夜风", "chars": ["suwan"], "expr": "smile", "colors": ["#141a3a", "#c27aff"]},
-		{"id": "sw_cg_kitchen", "title": "她的厨房", "chars": ["suwan"], "expr": "smile", "colors": ["#f2e6d8", "#c27aff"]},
-		{"id": "sw_cg_closure", "title": "过去的影子", "chars": ["suwan"], "expr": "sad", "colors": ["#1c1428", "#ffd27a"]}
+		{"id": "sw_cg_confess", "title": "门外与门里", "chars": ["suwan"], "expr": "smile", "colors": ["#141a3a", "#c27aff"]},
+		{"id": "sw_cg_coop", "title": "双人模式", "chars": ["suwan"], "expr": "smile", "colors": ["#1e1d26", "#ffd27a"]}
 	],
 	"videos": [
 		{"id": "xy_ending_movie", "title": "林小雨 · 结局动画"},

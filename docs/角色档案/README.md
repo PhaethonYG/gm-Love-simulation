@@ -35,9 +35,9 @@
 | 角色立绘 | 3 位女主各 `normal.png`（工作装）+ `casual/normal.png`（便服）；主角 `player/normal.png`；苏婉便服原图 `assets/characters/_src/suwan_casual_original.png` | 无 |
 | 表情差分 | 无（所有立绘只有 `normal`） | 剧情使用 `smile` `shy` `sad` `surprised` `angry`（小雨无 `angry`），目前全部回退到 `normal` |
 | 初遇海报 | `assets/intro_cards/xiaoyu.png`、`xiaqing.png`、`suwan.png`（1672×941，含文字排版，作为演出成品使用） | 无 |
-| 剧情 CG | `xy_cg_umbrella`、`xy_cg_cat`、`xq_cg_run`（占位） | 其余 12 张，见各档案 |
+| 剧情 CG | `xy_cg_umbrella`、`xy_cg_cat`、`xq_cg_run`（占位） | 其余 14 张，见各档案 |
 | 结局动画 | 无 | `xy_ending_movie`、`xq_ending_movie`、`sw_ending_movie`（`assets/videos/` 为空） |
-| 场景背景 | `assets/backgrounds/` 下 8 个地点日景 + 7 个夜景 + `title.png`（均 1536×864） | 剧情背景 `riverside`、`taxi`、`xy_room`、`sw_home`（`data/config/game.json` 中只有占位配色）；苏婉告白的「公司天台」借用 `night_street` |
+| 场景背景 | `assets/backgrounds/` 下 8 个地点日景 + 7 个夜景 + `title.png`（均 1536×864） | 剧情背景 `taxi`、`xy_room`、`sw_home`（`data/config/game.json` 中只有占位配色；`riverside` 已不被剧情使用）；苏婉告白的「公司天台」借用 `night_street` |
 
 生成参数：仓库中没有任何已有素材的 Seed、基础模型、LoRA、ComfyUI 工作流或原始提示词记录。`docs/CG素材清单.md` 中的「参考提示词」是为待制作 CG 写的，不是已有图的生成参数。不要补写或猜测。
 
@@ -47,6 +47,6 @@
 |---|---|---|---|
 | G-1 | 已有 CG 与初遇海报都是约 1670×941，低于规格 1920×1080；背景是 1536×864，低于 `docs/AI素材导入.md` 写的 1920×1080 | `assets/cg/`、`assets/intro_cards/`、`assets/backgrounds/` | 游戏会缩放，能用；以后重出或新出按规格 |
 | G-2 | 所有立绘没有表情差分，剧情里的表情变化全部显示为 `normal` | `assets/characters/` | 优先补每人 `smile` `shy` `sad`，从现有 `normal` 派生 |
-| G-3 | 4 个剧情背景和公司天台没有图 | 见上表 | 列入美术需求 |
+| G-3 | 3 个剧情背景和公司天台没有图 | 见上表 | 列入美术需求 |
 | G-4 | `docs/AI素材导入.md` 的风格提示词写「现代日系半写实」，`docs/CG素材清单.md` 写「日系恋爱游戏 CG、赛璐璐 + 厚涂」，两处措辞不一致 | 两份文档 | 以现有成品为准统一说法，需用户确认 |
 | G-5 | 角色 JSON 的 `placeholder` 配色与实际立绘不符（如小雨 `hair_style: bob`，实际是长卷发；夏晴发色偏红） | `data/characters/*.json` | 只影响缺图时的占位绘制，低优先级 |

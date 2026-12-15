@@ -4,50 +4,71 @@
 			"bg": "gym"
 		},
 		{
-			"text": "健身房里音乐震天。你刚在卧推架上躺下，一个声音就从头顶传来。"
+			"text": "你把手机支在地上，照着视频里的标准动作，一板一眼地做深蹲。"
+		},
+		{
+			"text": "做到第七个，一双白色跑鞋停在了你的手机旁边。"
 		},
 		{
 			"show": "xiaqing",
-			"expr": "angry"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "angry",
-			"text": "停停停！你这样会伤到肩膀的！手肘别张那么开！",
-			"voice": "xiaqing/xq_v01"
-		},
-		{
-			"text": "一个扎着高马尾的女生双手叉腰站在你面前。她的运动背心上印着「教练」两个字。"
+			"expr": "normal"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "新来的吧？我是这里的教练夏晴。来，我教你正确的姿势。"
+			"text": "照着视频练的？难怪做得像个机器人。"
 		},
 		{
-			"text": "她毫不客气地调整着你的手臂角度，力气大得惊人。"
+			"text": "晒成小麦色的皮肤，高马尾，耳朵上晃着两只大大的金色圆环。怎么看都不像这里的员工。"
+		},
+		{
+			"text": "你的视线在那对耳环上多停了一秒。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "看什么？教练就不能戴耳环？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我是这里的教练，夏晴。你这膝盖都快扣到一起了，再练三天就得去医院。来，起来。"
+		},
+		{
+			"text": "她毫不客气地拍了拍你的膝盖外侧，力气大得惊人。"
 		},
 		{
 			"choice": [
 				{
-					"text": "谢谢夏教练！能多教我几招吗？",
+					"text": "「谢谢夏教练！能多教我几招吗？」",
 					"effects": [
 						{
 							"type": "rel",
 							"char": "xiaqing",
 							"affection": 5,
 							"trust": 3
+						},
+						{
+							"type": "stat",
+							"stat": "fitness",
+							"delta": 1
+						},
+						{
+							"type": "stat",
+							"stat": "stamina",
+							"delta": -10
 						}
 					],
 					"goto": "eager"
 				},
 				{
-					"text": "我……其实自己会练的。",
+					"text": "「视频里的动作是标准动作。」",
 					"effects": [
 						{
 							"type": "rel",
 							"char": "xiaqing",
-							"affection": 1
+							"affection": 2,
+							"trust": 2
 						}
 					],
 					"goto": "proud"
@@ -60,21 +81,7 @@
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "哈哈！好学的学员我最喜欢了！来，先做三组，我给你数！"
-		},
-		{
-			"effects": [
-				{
-					"type": "stat",
-					"stat": "fitness",
-					"delta": 1
-				},
-				{
-					"type": "stat",
-					"stat": "stamina",
-					"delta": -10
-				}
-			]
+			"text": "哈哈！这个态度可以！来，先做三组，我给你数！"
 		},
 		{
 			"goto": "end"
@@ -85,10 +92,15 @@
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "哦？那我就在旁边看着，看你能坚持几组。"
+			"text": "标准？哦——那我就在旁边看着，看你这标准动作能坚持几组。"
 		},
 		{
-			"text": "第三组的时候，你的手臂已经开始发抖了。她在旁边笑得前仰后合。"
+			"text": "第三组的时候，你的腿已经开始发抖了。她在旁边笑得前仰后合。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "标准动作也得有标准的腿啊，上班族！"
 		},
 		{
 			"label": "end"
@@ -108,12 +120,15 @@
 			]
 		}
 	],
-	"xq_02_run": [
+	"xq_02_class": [
 		{
-			"bg": "park"
+			"bg": "gym"
 		},
 		{
-			"text": "清晨的中央公园，空气里带着露水的味道。湖边的跑道上，一道熟悉的身影飞快地掠过。"
+			"text": "你被前台拉进了一节体验课。教室门口的牌子上写着：「夏晴 · 讨厌运动的人专场」。"
+		},
+		{
+			"text": "音乐开得很大。学员有大妈、有挺着啤酒肚的大叔、有一看就是被朋友拽来的大学生。动作乱七八糟，笑声比喘气声还多。"
 		},
 		{
 			"show": "xiaqing",
@@ -122,7 +137,104 @@
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "哟！这不是那个卧推姿势不对的家伙嘛！来晨跑？一起啊！"
+			"text": "王阿姨！手抬不起来就抬一半！抬一半也算！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "大叔你那叫开合跳吗？你那叫原地发呆！哈哈哈！"
+		},
+		{
+			"text": "你照着她的口令认真地做完了每一个动作。一个都没错。也一次都没笑。"
+		},
+		{
+			"text": "下课后，她追了出来。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "喂，上班族。你是第一个上完我的课，还板着脸的人。"
+		},
+		{
+			"choice": [
+				{
+					"text": "「动作都做到位了。笑不在考核范围里。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 3,
+							"trust": 3
+						}
+					],
+					"goto": "proud"
+				},
+				{
+					"text": "「……其实挺好玩的。我只是不习惯在别人面前笑。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 4,
+							"trust": 4,
+							"intimacy": 2
+						}
+					],
+					"goto": "good"
+				}
+			]
+		},
+		{
+			"label": "proud"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "考核？你上班上傻了吧！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……哈？那你憋着干嘛！"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "行。下周再来。我非让你笑出来不可。"
+		},
+		{
+			"text": "她转身走了，又回过头补了一句："
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "还有，你动作是真标准。全班就你一个。"
+		}
+	],
+	"xq_03_run": [
+		{
+			"bg": "park"
+		},
+		{
+			"text": "清晨的中央公园。湖边跑道上，夏晴带着一串学员在慢跑。王阿姨、啤酒肚大叔，还有几个你在课上见过的面孔。"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哟！上班族！来晨跑？一起啊！我们这是全公园最慢的跑团，保证跟得上！"
 		},
 		{
 			"if": {
@@ -130,23 +242,27 @@
 					"fitness": 18
 				}
 			},
-			"goto": "fit"
+			"goto": "fit",
+			"else": "slow"
 		},
 		{
-			"text": "你咬牙跟了两圈，第三圈开始，肺像要炸开一样。"
+			"label": "slow"
+		},
+		{
+			"text": "最慢的跑团，你也只跟了两圈。第三圈，你的肺像要炸开一样，但你没停。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "surprised",
-			"text": "喂喂，你脸都白了！停下停下，慢慢走！"
+			"text": "喂喂，你脸都白了！停下停下，走一会儿！"
 		},
 		{
-			"text": "她扶着你在长椅上坐下，递过来一瓶水。"
+			"text": "你没有停，只是放慢到了王阿姨的速度。一直跑完了全程。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "体能太差了。……不过，没有中途放弃，这一点我挺欣赏的。"
+			"text": "……你这个人，规矩是规矩，但说到做到。"
 		},
 		{
 			"effects": [
@@ -170,12 +286,12 @@
 			"label": "fit"
 		},
 		{
-			"text": "你稳稳地跟在她身侧，一圈、两圈、三圈……她惊讶地看了你一眼，加快了速度。"
+			"text": "你稳稳地跟在队伍里，一圈、两圈、三圈。最后一圈，她突然加速，回头冲你挑了挑眉。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "可以啊你！练过？来，最后一百米冲刺！"
+			"text": "可以啊你！来，最后一百米！"
 		},
 		{
 			"effects": [
@@ -199,12 +315,12 @@
 			"cg": "xq_cg_run"
 		},
 		{
-			"text": "朝阳从湖面升起，把她汗湿的侧脸照得闪闪发光。"
+			"text": "朝阳从湖面升起。她回过头冲你们大笑，马尾在风里扬起。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "早上跑步的感觉最棒了！就好像整个世界都是你的。"
+			"text": "早上跑步的感觉最棒了！就好像整个世界都是你的！"
 		},
 		{
 			"cg": ""
@@ -224,7 +340,7 @@
 			]
 		}
 	],
-	"xq_03_hint": [
+	"xq_04_hint": [
 		{
 			"show": "xiaqing",
 			"expr": "normal"
@@ -237,13 +353,13 @@
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "这样吧！等你体能练到能跟上我的节奏，我就收你当我的专属训练搭档！"
+			"text": "这样吧！等你练到能跟上我们跑团的节奏，我就正式收你当我的改造对象！"
 		},
 		{
 			"text": "（提示：将体能提升到 14 吧。）"
 		}
 	],
-	"xq_03_contact": [
+	"xq_05_contact": [
 		{
 			"show": "xiaqing",
 			"expr": "smile"
@@ -256,10 +372,15 @@
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "我说话算话。从今天起，你就是我的训练搭档了！来，手机拿来。"
+			"text": "我说话算话。从今天起，你就是我的改造对象了。来，手机拿来。"
 		},
 		{
-			"text": "她一把抢过你的手机，飞快地输入了自己的号码，还顺手给自己备注了「最强教练」。"
+			"text": "她一把抢过你的手机，飞快地输入了自己的号码，还顺手给你们俩都改了备注：她是「最强教练」，你是「改造对象」。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "体能改造完了，下一步改造你这身衣服。你那件格子衬衫，我在地铁上见过一百个人穿。"
 		},
 		{
 			"effects": [
@@ -281,52 +402,337 @@
 			]
 		},
 		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "以后偷懒的话，我会打电话骂醒你的！"
-		},
-		{
 			"effects": [
 				{
 					"type": "message",
 					"char": "xiaqing",
-					"text": "明早六点半，公园湖边集合！迟到罚跑五公里！"
+					"text": "明早六点半，湖边集合！迟到罚跑五公里！（燃烧的表情）（燃烧的表情）"
 				}
 			]
 		}
 	],
-	"xq_04_hotpot": [
+	"xq_06_invite": [
 		{
-			"bg": "restaurant"
-		},
-		{
-			"text": "周五的晚上，你在餐厅里遇到了正在独自对着一锅红油的夏晴。"
-		},
-		{
-			"show": "xiaqing",
-			"expr": "surprised",
-			"outfit": "casual"
+			"bg": "apartment"
 		},
 		{
 			"who": "xiaqing",
-			"expr": "surprised",
-			"text": "诶？你也来这家？……朋友临时放我鸽子了，一起吃吧！"
+			"expr": "normal",
+			"text": "（消息）起床没！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）今天下午两点，樱花大道商业街。改造计划第二阶段：衣服。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "先说好，这是特辣锅底！敢不敢挑战？",
-			"voice": "xiaqing/xq_v03"
+			"text": "（消息）不许穿格子衬衫来！"
+		},
+		{
+			"effects": [
+				{
+					"type": "override",
+					"char": "xiaqing",
+					"location": "street",
+					"activity": "在商业街等你",
+					"slots": [
+						"afternoon"
+					]
+				},
+				{
+					"type": "todo",
+					"text": "下午去樱花大道商业街，夏晴的改造计划",
+					"key": "xq_makeover"
+				}
+			]
+		}
+	],
+	"xq_06_makeover": [
+		{
+			"bg": "street"
+		},
+		{
+			"bgm": "sweet"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"outfit": "casual"
+		},
+		{
+			"text": "商业街拐角，夏晴已经到了。白衬衫、格纹短裙、腰上系着针织衫，耳环比在健身房里还大。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "……你还是穿了格子衬衫。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "算了，反正今天就是来扔掉它的！走！"
+		},
+		{
+			"text": "接下来的三个小时，你被她拖进了七家店。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "这件！不对，这件！……你别老挑黑白灰啊，你又不是去参加葬礼！"
+		},
+		{
+			"text": "她挑衣服的眼光出奇地准。挑出来的不是她自己的风格，是适合你的。"
+		},
+		{
+			"cg": "xq_cg_shopping"
+		},
+		{
+			"text": "试衣间外，她一手举一件，逼你选。"
 		},
 		{
 			"choice": [
 				{
-					"text": "来就来，谁怕谁！",
+					"text": "「你挑吧。我信你。」",
 					"effects": [
 						{
 							"type": "rel",
 							"char": "xiaqing",
-							"affection": 6,
+							"affection": 4,
+							"trust": 4,
+							"intimacy": 3
+						},
+						{
+							"type": "money",
+							"delta": -150
+						}
+					],
+					"goto": "good"
+				},
+				{
+					"text": "「那你也试一件我挑的。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
+							"trust": 3,
+							"intimacy": 5
+						},
+						{
+							"type": "money",
+							"delta": -150
+						},
+						{
+							"type": "flag",
+							"key": "xq_picked_for_her",
+							"value": true
+						}
+					],
+					"goto": "fit"
+				}
+			]
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈！上道！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "fit"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……哈？你挑？"
+		},
+		{
+			"text": "你挑了一件浅蓝色的连衣裙。很简单，没有任何亮片和豹纹。"
+		},
+		{
+			"text": "她拿着那件衣服在试衣间里待了很久。出来的时候，耳环摘了一只。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "……这种的，我从来没穿过。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "看、看什么看！好看就说好看！"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"text": "走出最后一家店，天已经黑了。她看着你身上的新衣服，满意地点点头。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "嗯！这才像个人样！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……喂，今天你笑了四次。我数着呢。"
+		},
+		{
+			"effects": [
+				{
+					"type": "todo_done",
+					"key": "xq_makeover"
+				},
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 12
+				}
+			]
+		}
+	],
+	"xq_07_manager": [
+		{
+			"bg": "gym"
+		},
+		{
+			"text": "健身房的公告栏上贴了一张新通知。围观的人很多。"
+		},
+		{
+			"text": "「关于规范教练专业形象的通知：一、教练上课期间统一穿着公司制服。二、禁止佩戴首饰。三、团体课按总部标准课表执行，不得自行调整。」"
+		},
+		{
+			"text": "落款是总部新派来的店长。"
+		},
+		{
+			"name": "阿杰",
+			"text": "……这第三条，不就是冲着晴姐的课来的吗？"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "normal"
+		},
+		{
+			"text": "第二天，所有教练都换上了统一的灰色制服。只有夏晴，穿着自己的运动背心，戴了一对比昨天还大一圈的金色耳环。"
+		},
+		{
+			"name": "新店长",
+			"text": "夏教练，通知你看到了吧？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "看到了啊。字写得挺好看的。"
+		},
+		{
+			"name": "新店长",
+			"text": "……下周一之前，我希望看到你遵守规定。"
+		},
+		{
+			"text": "店长走了。她冲着他的背影做了个鬼脸，转过身，正好看到你。"
+		},
+		{
+			"choice": [
+				{
+					"text": "「你这样，不怕被开除吗？」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 2,
+							"trust": 4
+						}
+					],
+					"goto": "ask"
+				},
+				{
+					"text": "「耳环很好看。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
+							"trust": 2,
+							"intimacy": 2
+						}
+					],
+					"goto": "good"
+				}
+			]
+		},
+		{
+			"label": "ask"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "怕什么？大不了不干了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "他越管，我越不想听。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……哈？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "当然好看！我挑的！"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"text": "她嘴上说得轻松，转身去上课的时候，你看到她用力扯了一下耳环。"
+		}
+	],
+	"xq_08_hotpot": [
+		{
+			"bg": "restaurant"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "normal",
+			"outfit": "casual"
+		},
+		{
+			"text": "周五晚上，夏晴一个人对着一锅红油。看到你，她用力招手。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "来得正好！今晚是吐槽大会，你负责听！先说好，特辣锅底！"
+		},
+		{
+			"choice": [
+				{
+					"text": "「来就来，谁怕谁！」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
 							"intimacy": 3
 						},
 						{
@@ -338,12 +744,12 @@
 					"goto": "brave"
 				},
 				{
-					"text": "能……给我一碗清水吗？",
+					"text": "「……能给我一碗清水吗？」",
 					"effects": [
 						{
 							"type": "rel",
 							"char": "xiaqing",
-							"affection": 4,
+							"affection": 3,
 							"trust": 3
 						}
 					],
@@ -355,12 +761,12 @@
 			"label": "brave"
 		},
 		{
-			"text": "十分钟后，你辣得眼泪直流，她却面不改色地涮着毛肚。"
+			"text": "十分钟后，你辣得眼泪直流。她却面不改色地涮着毛肚。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "哈哈哈哈！你的脸好红！不过有种，我喜欢！"
+			"text": "哈哈哈哈！有种！我喜欢！"
 		},
 		{
 			"goto": "talk"
@@ -371,34 +777,684 @@
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "哈哈，诚实！来，我给你涮清汤那边。"
+			"text": "哈哈，诚实！来，清汤那边归你。"
 		},
 		{
 			"label": "talk"
 		},
 		{
-			"text": "吃到一半，她放下筷子，看着窗外的车流发呆。"
+			"text": "她吐槽了半个小时：制服丑、课表无聊、新店长说话像念说明书。"
+		},
+		{
+			"text": "吃到一半，她突然放下了筷子。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "其实……我在这座城市没什么朋友。同事都觉得我太凶了，学员也只是学员。"
+			"text": "……其实，同事们在背后说我，不像个教练。打扮太花，上课太吵，没个正经样子。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "所以我在这儿，也没什么朋友。学员是学员，同事是同事。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "喂，你说。……你也觉得我该听话吗？"
+		},
+		{
+			"choice": [
+				{
+					"text": "「规定就是规定。该听的还是要听。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"trust": 2
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -10
+						},
+						{
+							"type": "flag",
+							"key": "xq_said_obey",
+							"value": true
+						}
+					],
+					"goto": "obey"
+				},
+				{
+					"text": "「你不用改。你的课是全馆最好的。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
+							"trust": 4,
+							"intimacy": 3
+						},
+						{
+							"type": "flag",
+							"key": "xq_said_dont",
+							"value": true
+						}
+					],
+					"goto": "good"
+				},
+				{
+					"text": "「别管我怎么觉得。你自己想不想改？」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 3,
+							"trust": 7,
+							"intimacy": 3
+						},
+						{
+							"type": "flag",
+							"key": "xq_said_ask",
+							"value": true
+						}
+					],
+					"goto": "stay"
+				}
+			]
+		},
+		{
+			"label": "obey"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "……哦。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "也是。你是上班族嘛。"
+		},
+		{
+			"text": "她又笑了，可是没有再吐槽了。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "shy",
-			"text": "像这样和人一起吃火锅，还挺久没有过了。……谢啦。"
+			"text": "……你这家伙，突然说这种话干嘛。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "stay"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……我自己？"
+		},
+		{
+			"text": "她张了张嘴，第一次没有马上回答。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……不知道。从来没想过。别人让我干嘛，我就不干嘛。"
+		},
+		{
+			"label": "end"
 		},
 		{
 			"effects": [
 				{
-					"type": "rel",
-					"char": "xiaqing",
-					"trust": 5
-				},
-				{
 					"type": "money",
 					"delta": -150
+				},
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": 8
+				}
+			]
+		}
+	],
+	"xq_09_rules": [
+		{
+			"show": "xiaqing",
+			"expr": "normal"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "喂，你今天怎么一脸得意？"
+		},
+		{
+			"who": "player",
+			"text": "公司服务器今天坏了。全组只有我按流程每天备份，所以项目没丢。"
+		},
+		{
+			"who": "player",
+			"text": "之前大家都笑我多此一举，说那个流程是给新人定的。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……就因为你每天都照规定做？"
+		},
+		{
+			"who": "player",
+			"text": "嗯。规定本身挺烦的。但我知道它是为了防什么。"
+		},
+		{
+			"text": "她盯着你看了很久，像是在看一种没见过的生物。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……原来规矩，还有这种用法。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我一直以为，守规矩的人都是因为不敢不守。"
+		},
+		{
+			"choice": [
+				{
+					"text": "「也有人是因为想清楚了才守。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 4,
+							"trust": 6
+						}
+					],
+					"goto": "good"
+				},
+				{
+					"text": "「也有人是因为懒得想。比如我刚入职的时候。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
+							"trust": 3,
+							"intimacy": 3
+						}
+					],
+					"goto": "more"
+				}
+			]
+		},
+		{
+			"label": "more"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "哈哈哈！你还挺诚实！"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……想清楚了才守。"
+		},
+		{
+			"text": "她把这句话小声重复了一遍。"
+		},
+		{
+			"label": "end"
+		}
+	],
+	"xq_10_fight": [
+		{
+			"bg": "gym"
+		},
+		{
+			"text": "你一进健身房，就听见办公室里传出来的吵架声。"
+		},
+		{
+			"name": "新店长",
+			"text": "……这是最后一次。明天起停课一周，回去想清楚。不愿意遵守规定，就不要在这里干了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "不用一周！我现在就不干了！"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "angry"
+		},
+		{
+			"text": "门被摔开。夏晴把工牌拍在前台，抓起包就往外走。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "我明天就去开自己的工作室！谁也管不着我！"
+		},
+		{
+			"text": "你追到门口。"
+		},
+		{
+			"who": "player",
+			"text": "先别冲动。工作室要钱、要场地、要执照，不是明天就能——"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "连你也要管我？！"
+		},
+		{
+			"if": {
+				"flags": {
+					"xq_said_obey": true
+				}
+			},
+			"goto": "obey",
+			"else": "dont"
+		},
+		{
+			"label": "obey"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "对，我忘了。你说过，规定就是规定。"
+		},
+		{
+			"goto": "choose"
+		},
+		{
+			"label": "dont"
+		},
+		{
+			"if": {
+				"flags": {
+					"xq_said_dont": true
+				}
+			},
+			"goto": "dont2",
+			"else": "other"
+		},
+		{
+			"label": "dont2"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "吃火锅的时候，你不是说我不用改吗？现在又来劝我？"
+		},
+		{
+			"goto": "choose"
+		},
+		{
+			"label": "other"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "你不是说过，规矩也要想清楚了才守吗？我想得很清楚！他的规矩就是狗屁！"
+		},
+		{
+			"label": "choose"
+		},
+		{
+			"cg": "xq_cg_fight"
+		},
+		{
+			"text": "她背对着你，把教练外套脱下来甩在肩上。"
+		},
+		{
+			"choice": [
+				{
+					"text": "（追上去）「我不是要管你。我是怕你后悔。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 3,
+							"trust": 5,
+							"intimacy": 4
+						}
+					],
+					"goto": "stay"
+				},
+				{
+					"text": "（让她一个人冷静一下）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"trust": -2
+						},
+						{
+							"type": "flag",
+							"key": "xq_fight_left",
+							"value": true
+						}
+					],
+					"goto": "later"
+				}
+			]
+		},
+		{
+			"label": "stay"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "……我不会后悔！"
+		},
+		{
+			"text": "她吼完就走了。你站在原地，手机一直没亮。"
+		},
+		{
+			"text": "快十二点的时候——"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "（消息）……对不起。冲你吼了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "（消息）可是，我真的不想回去。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "later"
+		},
+		{
+			"text": "她走远了。那天晚上，你的手机一直没有亮。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "mood",
+					"delta": -10
+				}
+			]
+		}
+	],
+	"xq_10b_reconcile": [
+		{
+			"bg": "park"
+		},
+		{
+			"text": "湖边的跑道上，夏晴一个人在跑。不戴耳环，也不笑。"
+		},
+		{
+			"text": "看见你，她放慢了脚步，却没有停下。"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "normal"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……干嘛。来看我笑话？"
+		},
+		{
+			"choice": [
+				{
+					"text": "「那天我应该追上去的。对不起。」",
+					"effects": [
+						{
+							"type": "flag",
+							"key": "xq_fight_left",
+							"value": false
+						},
+						{
+							"type": "flag",
+							"key": "xq_reconciled",
+							"value": true
+						},
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 5,
+							"trust": 8,
+							"intimacy": 5
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": 20
+						}
+					],
+					"goto": "good"
+				},
+				{
+					"text": "（什么也没说，陪她跑完一圈）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": 2
+						}
+					],
+					"goto": "later"
+				}
+			]
+		},
+		{
+			"label": "later"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……嗯。跑步就跑步吧。"
+		},
+		{
+			"text": "她跑完一圈，冲你挥了挥手就走了。"
+		},
+		{
+			"end": true
+		},
+		{
+			"label": "good"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……你一大早跑来，就为了说这个？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "sad",
+			"text": "我还以为，连你也觉得我是个只会闹脾气的小孩呢。"
+		},
+		{
+			"text": "她别过脸，用手背用力蹭了一下眼角，再转回来时已经在笑了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "笨……你这家伙。害我郁闷了好几天。"
+		}
+	],
+	"xq_11_students": [
+		{
+			"bg": "gym"
+		},
+		{
+			"text": "夏晴走后的第三天。上班路上，你绕到健身房，从团体课教室门上的玻璃往里看了一眼。"
+		},
+		{
+			"text": "王阿姨和啤酒肚大叔几个人，正对着手机里夏晴以前的课程视频，自己在跳。动作比以前还乱。"
+		},
+		{
+			"text": "没有音乐，没有笑声。"
+		},
+		{
+			"name": "王阿姨",
+			"text": "哎，小伙子，你是夏教练那个……那个改造对象吧？"
+		},
+		{
+			"name": "王阿姨",
+			"text": "她还回来吗？新来的教练课排得是标准，可我们跟不上，也不想跟。"
+		},
+		{
+			"name": "王阿姨",
+			"text": "说实话，夏教练不在，我们都不想来了。"
+		},
+		{
+			"text": "你掏出手机，把这段话原封不动地发给了夏晴。没有加任何一句自己的话。"
+		},
+		{
+			"text": "很久之后，她回复了一个字。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）……嗯。"
+		}
+	],
+	"xq_12_choice": [
+		{
+			"show": "xiaqing",
+			"expr": "normal"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "陪我去一趟健身房。……就站在门外。别进来。"
+		},
+		{
+			"bg": "gym"
+		},
+		{
+			"text": "你站在办公室门外。门没关严。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "店长。我回来上课。"
+		},
+		{
+			"name": "新店长",
+			"text": "你想清楚了？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "想清楚了。所以有两件事跟你说。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "第一，我的课不按总部课表上。给我一个月，会员续卡率要是没有全馆最高，我自己走人，不用你开。"
+		},
+		{
+			"if": {
+				"flags": {
+					"xq_said_ask": true
+				}
+			},
+			"goto": "ask",
+			"else": "plain"
+		},
+		{
+			"label": "ask"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "第二……上课不戴首饰。这条我认。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我查过了。教动作的时候要上手扶学员，耳环会刮到人。上周王阿姨的毛衣就被我勾坏了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "有人问我，我自己想不想改。我想了一个星期。这条，我想改。"
+		},
+		{
+			"goto": "end"
+		},
+		{
+			"label": "plain"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "第二……上课不戴首饰。这条我认。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我查过了。教动作的时候要上手扶学员，耳环会刮到人。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "我认，是因为我自己觉得有道理。不是因为你说的。"
+		},
+		{
+			"name": "新店长",
+			"text": "……一个月。"
+		},
+		{
+			"text": "她推门出来，在你面前停下，一只手摘下了耳环。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "……走吧。王阿姨还在等我呢。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stage",
+					"char": "xiaqing",
+					"stage": "ambiguous"
+				},
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": 5,
+					"trust": 6,
+					"intimacy": 5
 				},
 				{
 					"type": "stat",
@@ -408,85 +1464,7 @@
 			]
 		}
 	],
-	"xq_05_injury": [
-		{
-			"bg": "gym"
-		},
-		{
-			"text": "健身房里的人已经走得差不多了。夏晴坐在角落的垫子上，揉着自己的右膝。"
-		},
-		{
-			"show": "xiaqing",
-			"expr": "sad"
-		},
-		{
-			"who": "player",
-			"text": "你的膝盖怎么了？"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "surprised",
-			"text": "啊，没事没事！老毛病了，下雨前就会疼。"
-		},
-		{
-			"text": "她笑着摆手，但很快，笑容就淡了下去。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "我以前……是练田径的。省队，跑四百米。那年全国赛前，十字韧带断了。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "医生说，再也不能参加比赛了。我把自己关在房间里一个月，谁都不想见。"
-		},
-		{
-			"choice": [
-				{
-					"text": "可你还是重新站起来了。这比拿冠军还了不起。",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 6,
-							"trust": 8,
-							"intimacy": 3
-						}
-					]
-				},
-				{
-					"text": "（什么都没说，坐到她身边，递给她一瓶水）",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 5,
-							"trust": 6,
-							"intimacy": 5
-						}
-					]
-				}
-			]
-		},
-		{
-			"who": "xiaqing",
-			"expr": "normal",
-			"text": "……嗯。后来我发现，就算不能比赛，我还是喜欢跑步。喜欢流汗的感觉。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "这些话我从来没跟别人说过。你可别说出去，不然我的魔鬼教练形象就毁了！"
-		}
-	],
-	"xq_06_rain": [
-		{
-			"bg": "gym"
-		},
-		{
-			"text": "天色阴沉，不一会儿就下起了大雨。健身房里空荡荡的，只剩下你和夏晴。"
-		},
+	"xq_13_confession": [
 		{
 			"show": "xiaqing",
 			"expr": "normal"
@@ -494,150 +1472,16 @@
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "下雨天真讨厌，不能去公园跑步……还好你来了，不然我要无聊死了。"
-		},
-		{
-			"text": "她坐在拳击台的边缘，晃着两条腿。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "喂，跟你说个秘密。……我想开一家自己的工作室。专门帮受过伤的人做康复训练。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "不过需要很多钱，还要考很多证……大家都说我想得太简单了。"
+			"text": "喂，{player}。一个月的数据出来了。陪我去跑一圈。就现在。"
 		},
 		{
 			"choice": [
 				{
-					"text": "你一定能做到。到时候我当你的第一个会员。",
-					"effects": [
-						{
-							"type": "stage",
-							"char": "xiaqing",
-							"stage": "ambiguous"
-						},
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 7,
-							"trust": 7,
-							"intimacy": 6
-						}
-					],
-					"goto": "good"
-				},
-				{
-					"text": "我帮你一起做计划书吧，我在公司天天写这个。",
-					"if": {
-						"stats": {
-							"intellect": 18
-						}
-					},
-					"effects": [
-						{
-							"type": "stage",
-							"char": "xiaqing",
-							"stage": "ambiguous"
-						},
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 6,
-							"trust": 10,
-							"intimacy": 5
-						}
-					],
-					"goto": "good"
-				},
-				{
-					"text": "现在当教练不是也挺好的吗？",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"trust": -4
-						},
-						{
-							"type": "mood",
-							"char": "xiaqing",
-							"delta": -15
-						}
-					],
-					"goto": "bad"
-				}
-			]
-		},
-		{
-			"label": "good"
-		},
-		{
-			"cg": "xq_cg_rain"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "……你这家伙，为什么总是能说出让人心跳加速的话啊。"
-		},
-		{
-			"text": "她跳下拳击台，走到你面前，突然用额头轻轻撞了一下你的肩膀。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "就、就一会儿。让我靠一会儿……别看我的脸。"
-		},
-		{
-			"cg": ""
-		},
-		{
-			"end": true
-		},
-		{
-			"label": "bad"
-		},
-		{
-			"bgm": "sad"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "……也是。哈哈，我就随便说说。"
-		},
-		{
-			"text": "她笑了笑，转身去收拾器材了。那个笑容，比平时勉强了很多。"
-		},
-		{
-			"effects": [
-				{
-					"type": "flag",
-					"key": "xq_rain_failed",
-					"value": true
-				}
-			]
-		}
-	],
-	"xq_07_confession": [
-		{
-			"show": "xiaqing",
-			"expr": "normal",
-			"outfit": "casual"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "normal",
-			"text": "喂，{player}。陪我去跑一圈吧。就现在。"
-		},
-		{
-			"choice": [
-				{
-					"text": "好，走吧。",
+					"text": "「好，走吧。」",
 					"goto": "go"
 				},
 				{
-					"text": "今天有点累，改天吧。",
+					"text": "「今天有点累，改天吧。」",
 					"goto": "later"
 				}
 			]
@@ -660,7 +1504,7 @@
 			"bg": "park"
 		},
 		{
-			"text": "公园的跑道上，她一言不发地跑着。你跟在她身边，跑了一圈又一圈。"
+			"text": "湖边的跑道。她一言不发地跑着。你跟在她身边，跑了一圈又一圈。"
 		},
 		{
 			"text": "终于，她在终点线前停了下来，转过身看着你。"
@@ -696,10 +1540,12 @@
 			"label": "accept"
 		},
 		{
-			"cg": "xq_cg_confess"
+			"bgm": "romance"
 		},
 		{
-			"bgm": "romance"
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "全馆第一。王阿姨续了一年的卡。"
 		},
 		{
 			"if": {
@@ -707,44 +1553,49 @@
 					"xq_reconciled": true
 				}
 			},
-			"goto": "reconciled_echo",
-			"else": "confess_main"
+			"goto": "rec",
+			"else": "main"
 		},
 		{
-			"label": "reconciled_echo"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "那天早上，你特地跑到公园来跟我说那些话……其实我开心了好几天。"
-		},
-		{
-			"label": "confess_main"
+			"label": "rec"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "shy",
-			"text": "我想了很久。我这个人，不会拐弯抹角，所以就直说了。"
+			"text": "还有……那天早上，你特地跑到湖边来跟我道歉。其实我开心了好几天。"
+		},
+		{
+			"label": "main"
+		},
+		{
+			"text": "她摘下一只耳环，抓起你的手，放进你的手心。"
+		},
+		{
+			"cg": "xq_cg_confess"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "shy",
-			"text": "我喜欢你！……这次换我先说。",
-			"voice": "xiaqing/xq_v04"
+			"text": "上课的时候不能戴。所以……帮我保管。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "shy",
-			"text": "以后……跑步的时候，吃火锅的时候，开工作室的时候——我都想你在旁边。"
+			"text": "我这个人不会拐弯抹角，所以就直说了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "我喜欢你！以后都由你保管！……不许反悔！"
 		},
 		{
 			"choice": [
 				{
-					"text": "（握住她的手）我也是。以后一起跑下去吧。",
+					"text": "（握紧那只耳环）「我也喜欢你。保管多久都行。」",
 					"goto": "yes"
 				},
 				{
-					"text": "……对不起，我把你当成很重要的朋友。",
+					"text": "「……对不起，我把你当成很重要的朋友。」",
 					"goto": "no"
 				}
 			]
@@ -762,6 +1613,9 @@
 			"who": "xiaqing",
 			"expr": "sad",
 			"text": "……哈哈，这样啊。没关系！被拒绝也比憋在心里强！"
+		},
+		{
+			"text": "她把耳环从你手心里拿了回去。"
 		},
 		{
 			"effects": [
@@ -792,7 +1646,7 @@
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "说定了！不许反悔！反悔的话罚你跑一百公里！"
+			"text": "说定了！反悔的话罚你跑一百公里！"
 		},
 		{
 			"text": "她扑过来紧紧抱住了你，力气大得让你差点喘不过气。"
@@ -825,237 +1679,16 @@
 			"text": "——这一天，你们成为了恋人。"
 		}
 	],
-	"xq_08_studio": [
-		{
-			"bg": "street"
-		},
-		{
-			"bgm": "ending_happy"
-		},
-		{
-			"text": "比赛结束后没几天，夏晴一大早就把你拽到了商业街的拐角。一间空着的门面上，贴着一张手写的纸——「晴空运动康复 · 筹备中」。"
-		},
-		{
-			"show": "xiaqing",
-			"expr": "smile",
-			"outfit": "casual"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "看！是我们的工作室！贷款批下来了，租约也签好了！……虽然现在还是个空壳子。"
-		},
-		{
-			"if": {
-				"flags": {
-					"xq_investor": true
-				}
-			},
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "股东大人，你可是第一号会员！"
-		},
-		{
-			"if": {
-				"flags_not": {
-					"xq_investor": true
-				}
-			},
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "你是第一号会员！说好了，不许反悔！"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "谢谢你，{player}。没有你，我可能永远只敢在心里想想。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "等开业那天，第一项训练——陪老板娘跑五公里！……等我膝盖好了以后。"
-		},
-		{
-			"video": "xq_ending_movie"
-		},
-		{
-			"effects": [
-				{
-					"type": "ending",
-					"id": "xiaqing_true"
-				},
-				{
-					"type": "flag",
-					"key": "xq_ending",
-					"value": true
-				},
-				{
-					"type": "stat",
-					"stat": "mood",
-					"delta": 30
-				}
-			]
-		},
-		{
-			"text": "【夏晴路线 · 完】\n——你们的故事还会继续。"
-		}
-	],
-	"xq_06b_reconcile": [
-		{
-			"bg": "park"
-		},
-		{
-			"text": "清晨的跑道上，夏晴一个人跑着。看见你，她放慢了脚步，却没有停下。"
-		},
-		{
-			"show": "xiaqing",
-			"expr": "normal"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "normal",
-			"text": "哟，早啊。……难得你起这么早。"
-		},
-		{
-			"text": "她从你身边跑过，又折返回来，在你面前原地小跑，等你开口。"
-		},
-		{
-			"choice": [
-				{
-					"text": "那天你说的工作室，我想了很久。我不该泼你冷水。",
-					"goto": "good",
-					"effects": [
-						{
-							"type": "flag",
-							"key": "xq_rain_failed",
-							"value": false
-						},
-						{
-							"type": "flag",
-							"key": "xq_reconciled",
-							"value": true
-						},
-						{
-							"type": "stage",
-							"char": "xiaqing",
-							"stage": "ambiguous"
-						},
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 5,
-							"trust": 8,
-							"intimacy": 5
-						},
-						{
-							"type": "mood",
-							"char": "xiaqing",
-							"delta": 20
-						}
-					]
-				},
-				{
-					"text": "我查了康复工作室的开业流程，列了张清单。要不要一起看看？",
-					"if": {
-						"stats": {
-							"intellect": 18
-						}
-					},
-					"goto": "good",
-					"effects": [
-						{
-							"type": "flag",
-							"key": "xq_rain_failed",
-							"value": false
-						},
-						{
-							"type": "flag",
-							"key": "xq_reconciled",
-							"value": true
-						},
-						{
-							"type": "stage",
-							"char": "xiaqing",
-							"stage": "ambiguous"
-						},
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 4,
-							"trust": 10,
-							"intimacy": 4
-						},
-						{
-							"type": "mood",
-							"char": "xiaqing",
-							"delta": 20
-						}
-					]
-				},
-				{
-					"text": "（只是陪她跑步，什么也没说）",
-					"goto": "later",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 2
-						}
-					]
-				}
-			]
-		},
-		{
-			"label": "later"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "normal",
-			"text": "……嗯。跑步就跑步吧。"
-		},
-		{
-			"text": "她跑完一圈，冲你挥了挥手就走了。那件事，你们谁都没有再提。"
-		},
-		{
-			"end": true
-		},
-		{
-			"label": "good"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "surprised",
-			"text": "……你一大早跑来，就为了说这个？"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "我还以为，连你也觉得我在做白日梦呢。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "笨蛋……害我郁闷了好几天。"
-		},
-		{
-			"text": "她别过脸，用手背用力蹭了一下眼角，再转回来时已经在笑了。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "那就说好了！开业那天你要是敢不来，我就拖你去练一百个深蹲！"
-		}
-	],
-	"xq_09_public": [
+	"xq_14_public": [
 		{
 			"bg": "gym"
 		},
 		{
-			"text": "你一进健身房，就察觉到气氛不太对。前台的小妹冲你挤眉弄眼，几个熟面孔的会员也在偷偷往这边看。"
+			"text": "你一进健身房，就察觉到气氛不太对。前台的小妹冲你挤眉弄眼，几个熟面孔也在偷偷往这边看。"
 		},
 		{
-			"name": "健身房同事",
-			"text": "哟——这不是晴姐的「专属学员」嘛！听说最近晨跑都是两个人一起啊？"
+			"name": "阿杰",
+			"text": "哟——这不是晴姐的「改造对象」嘛！听说改造到最后，改成男朋友了？"
 		},
 		{
 			"show": "xiaqing",
@@ -1067,7 +1700,7 @@
 			"text": "阿、阿杰！你再乱说我让你今天深蹲到站不起来！"
 		},
 		{
-			"name": "健身房同事",
+			"name": "阿杰",
 			"text": "我可没乱说，昨天有人在公园看见你们牵手了——"
 		},
 		{
@@ -1076,7 +1709,7 @@
 		{
 			"choice": [
 				{
-					"text": "（大方地站到她身边）大家好，我是她男朋友。",
+					"text": "（大方地站到她身边）「大家好，我是她男朋友。」",
 					"effects": [
 						{
 							"type": "rel",
@@ -1138,7 +1771,7 @@
 			"label": "hand"
 		},
 		{
-			"text": "你握住她的手。她愣了半秒，随即用力回握——力气大得让你有点疼。"
+			"text": "你握住她的手。她愣了半秒，随即用力回握，力气大得让你有点疼。"
 		},
 		{
 			"goto": "announce"
@@ -1163,7 +1796,7 @@
 			"text": "对！他就是我男朋友！有意见的现在举手！"
 		},
 		{
-			"text": "健身房安静了三秒，然后爆发出一阵起哄声和口哨声。"
+			"text": "健身房安静了三秒。连新店长都从办公室探出了头。然后爆发出一阵起哄声和口哨声。"
 		},
 		{
 			"who": "xiaqing",
@@ -1171,26 +1804,17 @@
 			"text": "看什么看！都给我回去练！今天所有人加练一组！"
 		},
 		{
-			"name": "全体会员",
-			"text": "诶——？！"
-		},
-		{
 			"who": "xiaqing",
 			"expr": "shy",
 			"text": "……还有你。双倍。"
 		},
 		{
-			"text": "那天你练到腿都在发抖。休息的时候，她丢给你一瓶水，在你身边坐下。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "……其实刚才说出来的时候，我心跳得比跑四百米还快。"
+			"text": "休息的时候，她丢给你一瓶水，在你身边坐下。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "不过说出来真爽！我就是这种人，喜欢就是喜欢，藏着掖着多没意思。"
+			"text": "说出来真爽！我就是这种人，喜欢就是喜欢，藏着掖着多没意思。"
 		},
 		{
 			"effects": [
@@ -1207,49 +1831,41 @@
 			]
 		}
 	],
-	"xq_10_plan": [
+	"xq_15_plan": [
 		{
 			"show": "xiaqing",
-			"expr": "sad"
+			"expr": "normal"
 		},
 		{
 			"who": "xiaqing",
-			"expr": "sad",
-			"text": "{player}……救命。"
-		},
-		{
-			"text": "她把手机屏幕怼到你面前。是一封银行的邮件：创业贷款申请需要提交完整的商业计划书，包括选址分析、成本预算和三年收支预测。"
+			"expr": "normal",
+			"text": "{player}。我还是想开工作室。"
 		},
 		{
 			"who": "xiaqing",
-			"expr": "sad",
-			"text": "选址我跑了一个月，哪条街人多、哪里有医院我全记住了。可是这个「收支预测」……我连表格都不会做。"
+			"expr": "normal",
+			"text": "不是因为想逃开谁。是想有一个地方，专门给王阿姨那种人。讨厌运动，但是还想试试的人。"
 		},
 		{
 			"who": "xiaqing",
-			"expr": "angry",
-			"text": "我宁可去跑十个马拉松！"
+			"expr": "smile",
+			"text": "所以……你那一套规矩，借我用用。"
 		},
 		{
 			"bg": "cafe"
 		},
 		{
-			"text": "你们在咖啡馆找了个角落。她把一个塞得满满的文件夹摊在桌上：手写的笔记、拍下的门面照片、器械报价单，还有一张画满了箭头的草图。"
+			"text": "你们在咖啡馆找了个角落。她把一个塞得满满的文件夹摊在桌上：手写的笔记、门面照片、器械报价单，还有一张画满箭头的草图。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "这是我想要的工作室。一半做康复训练，一半做体能课。专门帮那些受过伤、不敢再动的人。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "……就像当年的我一样。"
+			"text": "选址我跑了一个月，哪条街人多、哪里离小区近，我全记住了。可是这个「收支预测」……我连表格都不会做。"
 		},
 		{
 			"choice": [
 				{
-					"text": "预算和预测交给我，我每天都在做这种报表。",
+					"text": "「预算和预测交给我，我每天都在做这种报表。」",
 					"if": {
 						"stats": {
 							"intellect": 22
@@ -1273,7 +1889,7 @@
 					"goto": "help"
 				},
 				{
-					"text": "我这里有些积蓄。¥3000，算我入股。",
+					"text": "「我这里有些积蓄。¥3000，算我入股。」",
 					"if": {
 						"money_min": 3000
 					},
@@ -1299,7 +1915,7 @@
 					"goto": "invest"
 				},
 				{
-					"text": "我们一起慢慢弄，不会的就查。",
+					"text": "「我们一起慢慢弄，不会的就查。」",
 					"effects": [
 						{
 							"type": "rel",
@@ -1323,11 +1939,6 @@
 			"who": "xiaqing",
 			"expr": "surprised",
 			"text": "……你好厉害。原来坐办公室的人是这样战斗的。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "我收回以前在心里说你「体能太差」的话！……一半。"
 		},
 		{
 			"goto": "end"
@@ -1355,7 +1966,7 @@
 			"label": "together"
 		},
 		{
-			"text": "你们查资料、算数字、改了又改。到最后，两个人都趴在桌上笑出了声——第一版预测里，工作室第三年的利润比五星酒店还高。"
+			"text": "你们查资料、算数字、改了又改。到最后，两个人都趴在桌上笑出了声：第一版预测里，工作室第三年的利润比五星酒店还高。"
 		},
 		{
 			"who": "xiaqing",
@@ -1371,179 +1982,71 @@
 		{
 			"who": "xiaqing",
 			"expr": "normal",
-			"text": "……对了。我报名了城市半程马拉松，就在下周末。"
+			"text": "规矩这东西，原来也挺好用的嘛。"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "工作室开业之前，我想用这个打个招牌——「受过伤的人，也能跑完」。很酷吧？"
-		},
-		{
-			"text": "她说得很轻松。你却想起了她揉着膝盖的样子。"
+			"text": "不过墙的颜色，我说了算。"
 		}
 	],
-	"xq_11_relapse": [
-		{
-			"show": "xiaqing",
-			"expr": "normal"
-		},
-		{
-			"text": "天阴沉沉的，像是随时要下雨。夏晴一个人在加练，一圈又一圈。"
-		},
-		{
-			"text": "你注意到她跑步的姿势不太对。右腿落地的时候，总是轻一拍。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "哦，你来了！再等我一组，还剩五圈——"
-		},
-		{
-			"text": "话没说完，她的右膝一软，整个人跪倒在地上。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "……没事！没事。就是有点……有点肿了。"
-		},
-		{
-			"text": "你卷起她的裤腿。膝盖肿得发亮。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "angry",
-			"text": "离比赛只剩几天了。现在停下来，之前的训练全白费了！"
-		},
-		{
-			"choice": [
-				{
-					"text": "别跑了。你的膝盖比任何招牌都重要。",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"trust": 6
-						},
-						{
-							"type": "mood",
-							"char": "xiaqing",
-							"delta": -12
-						}
-					],
-					"goto": "stop"
-				},
-				{
-					"text": "那我陪你跑。疼了就走，走完也算完赛。",
-					"effects": [
-						{
-							"type": "rel",
-							"char": "xiaqing",
-							"affection": 5,
-							"trust": 5,
-							"intimacy": 5
-						}
-					],
-					"goto": "support"
-				}
-			]
-		},
-		{
-			"label": "stop"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "angry",
-			"text": "……连你也要我放弃吗？！"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "angry",
-			"text": "当年医生也是这么说的！教练也是！所有人都说「为你好」，然后让我一个人在房间里待了一个月！"
-		},
-		{
-			"text": "她撑着地站起来，一瘸一拐地走了。没有回头。"
-		},
-		{
-			"text": "那天晚上，你的手机一直没有亮。直到快十二点——"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "（消息）……对不起。我冲你发火了。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "（消息）冰敷的时候我想了很久。你说的是对的。我不是怕膝盖疼，是怕停下来以后，又变回那个躲在房间里的自己。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "normal",
-			"text": "（消息）……比赛我还是想去。但不跑了。陪我走完全程，好吗？"
-		},
-		{
-			"goto": "race"
-		},
-		{
-			"label": "support"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "surprised",
-			"text": "……走？半马二十一公里，走完要好几个小时诶。"
-		},
-		{
-			"text": "你说，那就走好几个小时。终点线又不会跑掉。"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "sad",
-			"text": "……"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "……笨蛋。你知道吗，当年所有人都只会说「别跑了」。你是第一个说「我陪你」的人。"
-		},
-		{
-			"label": "race"
-		},
+	"xq_16_ending": [
 		{
 			"bg": "street"
 		},
 		{
-			"bgm": "romance"
+			"bgm": "ending_happy"
 		},
 		{
-			"text": "比赛当天。发令枪响后，几千名选手冲出起跑线。只有你们两个人，不紧不慢地走在最后面。"
+			"text": "一个月后。樱花大道商业街的拐角，一间小小的工作室开业了。"
 		},
 		{
-			"text": "她戴着护膝，时不时停下来活动一下。一路上，有人从你们身边跑过，也有人放慢脚步，和你们并肩走了一段。"
+			"text": "招牌上写着「晴空」。墙刷成了明亮的橙色。"
 		},
 		{
-			"text": "一个拄着拐杖的大叔，一个刚做完手术的大学生，一位推着轮椅的母亲……"
+			"if": {
+				"flags": {
+					"xq_picked_for_her": true
+				}
+			},
+			"goto": "dress",
+			"else": "plain"
+		},
+		{
+			"label": "dress"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"outfit": "casual"
+		},
+		{
+			"text": "夏晴站在门口迎客。穿的是你那天在商业街给她挑的浅蓝色连衣裙，耳朵上是两只大大的金色圆环。"
+		},
+		{
+			"goto": "open"
+		},
+		{
+			"label": "plain"
+		},
+		{
+			"show": "xiaqing",
+			"expr": "smile",
+			"outfit": "casual"
+		},
+		{
+			"text": "夏晴站在门口迎客，耳朵上是两只大大的金色圆环。"
+		},
+		{
+			"label": "open"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "……你看。原来有这么多人，和我一样。"
+			"text": "谁规定健身的地方就得是白墙？我偏要刷成橙色！"
 		},
 		{
-			"text": "三个多小时后，你们走到了终点。计时牌早已停了，志愿者们却还在等。"
-		},
-		{
-			"cg": "xq_cg_finish"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "shy",
-			"text": "{player}，再陪我做一件事。"
-		},
-		{
-			"text": "最后十米，她握紧你的手，跑了起来。很慢，很慢，但确确实实是在跑。"
-		},
-		{
-			"text": "你们一起冲过了终点线。"
+			"text": "第一批会员全是「讨厌运动的人」。王阿姨，啤酒肚大叔，还有几个从健身房跟过来的学员。阿杰也来了，说是来「刺探敌情」。"
 		},
 		{
 			"if": {
@@ -1551,26 +2054,57 @@
 					"xq_investor": true
 				}
 			},
-			"goto": "investor"
+			"goto": "inv",
+			"else": "noinv"
 		},
 		{
-			"goto": "end"
-		},
-		{
-			"label": "investor"
-		},
-		{
-			"who": "xiaqing",
-			"expr": "smile",
-			"text": "股东大人，这就是我们工作室的第一支广告。……免费的哦。"
-		},
-		{
-			"label": "end"
+			"label": "inv"
 		},
 		{
 			"who": "xiaqing",
 			"expr": "smile",
-			"text": "我决定了！工作室的名字就叫「晴空」。下雨天之后，总会放晴的。"
+			"text": "股东大人，你可是第一号会员！"
+		},
+		{
+			"goto": "rule"
+		},
+		{
+			"label": "noinv"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "你是第一号会员！说好了，不许反悔！"
+		},
+		{
+			"label": "rule"
+		},
+		{
+			"text": "开业仪式很短。她站在门口，宣布了「晴空」唯一的一条规矩："
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "上课时间，不戴首饰！下课时间——首饰自由！"
+		},
+		{
+			"video": "xq_ending_movie"
+		},
+		{
+			"text": "学员们乱七八糟地举手欢呼。她转过身，从口袋里摸出一只小小的金色圆环，夹在了你的领带上。"
+		},
+		{
+			"cg": "xq_cg_ending"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "shy",
+			"text": "这是我的规矩。我自己定的。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "……以后的规矩，我们一起定。"
 		},
 		{
 			"cg": ""
@@ -1578,23 +2112,26 @@
 		{
 			"effects": [
 				{
-					"type": "rel",
-					"char": "xiaqing",
-					"affection": 4,
-					"trust": 4,
-					"intimacy": 6
+					"type": "ending",
+					"id": "xiaqing_true"
+				},
+				{
+					"type": "flag",
+					"key": "xq_ending",
+					"value": true
 				},
 				{
 					"type": "stat",
 					"stat": "mood",
-					"delta": 15
-				},
-				{
-					"type": "stat",
-					"stat": "stamina",
-					"delta": -30
+					"delta": 30
 				}
 			]
+		},
+		{
+			"text": "【夏晴路线 · 完】"
+		},
+		{
+			"text": "——你们的故事还会继续。"
 		}
 	]
 }

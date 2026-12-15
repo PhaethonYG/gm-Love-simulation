@@ -2,7 +2,7 @@
 	"events": [
 		{
 			"id": "xq_01_meet",
-			"title": "初遇 · 健身房的魔鬼教练",
+			"title": "初遇 · 不像教练的教练",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "once",
@@ -21,20 +21,24 @@
 			}
 		},
 		{
-			"id": "xq_02_run",
-			"title": "晨光中的奔跑",
+			"id": "xq_02_class",
+			"title": "全场唯一不笑的人",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "once",
-			"priority": 9,
+			"priority": 10,
 			"minutes": 60,
 			"conditions": {
-				"location": "park",
+				"location": "gym",
 				"slots": [
-					"morning"
+					"forenoon",
+					"afternoon"
 				],
 				"present": [
 					"xiaqing"
+				],
+				"events_done": [
+					"xq_01_meet"
 				],
 				"rel": {
 					"xiaqing": {
@@ -45,19 +49,47 @@
 			}
 		},
 		{
-			"id": "xq_03_hint",
+			"id": "xq_03_run",
+			"title": "晨光中的奔跑",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 10,
+			"minutes": 60,
+			"conditions": {
+				"location": "park",
+				"slots": [
+					"morning"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"events_done": [
+					"xq_02_class"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage_min": "acquaintance",
+						"affection": 12
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_04_hint",
 			"title": "",
 			"char": "xiaqing",
 			"trigger": "talk",
 			"type": "repeat",
-			"cooldown_days": 3,
-			"replay": false,
 			"priority": 5,
 			"minutes": 10,
 			"conditions": {
 				"stats_max": {
 					"fitness": 13
 				},
+				"events_done": [
+					"xq_03_run"
+				],
 				"rel": {
 					"xiaqing": {
 						"stage": "acquaintance",
@@ -65,11 +97,13 @@
 						"trust": 15
 					}
 				}
-			}
+			},
+			"cooldown_days": 3,
+			"replay": false
 		},
 		{
-			"id": "xq_03_contact",
-			"title": "训练搭档",
+			"id": "xq_05_contact",
+			"title": "改造对象",
 			"char": "xiaqing",
 			"trigger": "talk",
 			"type": "once",
@@ -79,6 +113,12 @@
 				"stats": {
 					"fitness": 14
 				},
+				"events_done": [
+					"xq_03_run"
+				],
+				"days_since_event": {
+					"xq_03_run": 2
+				},
 				"rel": {
 					"xiaqing": {
 						"stage": "acquaintance",
@@ -89,12 +129,84 @@
 			}
 		},
 		{
-			"id": "xq_04_hotpot",
-			"title": "特辣火锅挑战",
+			"id": "xq_06_invite",
+			"title": "周日下午",
+			"char": "xiaqing",
+			"trigger": "morning",
+			"type": "repeat",
+			"priority": 9,
+			"minutes": 0,
+			"conditions": {
+				"weekday": [
+					7
+				],
+				"days_since_event": {
+					"xq_05_contact": 2
+				},
+				"events_not_done": [
+					"xq_06_makeover"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend"
+					}
+				}
+			},
+			"cooldown_days": 6,
+			"replay": false
+		},
+		{
+			"id": "xq_06_makeover",
+			"title": "改造计划",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "once",
-			"priority": 9,
+			"priority": 10,
+			"minutes": 150,
+			"conditions": {
+				"location": "street",
+				"slots": [
+					"afternoon"
+				],
+				"present": [
+					"xiaqing"
+				],
+				"events_done": [
+					"xq_06_invite"
+				]
+			}
+		},
+		{
+			"id": "xq_07_manager",
+			"title": "专业形象标准",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 10,
+			"minutes": 40,
+			"conditions": {
+				"location": "gym",
+				"present": [
+					"xiaqing"
+				],
+				"events_done": [
+					"xq_06_makeover"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend",
+						"affection": 38
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_08_hotpot",
+			"title": "吐槽大会",
+			"char": "xiaqing",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 10,
 			"minutes": 90,
 			"conditions": {
 				"location": "restaurant",
@@ -104,33 +216,31 @@
 				"present": [
 					"xiaqing"
 				],
+				"events_done": [
+					"xq_07_manager"
+				],
 				"rel": {
 					"xiaqing": {
-						"stage_min": "friend"
+						"stage": "friend"
 					}
 				}
 			}
 		},
 		{
-			"id": "xq_05_injury",
-			"title": "膝盖上的旧伤",
+			"id": "xq_09_rules",
+			"title": "规矩的用法",
 			"char": "xiaqing",
-			"trigger": "enter",
+			"trigger": "talk",
 			"type": "once",
-			"priority": 9,
-			"minutes": 60,
+			"priority": 10,
+			"minutes": 30,
 			"conditions": {
-				"location": "gym",
-				"slots": [
-					"dusk",
-					"evening"
-				],
-				"present": [
-					"xiaqing"
-				],
 				"events_done": [
-					"xq_04_hotpot"
+					"xq_08_hotpot"
 				],
+				"days_since_event": {
+					"xq_08_hotpot": 1
+				},
 				"rel": {
 					"xiaqing": {
 						"stage": "friend",
@@ -141,8 +251,8 @@
 			}
 		},
 		{
-			"id": "xq_06_rain",
-			"title": "雨天的健身房",
+			"id": "xq_10_fight",
+			"title": "连你也要管我",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "once",
@@ -150,18 +260,15 @@
 			"minutes": 60,
 			"conditions": {
 				"days_since_event": {
-					"xq_03_contact": 10
+					"xq_05_contact": 10,
+					"xq_09_rules": 1
 				},
 				"location": "gym",
-				"weather": [
-					"rain",
-					"cloudy"
-				],
 				"present": [
 					"xiaqing"
 				],
 				"events_done": [
-					"xq_05_injury"
+					"xq_09_rules"
 				],
 				"rel": {
 					"xiaqing": {
@@ -172,28 +279,23 @@
 			}
 		},
 		{
-			"id": "xq_06b_reconcile",
-			"title": "清晨跑道上的和解",
+			"id": "xq_10b_reconcile",
+			"title": "湖边的跑道",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "repeat",
-			"cooldown_days": 3,
-			"replay": false,
 			"priority": 10,
 			"minutes": 40,
 			"conditions": {
 				"days_since_event": {
-					"xq_06_rain": 2
+					"xq_10_fight": 1
 				},
 				"location": "park",
-				"slots": [
-					"morning"
-				],
 				"present": [
 					"xiaqing"
 				],
 				"flags": {
-					"xq_rain_failed": true
+					"xq_fight_left": true
 				},
 				"rel": {
 					"xiaqing": {
@@ -201,24 +303,71 @@
 						"trust": 28
 					}
 				}
+			},
+			"cooldown_days": 2,
+			"replay": false
+		},
+		{
+			"id": "xq_11_students",
+			"title": "没有她的课",
+			"char": "xiaqing",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 10,
+			"minutes": 40,
+			"conditions": {
+				"days_since_event": {
+					"xq_10_fight": 2
+				},
+				"events_done": [
+					"xq_10_fight"
+				],
+				"flags_not": {
+					"xq_fight_left": true
+				},
+				"events_not_done": [
+					"xq_12_choice"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend"
+					}
+				}
 			}
 		},
 		{
-			"id": "xq_07_confession",
-			"title": "终点线上的告白",
+			"id": "xq_12_choice",
+			"title": "她自己的规矩",
 			"char": "xiaqing",
 			"trigger": "talk",
-			"type": "repeat",
-			"cooldown_days": 2,
-			"replay": true,
+			"type": "once",
+			"priority": 10,
+			"minutes": 90,
+			"conditions": {
+				"events_done": [
+					"xq_11_students"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage": "friend"
+					}
+				}
+			}
+		},
+		{
+			"id": "xq_13_confession",
+			"title": "替我保管",
+			"char": "xiaqing",
+			"trigger": "talk",
+			"type": "once",
 			"priority": 10,
 			"minutes": 60,
 			"conditions": {
 				"days_since_event": {
-					"xq_06_rain": 5
+					"xq_12_choice": 3
 				},
 				"events_done": [
-					"xq_06_rain"
+					"xq_12_choice"
 				],
 				"rel": {
 					"xiaqing": {
@@ -231,43 +380,19 @@
 			}
 		},
 		{
-			"id": "xq_08_studio",
-			"title": "一起奔跑的未来",
-			"char": "xiaqing",
-			"trigger": "morning",
-			"type": "once",
-			"priority": 19,
-			"minutes": 180,
-			"conditions": {
-				"days_since_event": {
-					"xq_11_relapse": 2
-				},
-				"rel": {
-					"xiaqing": {
-						"stage": "lover",
-						"affection": 88,
-						"intimacy": 62
-					}
-				},
-				"events_done": [
-					"xq_11_relapse"
-				]
-			}
-		},
-		{
-			"id": "xq_09_public",
+			"id": "xq_14_public",
 			"title": "藏不住的恋爱",
 			"char": "xiaqing",
 			"trigger": "enter",
 			"type": "once",
-			"priority": 11,
+			"priority": 10,
 			"minutes": 60,
 			"conditions": {
 				"days_since_event": {
-					"xq_07_confession": 2
+					"xq_13_confession": 2
 				},
 				"events_not_done": [
-					"xq_08_studio"
+					"xq_16_ending"
 				],
 				"location": "gym",
 				"present": [
@@ -281,19 +406,19 @@
 			}
 		},
 		{
-			"id": "xq_10_plan",
-			"title": "工作室计划书",
+			"id": "xq_15_plan",
+			"title": "你那一套规矩",
 			"char": "xiaqing",
 			"trigger": "talk",
 			"type": "once",
-			"priority": 11,
+			"priority": 10,
 			"minutes": 120,
 			"conditions": {
 				"days_since_event": {
-					"xq_09_public": 2
+					"xq_14_public": 2
 				},
 				"events_not_done": [
-					"xq_08_studio"
+					"xq_16_ending"
 				],
 				"rel": {
 					"xiaqing": {
@@ -303,30 +428,25 @@
 			}
 		},
 		{
-			"id": "xq_11_relapse",
-			"title": "不肯停下的脚步",
+			"id": "xq_16_ending",
+			"title": "我的规矩",
 			"char": "xiaqing",
-			"trigger": "enter",
+			"trigger": "morning",
 			"type": "once",
-			"priority": 11,
-			"minutes": 150,
+			"priority": 19,
+			"minutes": 180,
 			"conditions": {
 				"days_since_event": {
-					"xq_10_plan": 2
+					"xq_15_plan": 2
 				},
-				"events_not_done": [
-					"xq_08_studio"
-				],
-				"location": [
-					"gym",
-					"park"
-				],
-				"present": [
-					"xiaqing"
+				"events_done": [
+					"xq_15_plan"
 				],
 				"rel": {
 					"xiaqing": {
-						"stage": "lover"
+						"stage": "lover",
+						"affection": 88,
+						"intimacy": 62
 					}
 				}
 			}

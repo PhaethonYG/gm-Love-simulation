@@ -23,7 +23,7 @@ func _ready() -> void:
 		"test_event_trigger", "test_dialogue_runner", "test_activities", "test_unlocks", "test_phone",
 		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_audio", "test_save_load",
 		"test_crossover",
-		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_seeds",
+		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_xiaoyu_recovery", "test_route_seeds",
 		"test_economy",
 	]
 	for t in tests:
@@ -554,6 +554,13 @@ func _bot_slot(target: String, love_gift: String) -> void:
 			TimeManager.advance(150)
 			return
 	if loc == "home" or not Activities.location_open(loc):
+		# 晚上有待触发的「打游戏」剧情时，回家打游戏
+		if TimeManager.minutes >= 19 * 60:
+			GameState.set_location("apartment")
+			if str(Events.find("action", {"action": "games"}).get("char", "")) == target:
+				Activities.perform("apartment", "games")
+				_run_trigger("action", {"action": "games"})
+				return
 		# 目标不在外面：提升属性
 		if GameState.get_stat("fitness") < 20:
 			GameState.set_location("gym")
@@ -630,7 +637,7 @@ func test_route_xiaoyu() -> void:
 	_print_done("xy_")
 	ok(day > 0, "林小雨路线可以完整通关")
 	ok(Characters.stage_of("xiaoyu") == "lover", "最终成为恋人")
-	for e in ["xy_01_meet", "xy_04_contact", "xy_06_first_date", "xy_09_doubt", "xy_10_lantern", "xy_11_confession", "xy_13_room", "xy_14_mother", "xy_15_last_page", "xy_12_ending"]:
+	for e in ["xy_01_meet", "xy_03_taster", "xy_04_contact", "xy_05_bento", "xy_07_closing", "xy_08_decide", "xy_09_night", "xy_10_dayoff", "xy_11_booklet", "xy_12_confession", "xy_13_room", "xy_14_farewell", "xy_15_ending"]:
 		ok(Events.is_done(e), "经历了关键剧情 %s" % e)
 	ok(Gallery.has("cg", "xy_cg_confess"), "解锁告白 CG")
 
@@ -640,14 +647,16 @@ func test_route_others() -> void:
 	print("  夏晴路线：第 %d 天达成结局（阶段 %s）" % [d1, Characters.stage_of("xiaqing")])
 	_print_done("xq_")
 	ok(d1 > 0, "夏晴路线可以通关")
-	for e in ["xq_09_public", "xq_10_plan", "xq_11_relapse"]:
-		ok(Events.is_done(e), "经历了恋人剧情 %s" % e)
+	for e in ["xq_03_run", "xq_05_contact", "xq_06_makeover", "xq_08_hotpot", "xq_10_fight", "xq_11_students", "xq_12_choice", "xq_13_confession", "xq_14_public", "xq_15_plan", "xq_16_ending"]:
+		ok(Events.is_done(e), "经历了关键剧情 %s" % e)
+	ok(Gallery.has("cg", "xq_cg_confess"), "解锁夏晴告白 CG")
 	var d2 := play_route("suwan", "suwan_true", 180, "mystery_novel")
 	print("  苏婉路线：第 %d 天达成结局（阶段 %s，智力 %d）" % [d2, Characters.stage_of("suwan"), GameState.get_stat("intellect")])
 	_print_done("sw_")
 	ok(d2 > 0, "苏婉路线可以通关")
-	for e in ["sw_09_kitchen", "sw_10_rumor", "sw_11_past"]:
-		ok(Events.is_done(e), "经历了恋人剧情 %s" % e)
+	for e in ["sw_02_game", "sw_04_her_side", "sw_06_double", "sw_09_offline", "sw_10_roof", "sw_11_home", "sw_13_confession", "sw_14_rumor", "sw_15_meeting", "sw_16_ending"]:
+		ok(Events.is_done(e), "经历了关键剧情 %s" % e)
+	ok(Gallery.has("cg", "sw_cg_confess"), "解锁苏婉告白 CG")
 
 
 func _print_done(prefix: String) -> void:
@@ -731,14 +740,24 @@ func test_flag_lint() -> void:
 		print("  [提示] 已设置但从未读取的标记：%s" % str(unread))
 
 
-## 夏晴「雨天的健身房」选错后，仍可通过和解事件回到路线
+## 夏晴吵架后没追上去，仍可通过湖边和解回到路线
 func test_route_xiaqing_recovery() -> void:
-	force_worst = ["xq_06_rain"]
+	force_worst = ["xq_10_fight"]
 	var d := play_route("xiaqing", "xiaqing_true", 150, "sports_bottle")
 	force_worst = []
-	print("  夏晴路线（雨天选错）：第 %d 天达成结局" % d)
-	ok(Events.is_done("xq_06b_reconcile"), "触发了和解事件")
+	print("  夏晴路线（吵架没追）：第 %d 天达成结局" % d)
+	ok(Events.is_done("xq_10b_reconcile"), "触发了和解事件")
 	ok(GameState.flags.get("xq_reconciled", false) == true, "和解标记已设置，告白时会被提起")
+	ok(d > 0, "选错后仍可通关")
+
+
+## 林小雨深夜选「店算了吧」后，仍可通过道歉回到路线
+func test_route_xiaoyu_recovery() -> void:
+	force_worst = ["xy_09_night"]
+	var d := play_route("xiaoyu", "xiaoyu_true", 150, "daisy")
+	force_worst = []
+	print("  林小雨路线（深夜选错）：第 %d 天达成结局" % d)
+	ok(Events.is_done("xy_09b_apology"), "触发了道歉事件")
 	ok(d > 0, "选错后仍可通关")
 
 
