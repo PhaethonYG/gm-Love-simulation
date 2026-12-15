@@ -235,6 +235,62 @@
 			}
 		},
 		{
+			"id": "sw_bad_ending",
+			"title": "下线",
+			"char": "suwan",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 30,
+			"minutes": 30,
+			"conditions": {
+				"location": "company",
+				"weekday": [
+					1,
+					2,
+					3,
+					4,
+					5
+				],
+				"slots": [
+					"forenoon",
+					"afternoon"
+				],
+				"present": [
+					"suwan"
+				],
+				"events_done": [
+					"sw_05_contact"
+				],
+				"events_not_done": [
+					"sw_13_confession"
+				],
+				"flag_min": {
+					"sw_hurt": 3
+				}
+			}
+		},
+		{
+			"id": "sw_bad_neglect",
+			"title": "新的坦克",
+			"char": "suwan",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 29,
+			"minutes": 0,
+			"conditions": {
+				"events_not_done": [
+					"sw_13_confession"
+				],
+				"rel": {
+					"suwan": {
+						"stage_min": "friend",
+						"stage_max": "ambiguous",
+						"idle_min": 10
+					}
+				}
+			}
+		},
+		{
 			"id": "sw_11_home",
 			"title": "门里的房间",
 			"char": "suwan",

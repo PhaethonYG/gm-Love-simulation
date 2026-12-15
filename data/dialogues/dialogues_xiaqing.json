@@ -72,8 +72,58 @@
 						}
 					],
 					"goto": "proud"
+				},
+				{
+					"text": "「……教练戴那么大的耳环，不太专业吧。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": -3,
+							"trust": -2
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -15
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "哈？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "专不专业，看你练完三组还能不能站着。"
+		},
+		{
+			"text": "她没再看你，转身去教别人了。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stage",
+					"char": "xiaqing",
+					"stage": "acquaintance"
+				}
+			]
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "eager"
@@ -181,8 +231,49 @@
 						}
 					],
 					"goto": "good"
+				},
+				{
+					"text": "「这种课……就是陪大妈们混时间吧。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": -4,
+							"trust": -3
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "……混时间？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "行。你说得对。下周不用来了。"
+		},
+		{
+			"text": "她转身回了教室。音乐又响了起来，比刚才还大。"
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "proud"
@@ -531,8 +622,60 @@
 						}
 					],
 					"goto": "fit"
+				},
+				{
+					"text": "「我穿什么，不用你管。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": -4,
+							"trust": -3
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"who": "xiaqing",
+			"expr": "surprised",
+			"text": "……"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……哦。也是。"
+		},
+		{
+			"text": "她把手里的衣服挂回了架子上。那天你们很早就散了。"
+		},
+		{
+			"effects": [
+				{
+					"type": "todo_done",
+					"key": "xq_makeover"
+				}
+			]
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "good"
@@ -668,8 +811,46 @@
 						}
 					],
 					"goto": "good"
+				},
+				{
+					"text": "「店长说得也没错。摘了吧。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": -3,
+							"trust": -5
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -15
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "……连你也这么说？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "行。我知道了。"
+		},
+		{
+			"goto": "end"
 		},
 		{
 			"label": "ask"
@@ -822,6 +1003,11 @@
 							"type": "flag",
 							"key": "xq_said_obey",
 							"value": true
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "obey"
@@ -1143,6 +1329,33 @@
 					"goto": "stay"
 				},
 				{
+					"text": "「你冷静点！你这样就是在耍小孩脾气。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaqing",
+							"affection": -6,
+							"trust": -8
+						},
+						{
+							"type": "mood",
+							"char": "xiaqing",
+							"delta": -25
+						},
+						{
+							"type": "flag_add",
+							"key": "xq_hurt",
+							"delta": 1
+						},
+						{
+							"type": "flag",
+							"key": "xq_fight_left",
+							"value": true
+						}
+					],
+					"goto": "bad"
+				},
+				{
 					"text": "（让她一个人冷静一下）",
 					"effects": [
 						{
@@ -1159,6 +1372,28 @@
 					"goto": "later"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "angry",
+			"text": "……小孩脾气？"
+		},
+		{
+			"text": "她盯着你看了两秒，笑了一下。那是你见过她最难看的笑。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "……好啊。那你去找个成熟的。"
+		},
+		{
+			"text": "她走远了。那天晚上，你的手机一直没有亮。"
+		},
+		{
+			"goto": "end"
 		},
 		{
 			"label": "stay"
@@ -2132,6 +2367,155 @@
 		},
 		{
 			"text": "——你们的故事还会继续。"
+		}
+	],
+	"xq_bad_ending": [
+		{
+			"bg": "apartment"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "早上，手机响了。是夏晴。你们已经好几天没联系了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）跟你说一声。我走了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）健身房辞了，房子也退了。朋友在南边开了家酒吧，缺人，我先去帮忙。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）工作室？……再说吧。我现在只知道，我不想待在一个谁都要管我的地方。"
+		},
+		{
+			"if": {
+				"flags": {
+					"xq_said_obey": true
+				}
+			},
+			"goto": "obey",
+			"else": "go"
+		},
+		{
+			"label": "obey"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）你说过，规定就是规定。你说得对。所以我走。"
+		},
+		{
+			"label": "go"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "（消息）别担心！我这种人，到哪儿都活得下去！"
+		},
+		{
+			"text": "你回了一句「保重」。消息显示已读，没有回复。"
+		},
+		{
+			"text": "后来你去过一次健身房。团体课教室里放着总部标准课表的音乐，学员稀稀拉拉。王阿姨不在。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "xiaqing_bad"
+				},
+				{
+					"type": "stage",
+					"char": "xiaqing",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_xiaqing",
+					"value": true
+				},
+				{
+					"type": "rel",
+					"char": "xiaqing",
+					"affection": -20,
+					"trust": -20,
+					"intimacy": -20
+				}
+			]
+		},
+		{
+			"text": "【夏晴路线 · 坏结局】"
+		}
+	],
+	"xq_bad_neglect": [
+		{
+			"bg": "apartment"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "早上，手机响了。备注是「最强教练」。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）喂，上班族！多久没来健身房了？"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）晨跑也不来，消息也不回。你是不是练废了？"
+		},
+		{
+			"text": "你打了几个字，又删掉了。"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "smile",
+			"text": "（消息）……算了！改造对象自动毕业！恭喜！"
+		},
+		{
+			"who": "xiaqing",
+			"expr": "normal",
+			"text": "（消息）以后要是被人笑像机器人，别说是我教的啊。"
+		},
+		{
+			"text": "那之后，她再也没有发来过「明早六点半集合」。"
+		},
+		{
+			"text": "周末的早上，你偶尔会在窗边看见湖边那串慢吞吞的跑团。领头的人马尾一甩一甩的，笑声隔着一条马路都听得见。"
+		},
+		{
+			"text": "她没有回头。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "xiaqing_neglect"
+				},
+				{
+					"type": "stage",
+					"char": "xiaqing",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_xiaqing",
+					"value": true
+				}
+			]
+		},
+		{
+			"text": "【夏晴路线 · 坏结局】"
 		}
 	]
 }

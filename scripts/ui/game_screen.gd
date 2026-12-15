@@ -693,6 +693,10 @@ func _after_dialogue(ctx: Dictionary) -> void:
 	_refresh_all()
 	if DialogueManager.active:
 		return
+	if GameState.get_flag("game_over", false):
+		GameState.set_flag("game_over", false)
+		Router.goto_main_menu()
+		return
 	if _check_exhausted():
 		return
 	var eid := str(ctx.get("event_id", ""))

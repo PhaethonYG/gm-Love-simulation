@@ -51,5 +51,38 @@
 	"gen_08_weekend": [
 		{"text": "周六的早晨，不用早起上班。你在被窝里多赖了一会儿，感觉格外幸福。"},
 		{"effects": [{"type": "stat", "stat": "mood", "delta": 6}, {"type": "stat", "stat": "stamina", "delta": 10}]}
+	],
+	"gen_end_nobody": [
+		{"bg": "apartment"},
+		{"bgm": "sad"},
+		{"text": "第六十天的早上。闹钟响了三遍，你才伸手关掉它。"},
+		{"text": "手机屏幕上没有新消息。最近的一条，是公司群里别人回的「收到」。"},
+		{"if": {"met": ["xiaoyu"]}, "goto": "xy", "else": "xy_no"},
+		{"label": "xy"},
+		{"text": "楼下咖啡馆门口的小黑板，今天又换了新的画。你路过很多次，一次也没有停下来看。"},
+		{"goto": "xq_chk"},
+		{"label": "xy_no"},
+		{"text": "楼下有一家咖啡馆，门口每天立着一块小黑板。你从来没有进去过。"},
+		{"label": "xq_chk"},
+		{"if": {"met": ["xiaqing"]}, "goto": "xq", "else": "xq_no"},
+		{"label": "xq"},
+		{"text": "窗外，湖边那串慢吞吞的跑团又跑过去了。领头的人认识你，但已经不会冲你挥手了。"},
+		{"goto": "sw_chk"},
+		{"label": "xq_no"},
+		{"text": "窗外，湖边有一串慢吞吞的跑团跑过去。笑声很大。和你没有关系。"},
+		{"label": "sw_chk"},
+		{"if": {"met": ["suwan"]}, "goto": "sw", "else": "sw_no"},
+		{"label": "sw"},
+		{"text": "苏总监今天大概又会把你的周报打回来。批注会很准确，不会有一句多余的话。"},
+		{"goto": "end"},
+		{"label": "sw_no"},
+		{"text": "今天大概也会和昨天一样：上班，下班，回家。"},
+		{"label": "end"},
+		{"text": "你搬到这座城市两个月了。认识了一些人，记住了一些名字。"},
+		{"text": "可是如果你明天不去上班，大概只有人事部会发现。"},
+		{"text": "你打开冰箱。里面是便利店的饭团。"},
+		{"text": "……很难吃。"},
+		{"effects": [{"type": "ending", "id": "nobody_cares"}, {"type": "game_over"}]},
+		{"text": "【结局 · 无人在意】"}
 	]
 }

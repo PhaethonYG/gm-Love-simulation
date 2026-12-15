@@ -52,6 +52,10 @@ func is_available(ev: Dictionary, trigger: String, ctx: Dictionary = {}) -> bool
 		return false
 	if ev.has("max_times") and int(counts.get(id, 0)) >= int(ev["max_times"]):
 		return false
+	# 坏结局会设置 route_closed_<角色>，之后该角色的路线事件不再触发
+	var ch := str(ev.get("char", ""))
+	if ch != "" and GameState.get_flag("route_closed_" + ch, false):
+		return false
 	return Cond.check(ev.get("conditions", {}))
 
 
@@ -94,6 +98,9 @@ func try_run_id(id: String) -> bool:
 
 func run(ev: Dictionary, extra: Dictionary = {}) -> bool:
 	var id := str(ev.get("id", ""))
+	# 早上收到的消息不算互动：只有主角亲身参与的事件才刷新「冷落」计时
+	if str(ev.get("char", "")) != "" and str(ev.get("trigger", "")) != "morning":
+		Characters.touch(str(ev["char"]))
 	var did := str(ev.get("dialogue", id))
 	current_event = id
 	event_started.emit(id)

@@ -36,6 +36,7 @@ func _default_state() -> Dictionary:
 		"last_gift": "", "gift_streak": 0, "last_date_loc": "",
 		"known_topics": [], "known_gifts": [],
 		"override": {},
+		"last_contact_day": 0,
 	}
 
 
@@ -45,6 +46,19 @@ func ids() -> Array:
 	var arr: Array = DataDB.characters.keys()
 	arr.sort_custom(func(a, b): return int(DataDB.characters[a].get("order", 99)) < int(DataDB.characters[b].get("order", 99)))
 	return arr
+
+
+## 记录与角色的互动（聊天、送礼、约会、角色事件），用于「冷落」判定
+func touch(id: String) -> void:
+	var st := state(id)
+	if not st.is_empty():
+		st["last_contact_day"] = TimeManager.day_index
+
+
+## 距上次互动过了几天；旧存档没有记录时按 0 天算
+func idle_days(id: String) -> int:
+	var st := state(id)
+	return TimeManager.day_index - int(st.get("last_contact_day", TimeManager.day_index))
 
 
 func data(id: String) -> Dictionary:
@@ -294,6 +308,7 @@ func talk_script(id: String, topic: String) -> Array:
 	var repeat: bool = st["topics_today"].has(topic)
 	st["talks_today"] = int(st["talks_today"]) + 1
 	st["topics_today"].append(topic)
+	touch(id)
 	var openers: Dictionary = DataDB.config.get("topic_openers", {})
 	var lines: Array = []
 	lines.append({"who": "player", "text": str(TimeManager.pick(openers.get(topic, ["聊聊%s吧。" % DataDB.topic_name(topic)])))})
@@ -355,6 +370,7 @@ func gift_script(id: String, item_id: String) -> Array:
 	if bool(st.get("gift_today", false)):
 		return [{"who": id, "expr": "shy", "text": str(TimeManager.pick(react.get("already", ["今天已经收到你的礼物了，不用再破费啦。"])))}]
 	st["gift_today"] = true
+	touch(id)
 	var score := gift_score(id, item_id)
 	var bucket := _bucket(score)
 	var item := DataDB.item_name(item_id)

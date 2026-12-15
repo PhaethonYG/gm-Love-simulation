@@ -65,6 +65,9 @@ func _apply_one(e: Dictionary, notes: Array) -> void:
 			Gallery.unlock_video(str(e.get("id", "")))
 		"ending":
 			Gallery.unlock_ending(str(e.get("id", "")))
+		"game_over":
+			# 对话结束后由游戏画面返回标题（见 game_screen._after_dialogue）
+			GameState.set_flag("game_over", true)
 		"message":
 			PhoneManager.receive(str(e.get("char", "")), str(e.get("text", "")))
 		"todo":
@@ -79,6 +82,7 @@ func _apply_one(e: Dictionary, notes: Array) -> void:
 			var st := Characters.state(str(e.get("char", "")))
 			if not st.is_empty():
 				st["dates_done"] = int(st.get("dates_done", 0)) + 1
+				Characters.touch(str(e.get("char", "")))
 				if e.has("location"):
 					st["last_date_loc"] = str(e["location"])
 		"location":

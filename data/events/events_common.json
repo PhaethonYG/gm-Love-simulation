@@ -39,6 +39,11 @@
 			"id": "gen_08_weekend", "title": "周末的早晨",
 			"trigger": "morning", "type": "repeat", "cooldown_days": 6, "replay": false, "priority": 1, "minutes": 0,
 			"conditions": {"weekday": [6], "chance": 0.6}
+		},
+		{
+			"id": "gen_end_nobody", "title": "无人在意",
+			"trigger": "morning", "type": "once", "priority": 50, "minutes": 0,
+			"conditions": {"day_min": 60, "not": {"any": [{"rel": {"xiaoyu": {"stage": "lover"}}}, {"rel": {"xiaqing": {"stage": "lover"}}}, {"rel": {"suwan": {"stage": "lover"}}}]}}
 		}
 	]
 }

@@ -422,6 +422,68 @@
 					}
 				}
 			}
+		},
+		{
+			"id": "xy_bad_ending",
+			"title": "冷掉的热可可",
+			"char": "xiaoyu",
+			"trigger": "enter",
+			"type": "once",
+			"priority": 30,
+			"minutes": 40,
+			"conditions": {
+				"location": "cafe",
+				"slots": [
+					"forenoon",
+					"afternoon",
+					"dusk"
+				],
+				"present": [
+					"xiaoyu"
+				],
+				"events_done": [
+					"xy_08_decide"
+				],
+				"events_not_done": [
+					"xy_12_confession"
+				],
+				"any": [
+					{
+						"flag_min": {
+							"xy_hurt": 3
+						}
+					},
+					{
+						"flags": {
+							"xy_doubt_failed": true
+						},
+						"days_since_event": {
+							"xy_09_night": 6
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "xy_bad_neglect",
+			"title": "新的试吃员",
+			"char": "xiaoyu",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 29,
+			"minutes": 0,
+			"conditions": {
+				"events_not_done": [
+					"xy_12_confession"
+				],
+				"rel": {
+					"xiaoyu": {
+						"stage_min": "friend",
+						"stage_max": "ambiguous",
+						"idle_min": 10
+					}
+				}
+			}
 		}
 	]
 }

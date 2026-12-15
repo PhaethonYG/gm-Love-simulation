@@ -450,6 +450,59 @@
 					}
 				}
 			}
+		},
+		{
+			"id": "xq_bad_ending",
+			"title": "没人管我了",
+			"char": "xiaqing",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 30,
+			"minutes": 20,
+			"conditions": {
+				"events_not_done": [
+					"xq_12_choice"
+				],
+				"any": [
+					{
+						"flag_min": {
+							"xq_hurt": 3
+						},
+						"events_done": [
+							"xq_07_manager"
+						]
+					},
+					{
+						"flags": {
+							"xq_fight_left": true
+						},
+						"days_since_event": {
+							"xq_10_fight": 5
+						}
+					}
+				]
+			}
+		},
+		{
+			"id": "xq_bad_neglect",
+			"title": "改造对象毕业",
+			"char": "xiaqing",
+			"trigger": "morning",
+			"type": "once",
+			"priority": 29,
+			"minutes": 0,
+			"conditions": {
+				"events_not_done": [
+					"xq_13_confession"
+				],
+				"rel": {
+					"xiaqing": {
+						"stage_min": "friend",
+						"stage_max": "ambiguous",
+						"idle_min": 10
+					}
+				}
+			}
 		}
 	]
 }

@@ -190,7 +190,14 @@
 	"endings": {
 		"xiaoyu_true": "林小雨 · 店长的热可可",
 		"xiaqing_true": "夏晴 · 首饰自由",
-		"suwan_true": "苏婉 · 双人模式"
+		"suwan_true": "苏婉 · 双人模式",
+		"xiaoyu_bad": "林小雨 · 冷掉的热可可",
+		"xiaqing_bad": "夏晴 · 没人管我了",
+		"suwan_bad": "苏婉 · 下线",
+		"xiaoyu_neglect": "林小雨 · 新的试吃员",
+		"xiaqing_neglect": "夏晴 · 改造对象毕业",
+		"suwan_neglect": "苏婉 · 新的坦克",
+		"nobody_cares": "无人在意"
 	},
 	"backgrounds": {
 		"title": {

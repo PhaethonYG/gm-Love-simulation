@@ -109,6 +109,10 @@ def fx_text(effects):
             others.append(f"获得{cname(e['char'])}的联系方式")
         elif t == "flag":
             others.append(f"标记 {e['key']}={e['value']}")
+        elif t == "game_over":
+            others.append("返回标题画面")
+        elif t == "flag_add":
+            others.append(f"标记 {e['key']}{int(e.get('delta', 1)):+d}")
         elif t == "ending":
             others.append(f"★达成结局：{load('data/config/game.json')['endings'].get(e['id'], e['id'])}")
         elif t == "toast":

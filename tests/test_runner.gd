@@ -3,7 +3,7 @@ extends Node
 ## 以及一个模拟玩家的「路线机器人」，验证林小雨路线可以从头玩到结局。
 ## 运行：godot --headless --path . res://tests/test_runner.tscn
 
-const KNOWN_EFFECTS := ["stat", "money", "rel", "mood", "stage", "meet", "contact", "flag", "flag_add", "item", "cg", "video", "ending", "message", "todo", "todo_done", "time", "toast", "date_done", "location", "override", "outfit"]
+const KNOWN_EFFECTS := ["stat", "money", "rel", "mood", "stage", "meet", "contact", "flag", "flag_add", "item", "cg", "video", "ending", "game_over", "message", "todo", "todo_done", "time", "toast", "date_done", "location", "override", "outfit"]
 const KNOWN_CONDS := ["all", "any", "not", "day_min", "day_max", "date", "month", "weekday", "weekend", "slots", "hour_min", "hour_max", "location", "present", "absent", "weather", "season", "stats", "stats_max", "money_min", "rel", "events_done", "events_not_done", "events_any_done", "flags", "flags_not", "flag_min", "items", "chance", "met", "not_met", "contact", "days_since_event"]
 const GOOD_LABELS := ["go", "confess", "yes", "good", "stay", "hand", "cocoa", "praise", "more", "support", "gift", "share", "hospital", "save", "help", "eager", "fit", "brave", "still", "coat", "cute"]
 
@@ -11,6 +11,7 @@ var passed := 0
 var failed := 0
 ## 路线机器人在这些对话里故意选最差的选项（用于验证失误后的补救路线）
 var force_worst: Array = []
+var force_worst_prefix := ""
 var _section := ""
 
 
@@ -23,7 +24,7 @@ func _ready() -> void:
 		"test_event_trigger", "test_dialogue_runner", "test_activities", "test_unlocks", "test_phone",
 		"test_gift_and_talk", "test_anti_grind", "test_flag_lint", "test_audio", "test_save_load",
 		"test_crossover",
-		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_xiaoyu_recovery", "test_route_seeds",
+		"test_route_xiaoyu", "test_route_others", "test_route_xiaqing_recovery", "test_route_xiaoyu_recovery", "test_route_bad_endings", "test_route_neglect", "test_ending_nobody", "test_route_seeds",
 		"test_economy",
 	]
 	for t in tests:
@@ -261,7 +262,7 @@ func run_dialogue_auto(target_char: String = "") -> int:
 		guard += 1
 		if DialogueManager.has_pending_choices():
 			var opts := DialogueManager.pending_choices()
-			if force_worst.has(DialogueManager.dialogue_id):
+			if force_worst.has(DialogueManager.dialogue_id) or (force_worst_prefix != "" and DialogueManager.dialogue_id.begins_with(force_worst_prefix)):
 				DialogueManager.choose(_worst_choice(opts))
 			else:
 				DialogueManager.choose(_best_choice(opts, target_char))
@@ -734,7 +735,7 @@ func test_flag_lint() -> void:
 		ok(setf.has(fk) or str(fk).begins_with("loc_unlocked_"), "标记 %s 被读取，且有设置来源" % fk)
 	var unread: Array = []
 	for fk in setf:
-		if not readf.has(fk) and not str(fk).ends_with("_ending"):
+		if not readf.has(fk) and not str(fk).ends_with("_ending") and not str(fk).begins_with("route_closed_"):  # route_closed_ 由事件系统读取
 			unread.append(fk)
 	if not unread.is_empty():
 		print("  [提示] 已设置但从未读取的标记：%s" % str(unread))
@@ -759,6 +760,82 @@ func test_route_xiaoyu_recovery() -> void:
 	print("  林小雨路线（深夜选错）：第 %d 天达成结局" % d)
 	ok(Events.is_done("xy_09b_apology"), "触发了道歉事件")
 	ok(d > 0, "选错后仍可通关")
+
+
+## 每次都选最差选项：每条路线都应走到坏结局，且之后路线关闭
+func test_route_bad_endings() -> void:
+	for r in [["xiaoyu", "xy_", "daisy"], ["xiaqing", "xq_", "sports_bottle"], ["suwan", "sw_", "mystery_novel"]]:
+		force_worst_prefix = r[1]
+		var d := play_route(r[0], r[0] + "_bad", 60, r[2])
+		force_worst_prefix = ""
+		print("  %s 坏结局：第 %d 天（阶段 %s）" % [r[0], d, Characters.stage_of(r[0])])
+		_print_done(r[1])
+		ok(d > 0, "%s 一直选最差选项会走到坏结局" % r[0])
+		ok(GameState.get_flag("route_closed_" + r[0], false) == true, "%s 坏结局后路线关闭" % r[0])
+		ok(not Gallery.has("endings", r[0] + "_true"), "%s 坏结局后没有达成真结局" % r[0])
+		var left := 0
+		for id in DataDB.events:
+			var ev: Dictionary = DataDB.events[id]
+			if str(ev.get("char", "")) == r[0] and Events.is_available(ev, str(ev.get("trigger", "enter")), {"char": r[0], "action": str(ev.get("action", ""))}):
+				left += 1
+		ok(left == 0, "%s 路线关闭后没有可触发的路线事件" % r[0])
+
+
+## 成为朋友后十天以上不理她：走到「冷落」坏结局
+func test_route_neglect() -> void:
+	for r in [["xiaoyu", "daisy"], ["xiaqing", "sports_bottle"], ["suwan", "mystery_novel"]]:
+		var c: String = r[0]
+		GameState.new_game("测试员")
+		GameState.pending_morning = false
+		Gallery.reset_all()
+		TimeManager.rng.seed = hash(c + "_neglect")
+		var friend_day := -1
+		for d in 60:
+			_run_trigger("morning", {})
+			if Characters.stage_of(c) == "friend":
+				friend_day = TimeManager.day_index
+				break
+			for h in [7, 10, 13, 17, 19]:
+				if TimeManager.minutes < h * 60:
+					TimeManager.minutes = h * 60
+				_bot_slot(c, r[1])
+			TimeManager.minutes = 23 * 60
+			Activities.sleep_now()
+		ok(friend_day > 0, "%s 可以先成为朋友" % c)
+		var end_day := -1
+		for d in 20:
+			TimeManager.minutes = 23 * 60
+			Activities.sleep_now()
+			_run_trigger("morning", {})
+			if Gallery.has("endings", c + "_neglect"):
+				end_day = TimeManager.day_index
+				break
+		print("  %s 冷落结局：第 %d 天成为朋友，第 %d 天被冷落" % [c, friend_day, end_day])
+		ok(end_day > 0, "%s 十天不理会触发冷落结局" % c)
+		ok(GameState.get_flag("route_closed_" + c, false) == true, "%s 冷落结局后路线关闭" % c)
+
+
+## 六十天里谁都没成为恋人：「无人在意」结局，并要求回到标题
+func test_ending_nobody() -> void:
+	GameState.new_game("测试员")
+	GameState.pending_morning = false
+	Gallery.reset_all()
+	var day := -1
+	for d in 70:
+		_run_trigger("morning", {})
+		if Gallery.has("endings", "nobody_cares"):
+			day = TimeManager.day_index
+			break
+		TimeManager.minutes = 23 * 60
+		Activities.sleep_now()
+	ok(day == 60, "第 60 天触发「无人在意」结局（实际 %d）" % day)
+	ok(GameState.get_flag("game_over", false) == true, "结局要求返回标题")
+	GameState.set_flag("game_over", false)
+	# 有恋人时不触发
+	Characters.set_stage("suwan", "lover")
+	Gallery.reset_all()
+	Events.done.erase("gen_end_nobody")
+	ok(not Events.is_available(DataDB.events["gen_end_nobody"], "morning"), "有恋人时不触发")
 
 
 ## 多个随机种子跑每条路线，统计通关天数；任何种子失败都要定位

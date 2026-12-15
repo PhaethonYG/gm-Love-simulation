@@ -168,6 +168,8 @@ func _rel_req(cid: String, rk: String, val: Variant) -> bool:
 			return Characters.stage_index(str(st["stage"])) >= Characters.stage_index(str(val))
 		"stage_max":
 			return Characters.stage_index(str(st["stage"])) <= Characters.stage_index(str(val))
+		"idle_min":
+			return Characters.idle_days(cid) >= int(val)
 		"mood_min":
 			return int(st["mood"]) >= int(val)
 		"mood_max":

@@ -207,6 +207,11 @@
 							"type": "mood",
 							"char": "xiaoyu",
 							"delta": -10
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "money"
@@ -336,8 +341,49 @@
 						}
 					],
 					"goto": "allgood"
+				},
+				{
+					"text": "「红薯的这个……说实话，能卖吗？」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -4,
+							"trust": -2
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -15
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……"
+		},
+		{
+			"text": "她把那碟红薯蛋糕收了回去，笑了一下，笑得很快。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "……也是呢。谢谢你。我再想想。"
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "honest"
@@ -592,8 +638,56 @@
 						}
 					],
 					"goto": "gift"
+				},
+				{
+					"text": "「以后不用麻烦了。我吃便利店就行。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -5,
+							"trust": -4
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"bg": "cafe"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "sad"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……啊。嗯。是我多管闲事了。"
+		},
+		{
+			"text": "她接过空便当盒，抱在怀里，又很快地笑了一下。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "那……便利店的饭团，记得挑金枪鱼的。其他的真的很难吃。"
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "gift"
@@ -848,6 +942,28 @@
 						}
 					],
 					"goto": "ask"
+				},
+				{
+					"text": "「咖啡馆嘛，关了换一家就是了。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -5,
+							"trust": -5
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad_dry"
 				}
 			]
 		},
@@ -917,8 +1033,44 @@
 						}
 					],
 					"goto": "help"
+				},
+				{
+					"text": "「咖啡馆嘛，关了换一家就是了。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -5,
+							"trust": -5
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad_dry"
 				}
 			]
+		},
+		{
+			"label": "bad_dry"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "……嗯。说得也是。"
+		},
+		{
+			"text": "她继续擦那个杯子。你走的时候，她没有抬头。"
+		},
+		{
+			"goto": "end"
 		},
 		{
 			"label": "help"
@@ -1021,8 +1173,49 @@
 						}
 					],
 					"goto": "help"
+				},
+				{
+					"text": "（回复）「接手？你一个店员，懂经营吗？」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -4,
+							"trust": -6
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "（消息）……"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "（消息）嗯。我会去学的。"
+		},
+		{
+			"text": "那之后，她很久没有再发消息来。"
+		},
+		{
+			"goto": "end"
 		},
 		{
 			"label": "support"
@@ -1191,6 +1384,11 @@
 							"type": "flag",
 							"key": "xy_doubt_failed",
 							"value": true
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "bad"
@@ -1447,8 +1645,58 @@
 						}
 					],
 					"goto": "hand"
+				},
+				{
+					"text": "「正好，陪我去趟商业街吧，我要买点东西。」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "xiaoyu",
+							"affection": -3,
+							"trust": -3
+						},
+						{
+							"type": "mood",
+							"char": "xiaoyu",
+							"delta": -15
+						},
+						{
+							"type": "flag_add",
+							"key": "xy_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"cg": ""
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "……好呀。"
+		},
+		{
+			"text": "那天下午，她帮你挑了衬衫，提醒你买洗衣液，还帮你砍了价。"
+		},
+		{
+			"text": "回去的路上，她说今天过得很开心。速写本一直没有从包里拿出来。"
+		},
+		{
+			"effects": [
+				{
+					"type": "todo_done",
+					"key": "xy_dayoff"
+				}
+			]
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "hand"
@@ -2152,6 +2400,185 @@
 		},
 		{
 			"text": "——你们的故事还会继续。"
+		}
+	],
+	"xy_bad_ending": [
+		{
+			"bg": "cafe"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "星露还开着。门口的小黑板上写着今天的推荐。字很工整，没有画。"
+		},
+		{
+			"show": "xiaoyu",
+			"expr": "smile"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "欢迎光临！今天推荐的是焦糖拿铁。"
+		},
+		{
+			"text": "她的眼睛下面有很深的黑眼圈。她给钱爷爷续了水，给写作业的高中生送了一盘饼干，又给你端来一杯热美式。你没有点。"
+		},
+		{
+			"who": "player",
+			"text": "小雨，你最近……"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "我没事。"
+		},
+		{
+			"text": "她在擦一个已经很干净的杯子。"
+		},
+		{
+			"if": {
+				"flags": {
+					"xy_doubt_failed": true
+				}
+			},
+			"goto": "doubt",
+			"else": "plain"
+		},
+		{
+			"label": "doubt"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "sad",
+			"text": "你说得对，我大概真的会垮吧。……可是，我还是想试试。一个人试。"
+		},
+		{
+			"label": "plain"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "{player}，谢谢你一直以来的照顾。以后也请……常来坐坐。"
+		},
+		{
+			"text": "「常来坐坐。」和第一天一样的话。她对每一位客人都这么说。"
+		},
+		{
+			"hide": "xiaoyu"
+		},
+		{
+			"text": "后来，你还是偶尔会去星露。热可可总是刚刚好的温度，不烫，也不会结奶皮。"
+		},
+		{
+			"text": "她再也没有让你进过吧台。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "xiaoyu_bad"
+				},
+				{
+					"type": "stage",
+					"char": "xiaoyu",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_xiaoyu",
+					"value": true
+				},
+				{
+					"type": "rel",
+					"char": "xiaoyu",
+					"affection": -20,
+					"trust": -20,
+					"intimacy": -20
+				}
+			]
+		},
+		{
+			"text": "【林小雨路线 · 坏结局】"
+		}
+	],
+	"xy_bad_neglect": [
+		{
+			"bg": "apartment"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "早上，手机亮了一下。是林小雨。你们已经很久没见了。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "（消息）{player}，好久不见。最近还好吗？"
+		},
+		{
+			"if": {
+				"events_done": [
+					"xy_08_decide"
+				]
+			},
+			"goto": "shop",
+			"else": "plain"
+		},
+		{
+			"label": "shop"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "normal",
+			"text": "（消息）星露的转让谈好了。下个月起，我就是店长啦。"
+		},
+		{
+			"label": "plain"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "（消息）对了，店里有了新的试吃员。是隔壁高中的孩子，每天放学都来。他说红薯蛋糕很好吃。"
+		},
+		{
+			"text": "你盯着屏幕，想了很久要回什么。"
+		},
+		{
+			"text": "还没想好，她又发来一条。"
+		},
+		{
+			"who": "xiaoyu",
+			"expr": "smile",
+			"text": "（消息）没关系的，不用回！你一定很忙。早饭要记得吃哦。"
+		},
+		{
+			"text": "那是她发给你的最后一条消息。"
+		},
+		{
+			"text": "后来路过星露，门口的小黑板上画着一只抱着饭团的猫。你认得那只猫。旁边写的，是给别人的话。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "xiaoyu_neglect"
+				},
+				{
+					"type": "stage",
+					"char": "xiaoyu",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_xiaoyu",
+					"value": true
+				}
+			]
+		},
+		{
+			"text": "【林小雨路线 · 坏结局】"
 		}
 	]
 }

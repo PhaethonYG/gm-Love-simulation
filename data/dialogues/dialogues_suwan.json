@@ -57,6 +57,11 @@
 							"char": "suwan",
 							"affection": -3,
 							"trust": -3
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "flatter"
@@ -284,8 +289,53 @@
 						}
 					],
 					"goto": "hide"
+				},
+				{
+					"text": "（冲隔壁还没走的同事笑）「喂，苏总监也懂手游！」",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": -4,
+							"trust": -8
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": -15
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"text": "隔壁工位的同事探出头来。苏婉面无表情地把显示器边的黑猫挂件摘下来，放进了抽屉。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "我不玩。你听错了。……回去吧。"
+		},
+		{
+			"effects": [
+				{
+					"type": "stat",
+					"stat": "intellect",
+					"delta": 1
+				}
+			]
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "hide"
@@ -658,6 +708,11 @@
 							"type": "rel",
 							"char": "suwan",
 							"trust": -3
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "delay"
@@ -866,8 +921,60 @@
 						}
 					],
 					"goto": "pretend"
+				},
+				{
+					"text": "（举起手机，拍下她戴猫耳的样子）",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": -8,
+							"trust": -12
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": -25
+						},
+						{
+							"type": "flag",
+							"key": "sw_photo",
+							"value": true
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"text": "快门声很响。她僵住了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "angry",
+			"text": "……删掉。"
+		},
+		{
+			"text": "你还没来得及开口，她已经挤进人群，不见了。猫耳留在地上。"
+		},
+		{
+			"text": "那天晚上，深夜猫没有上线。"
+		},
+		{
+			"goto": "end"
 		},
 		{
 			"label": "call"
@@ -934,6 +1041,38 @@
 		},
 		{
 			"text": "公司天台。风很大，她把西装外套裹紧了一点。"
+		},
+		{
+			"if": {
+				"flags": {
+					"sw_photo": true
+				}
+			},
+			"goto": "photo",
+			"else": "chk"
+		},
+		{
+			"label": "photo"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "照片删了吗？"
+		},
+		{
+			"who": "player",
+			"text": "……删了。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……嗯。"
+		},
+		{
+			"goto": "story"
+		},
+		{
+			"label": "chk"
 		},
 		{
 			"if": {
@@ -1066,8 +1205,49 @@
 						}
 					],
 					"goto": "open"
+				},
+				{
+					"text": "说实话，总监玩这个，传出去确实不太好。",
+					"effects": [
+						{
+							"type": "rel",
+							"char": "suwan",
+							"affection": -5,
+							"trust": -8
+						},
+						{
+							"type": "mood",
+							"char": "suwan",
+							"delta": -20
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
+						}
+					],
+					"goto": "bad"
 				}
 			]
+		},
+		{
+			"label": "bad"
+		},
+		{
+			"who": "suwan",
+			"expr": "sad",
+			"text": "……是吗。"
+		},
+		{
+			"text": "她点了点头，像是早就知道答案。"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……那就当今天什么都没说过。"
+		},
+		{
+			"end": true
 		},
 		{
 			"label": "keep"
@@ -1126,6 +1306,154 @@
 					"intimacy": 4
 				}
 			]
+		}
+	],
+	"sw_bad_ending": [
+		{
+			"bg": "company"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "早上，游戏好友列表里，「深夜猫」的名字是灰色的。点进去：「该账号已注销。」"
+		},
+		{
+			"text": "苏婉的显示器旁边，那只黑猫挂件不见了。"
+		},
+		{
+			"show": "suwan",
+			"expr": "normal"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "{player}。周报第三页，数据口径错误。今天下班前改好。"
+		},
+		{
+			"text": "语气平稳，挑不出任何毛病。和对其他所有人一样。"
+		},
+		{
+			"who": "player",
+			"text": "苏总监，那个游戏……"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "什么游戏？"
+		},
+		{
+			"who": "suwan",
+			"expr": "normal",
+			"text": "……工作时间，只谈工作。"
+		},
+		{
+			"if": {
+				"flags": {
+					"sw_photo": true
+				}
+			},
+			"goto": "photo",
+			"else": "end"
+		},
+		{
+			"label": "photo"
+		},
+		{
+			"text": "你手机相册里那张戴猫耳的照片，你后来删了。她不知道，也不会再问了。"
+		},
+		{
+			"label": "end"
+		},
+		{
+			"hide": "suwan"
+		},
+		{
+			"text": "那之后，她还是全公司最可靠的上司。只是你再也没在深夜，看到那只猫上线。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "suwan_bad"
+				},
+				{
+					"type": "stage",
+					"char": "suwan",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_suwan",
+					"value": true
+				},
+				{
+					"type": "rel",
+					"char": "suwan",
+					"affection": -20,
+					"trust": -20,
+					"intimacy": -20
+				}
+			]
+		},
+		{
+			"text": "【苏婉路线 · 坏结局】"
+		}
+	],
+	"sw_bad_neglect": [
+		{
+			"bg": "apartment"
+		},
+		{
+			"bgm": "sad"
+		},
+		{
+			"text": "早上，你打开了很久没登录的游戏。"
+		},
+		{
+			"text": "好友列表里，「深夜猫」的状态是：组队中。队伍里有一个你不认识的坦克。"
+		},
+		{
+			"text": "聊天记录停在两周前。"
+		},
+		{
+			"name": "深夜猫",
+			"text": "今晚十点？"
+		},
+		{
+			"name": "深夜猫",
+			"text": "……在忙吗。"
+		},
+		{
+			"name": "深夜猫",
+			"text": "那下次吧。"
+		},
+		{
+			"text": "那天在公司，苏婉把周报还给你。批注很准确，没有一句多余的话。"
+		},
+		{
+			"text": "她显示器边上的黑猫挂件还挂着。只是她再也没有问过你，「昨晚几点睡的」。"
+		},
+		{
+			"effects": [
+				{
+					"type": "ending",
+					"id": "suwan_neglect"
+				},
+				{
+					"type": "stage",
+					"char": "suwan",
+					"stage": "acquaintance"
+				},
+				{
+					"type": "flag",
+					"key": "route_closed_suwan",
+					"value": true
+				}
+			]
+		},
+		{
+			"text": "【苏婉路线 · 坏结局】"
 		}
 	],
 	"sw_11_home": [
@@ -1655,6 +1983,11 @@
 							"type": "mood",
 							"char": "suwan",
 							"delta": -10
+						},
+						{
+							"type": "flag_add",
+							"key": "sw_hurt",
+							"delta": 1
 						}
 					],
 					"goto": "obey"
