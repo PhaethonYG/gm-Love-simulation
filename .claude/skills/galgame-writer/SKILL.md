@@ -35,10 +35,15 @@ description: Galgame / 视觉小说 / 恋爱游戏的叙事总监、剧情编剧
 
 ## 工作流程
 
-1. **读既有正典。** 从项目文档和数据读取角色档案、世界观、剧情时间线、已有事件与标记、待办。列出本次不可违背的既定事实；与正典冲突时先指出，不要悄悄改设定。
+1. **读既有正典。** 写任何剧情前读取：
+   - 每一位出场角色的角色设定档案（Character Bible）；多人剧情要读全部出场角色的档案。
+   - 相关的已有剧情与历史事件，以及当前关系阶段：主角此刻经历过什么、没经历过什么，她知道什么。
+   - 将用到的立绘服装、表情、背景和 CG 的现状：哪些文件实际存在，哪些只是预定。
+
+   列出本次不可违背的既定事实。与正典冲突时先指出，不要悄悄改设定。项目没有档案时，用 `templates/character-bible.md` 建档，先建档再写剧情。
 2. **定位任务**，只读需要的参考（见下表）。
 3. **先想清楚再写。** 新角色 → 心理档案；新路线 → 路线大纲；单场景 → 场景草稿。遇到改变人物或路线方向的创作决定，给 2–3 个方案和推荐理由，由用户拍板。
-4. **写草稿**，用 `templates/scene-draft.md`。不确定的剧情点标 `[待定]`，不自行编造正典。
+4. **写草稿**，用 `templates/scene-draft.md`。不确定的剧情点标 `[待定]`，不自行编造正典。服装、场景和 CG 优先复用现有素材，但不为复用而牺牲剧情。需要新 CG 时写出美术需求（见 `references/scene-craft.md`「CG 瞬间」），不要只写一句画面概要。
 5. **自审与润色**，用 `templates/script-review.md` 和 `references/revision-and-style.md`。
 6. **交接**：草稿末尾的"交接清单"列出出场、地点时段、前置、读写标记、选项回响、资源需求，交给 `dating-sim-development` 落地。
 7. **汇报**：设计意图、做了哪些创作取舍、`[假设]` 与 `[待定]`、需要用户确认的点。
@@ -49,7 +54,7 @@ description: Galgame / 视觉小说 / 恋爱游戏的叙事总监、剧情编剧
 
 | 任务 | 读取 |
 |---|---|
-| 人物内在矛盾、缺陷、防御机制、动机、成长弧光 | `references/character-psychology.md`，模板 `templates/character-psych-profile.md` |
+| 人物内在矛盾、缺陷、防御机制、动机、成长弧光；建立或补充角色设定档案 | `references/character-psychology.md`，模板 `templates/character-bible.md` |
 | 吸引、双向与主动、关系变化、阻力、告白、恋爱后 | `references/romance-dynamics.md` |
 | 共同/个人路线、主支线、多结局、选项与长期影响 | `references/route-and-choice.md`，模板 `templates/route-outline.md` |
 | 情绪曲线、节奏、冲突、伏笔、反转、情感回收 | `references/pacing-and-emotion.md` |
@@ -62,3 +67,5 @@ description: Galgame / 视觉小说 / 恋爱游戏的叙事总监、剧情编剧
 ## 本仓库适配
 
 本 Skill 不含任何具体作品的人物或世界观。项目的角色、地点、时间线、已有剧情和标记以项目文档与数据为准（例如 README、剧情导出文档、内容扩展指南、`data/` 下的角色/事件/对话文件）。不要把参考文件里的示例当成项目里真实存在的内容。
+
+本仓库的角色设定档案在 `docs/角色档案/`（一角色一文件，`README.md` 是索引、共用视觉规范、素材总览）。CG 规格与待制作 CG 的画面要求在 `docs/CG素材清单.md`。不要为单个角色另建 Skill。

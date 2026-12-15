@@ -37,7 +37,7 @@ description: 恋爱模拟 / 恋爱养成 / Galgame / 视觉小说的策划与开
 | 日期时段、日程、随机/节日/特殊事件、触发优先级 | `references/time-and-events.md` |
 | 约会、礼物、手机消息、邀约、纪念日 | `references/dating-and-interaction.md` |
 | 各界面设计与交互反馈 | `references/ui-ux.md` |
-| 立绘/表情/服装、背景昼夜、CG、转场、BGM/音效/配音、资源命名 | `references/visual-and-audio.md` |
+| 立绘/表情/服装、背景昼夜、CG、新 CG 生成与验收、转场、BGM/音效/配音、资源命名 | `references/visual-and-audio.md` |
 | 数据结构、状态管理、事件引擎、存档版本迁移、扩展性 | `references/technical-architecture.md` |
 | 数据校验、可达性、自动路线测试、回归 | `references/testing.md` |
 
@@ -57,4 +57,4 @@ description: 恋爱模拟 / 恋爱养成 / Galgame / 视觉小说的策划与开
 
 ## 本仓库适配
 
-使用前先读项目自己的说明（例如 README、内容扩展/数据格式文档、测试说明），以它们为准；本 Skill 只提供通用方法。不要把本 Skill 的示例 id 当成项目里真实存在的内容。
+使用前先读项目自己的说明（例如 README、内容扩展/数据格式文档、测试说明），以它们为准；本 Skill 只提供通用方法。项目若有角色设定档案（本仓库在 `docs/角色档案/`），涉及角色行为、服装、立绘和 CG 的改动先读对应档案。不要把本 Skill 的示例 id 当成项目里真实存在的内容。

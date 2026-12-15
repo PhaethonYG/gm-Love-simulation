@@ -5,7 +5,7 @@
 	"name_en": "Xia Qing",
 	"age": 26,
 	"job": "活力健身中心教练",
-	"archetype": "活泼开朗",
+	"archetype": "元气辣妹",
 	"color": "#ff9a6b",
 	"portrait_half": [
 		238,
@@ -16,19 +16,21 @@
 	"intro_shots": [[492, 168, 410], [485, 430, 640], [470, 690, 640]],
 	"intro_theme": {"main": "#2ba89a", "light": "#b6f0e2", "dark": "#10343a", "accent": "#e6fff8"},
 	"intro_quote": "怎么样？今天要不要一起训练？",
-	"personality": "爽朗、直率、行动派，笑声能感染整个健身房。不服输，讨厌半途而废。看似大大咧咧，其实很会照顾人。",
+	"personality": "爽朗、自来熟的辣妹，笑声能感染整个健身房。我行我素，有点叛逆——别人越说「你不行」，她越要做到。不服输，讨厌半途而废。看似大大咧咧，其实很讲义气，也怕寂寞。",
 	"hobbies": [
 		"晨跑",
 		"吃辣",
 		"动作片",
-		"户外骑行"
+		"户外骑行",
+		"逛街搭配衣服"
 	],
 	"likes": [
 		"运动饮料",
 		"蛋白棒",
 		"运动耳机",
 		"火锅",
-		"动作电影"
+		"动作电影",
+		"辣妹风穿搭"
 	],
 	"dislikes": [
 		"半途而废",
@@ -72,7 +74,7 @@
 		"music": 1,
 		"travel": 2,
 		"animals": 0,
-		"fashion": -1,
+		"fashion": 2,
 		"dreams": 2,
 		"weather": 0
 	},
@@ -93,6 +95,10 @@
 		],
 		"dreams": [
 			"我想开一家自己的工作室……专门帮受过伤的人恢复。嘿，别告诉别人哦。"
+		],
+		"fashion": [
+			"上班只能穿运动服，所以下班我一定要穿成自己喜欢的样子！这叫切换模式，懂吧？",
+			"耳环？这个圆环是我的标志啦。不戴的话总觉得少了点什么。"
 		]
 	},
 	"react": {
@@ -127,17 +133,17 @@
 			"headphones"
 		],
 		"hate": [
-			"perfume"
+			"chocolate"
 		],
 		"like_tags": [
 			"sport",
 			"food",
 			"music",
-			"movie"
+			"movie",
+			"fashion"
 		],
 		"dislike_tags": [
-			"sweet",
-			"fashion"
+			"sweet"
 		]
 	},
 	"gift_react": {
@@ -169,7 +175,7 @@
 		"park": 3,
 		"restaurant": 2,
 		"cinema": 2,
-		"street": 1,
+		"street": 2,
 		"cafe": 0
 	},
 	"date_lines": {
@@ -197,8 +203,8 @@
 		"street": [
 			{
 				"who": "xiaqing",
-				"expr": "normal",
-				"text": "逛街啊……好吧！不过运动用品店必须去！"
+				"expr": "smile",
+				"text": "逛街？走走走！我知道一家超可爱的服装店……运动用品店也要顺路去哦！"
 			}
 		],
 		"cafe": [
